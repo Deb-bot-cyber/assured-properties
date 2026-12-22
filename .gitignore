@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.env*.local
+data/store.json
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
+
+tsconfig.tsbuildinfo

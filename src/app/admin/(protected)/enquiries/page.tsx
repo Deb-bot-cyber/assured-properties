@@ -1,0 +1,65 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { readStore } from "@/lib/store";
+import { formatPrice, formatDateTime } from "@/lib/format";
+import { EnquiryStatusSelect } from "@/components/AdminActions";
+
+export const metadata: Metadata = { title: "Enquiries", robots: { index: false, follow: false } };
+export const dynamic = "force-dynamic";
+
+export default async function EnquiriesPage({ searchParams }: { searchParams: Promise<{ filter?: string }> }) {
+  const { filter } = await searchParams;
+  let list = [...readStore().enquiries].sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt));
+  if (filter === "sell") list = list.filter(e => e.type === "sell");
+  if (filter === "management") list = list.filter(e => e.type === "management");
+  if (filter === "property") list = list.filter(e => e.type === "enquiry");
+
+  const tab = (href: string, label: string, active: boolean) => (
+    <Link href={href} className={`px-4 py-2 rounded-full text-sm font-semibold ${active ? "bg-navy text-white" : "bg-white border border-slate-300 text-navy"}`}>{label}</Link>
+  );
+
+  return (
+    <div>
+      <h1 className="font-serif text-3xl font-bold text-navy">Enquiries &amp; Sell Leads</h1>
+      <p className="text-slate-500 text-sm mt-1 mb-5">Property enquiries from listing pages, general messages, and “Sell Your Property” requests.</p>
+      <div className="flex gap-2 mb-5">
+        {tab("/admin/enquiries", "All", !filter)}
+        {tab("/admin/enquiries?filter=property", "Property enquiries", filter === "property")}
+        {tab("/admin/enquiries?filter=sell", "Sell / Let leads", filter === "sell")}
+        {tab("/admin/enquiries?filter=management", "Management leads", filter === "management")}
+      </div>
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm min-w-[900px]">
+            <thead><tr className="bg-navy text-white text-left">
+              <th className="px-4 py-3 font-semibold">Name</th><th className="px-4 py-3 font-semibold">Property / Lead</th>
+              <th className="px-4 py-3 font-semibold">Phone</th><th className="px-4 py-3 font-semibold">Email</th>
+              <th className="px-4 py-3 font-semibold">Date</th><th className="px-4 py-3 font-semibold">Type</th>
+              <th className="px-4 py-3 font-semibold">Status</th>
+            </tr></thead>
+            <tbody className="divide-y divide-slate-100">
+              {list.map(e => (
+                <tr key={e.id} className="align-top hover:bg-sand/60">
+                  <td className="px-4 py-3 font-semibold text-navy whitespace-nowrap">{e.name}
+                    {e.message && <span className="block font-normal text-xs text-slate-500 max-w-56 whitespace-normal mt-0.5">“{e.message}”</span>}</td>
+                  <td className="px-4 py-3 text-slate-600">
+                    {(e.type === "sell" || e.type === "management")
+                      ? <>{e.location ?? "—"} · {e.propertyType ?? "Property"}{e.type === "sell" ? ` (${e.intent})` : ""}
+                          {e.askingPrice && <span className="block text-xs">Asking: {e.askingPrice.startsWith("N") ? e.askingPrice : formatPrice(Number(e.askingPrice.replace(/[^0-9.]/g, "")) || 0)}</span>}</>
+                      : e.propertyId ? <Link href={`/admin/properties/${e.propertyId}/edit`} className="text-navy font-medium hover:underline">{e.propertyTitle}</Link> : (e.propertyTitle ?? "General enquiry")}
+                  </td>
+                  <td className="px-4 py-3 whitespace-nowrap"><a href={`tel:${e.phone.replace(/\s/g, "")}`} className="text-navy font-medium hover:underline">{e.phone}</a></td>
+                  <td className="px-4 py-3">{e.email ? <a href={`mailto:${e.email}`} className="text-navy hover:underline break-all">{e.email}</a> : "—"}</td>
+                  <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{formatDateTime(e.createdAt)}</td>
+                  <td className="px-4 py-3"><span className={`px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${e.type !== "enquiry" ? "bg-gold/10 text-gold-dark" : "bg-sand text-navy"}`}>{e.type === "sell" ? "Sell lead" : e.type === "management" ? "Management" : "Enquiry"}</span></td>
+                  <td className="px-4 py-3"><EnquiryStatusSelect id={e.id} status={e.status} /></td>
+                </tr>
+              ))}
+              {!list.length && <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No records here yet.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

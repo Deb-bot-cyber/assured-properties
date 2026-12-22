@@ -1,0 +1,13 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
+  --font-serif: "Montserrat", "Inter", system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { @apply bg-sand text-ink antialiased; }
+
+/* Accessible keyboard focus (Brand Guide: visible focus, contrast) */
+:focus-visible { outline: 3px solid #0e1e46; outline-offset: 2px; border-radius: 4px; }

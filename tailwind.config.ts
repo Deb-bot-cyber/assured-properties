@@ -1,0 +1,25 @@
+import type { Config } from "tailwindcss";
+
+/** Assured Properties brand palette (Brand Guide p.6):
+ *  Signature navy #0E1E46 · Signature red #F60000 · White · Soft grey #F4F6F9
+ *  Balance: 70% white · 20% navy · 10% red. White button text uses accessible #C90000.
+ *  Legacy token names (gold/sand) are kept so existing classes keep working:
+ *  gold = accessible red, gold-dark = darker red, gold-light = bright red for dark backgrounds. */
+export default {
+  content: ["./src/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        navy: { DEFAULT: "#0e1e46", dark: "#08122b", light: "#1d3468" },
+        gold: { DEFAULT: "#c90000", dark: "#a30000", light: "#ff4545" },
+        ink: "#16222e",
+        sand: "#f4f6f9",
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Montserrat", "system-ui", "sans-serif"],
+      },
+    },
+  },
+  plugins: [],
+} satisfies Config;
