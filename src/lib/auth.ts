@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 
 const COOKIE = "admin_session";
 const secret = () =>
-  process.env.ADMIN_SESSION_SECRET ||
-  crypto.createHash("sha256").update(process.env.ADMIN_PASSWORD ?? "dev-only-secret").digest("hex");
+  process.env.ADMIN_SESSION_SECRET?.trim() ||
+  crypto.createHash("sha256").update((process.env.ADMIN_PASSWORD ?? "dev-only-secret").trim()).digest("hex");
 
 const sign = (payload: string) =>
   crypto.createHmac("sha256", secret()).update(payload).digest("hex");
@@ -17,8 +17,9 @@ function timingSafeEqual(a: string, b: string) {
 }
 
 export function checkCredentials(email: string, password: string) {
-  const expectedEmail = process.env.ADMIN_EMAIL ?? "";
-  const expectedPassword = process.env.ADMIN_PASSWORD ?? "";
+  // Trim env values: providers/tools sometimes store trailing whitespace/CRLF, which must not break login.
+  const expectedEmail = (process.env.ADMIN_EMAIL ?? "").trim();
+  const expectedPassword = (process.env.ADMIN_PASSWORD ?? "").trim();
   if (!expectedEmail || !expectedPassword) return false;
   return timingSafeEqual(email.trim().toLowerCase(), expectedEmail.trim().toLowerCase())
     && timingSafeEqual(password, expectedPassword);
