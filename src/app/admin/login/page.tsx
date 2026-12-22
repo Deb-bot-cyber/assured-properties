@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <form action={loginAction} className="space-y-4 mt-5">
           <div>
             <label htmlFor="email" className="block text-sm font-semibold text-navy mb-1.5">Email</label>
-            <input id="email" name="email" type="email" required autoComplete="username" className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+            <input id="email" name="email" type="text" inputMode="email" required autoComplete="username" className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
           </div>
           <div>
             <label htmlFor="password" className="block text-sm font-semibold text-navy mb-1.5">Password</label>
