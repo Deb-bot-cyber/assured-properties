@@ -26,6 +26,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <button className="w-full bg-navy hover:bg-navy-light text-white font-bold py-3 rounded-lg">Sign In</button>
         </form>
         <p className="text-xs text-slate-400 mt-4">Authorised staff only. Access is logged and protected.</p>
+        <p className="mt-3"><a href="/" className="text-sm font-semibold text-navy underline underline-offset-4 hover:text-gold-dark">← Back to website</a></p>
       </div>
     </div>
   );

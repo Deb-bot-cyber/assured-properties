@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import FloatingActions from "@/components/FloatingActions";
-import Analytics from "@/components/Analytics";
 import { site, siteUrl } from "@/lib/site";
 
 /** Brand Guide: Montserrat headings · Inter body. */
@@ -29,16 +25,11 @@ export const metadata: Metadata = {
   },
 };
 
+/** Root shell only — public chrome lives in (public)/layout.tsx; admin has its own shell with a blank top bar. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${montserrat.variable} ${inter.variable}`}>
-      <body className="min-h-screen flex flex-col font-sans">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingActions />
-        <Analytics />
-      </body>
+      <body className="min-h-screen flex flex-col font-sans">{children}</body>
     </html>
   );
 }

@@ -18,10 +18,14 @@ const links = [
   { href: "/admin/settings", label: "Settings", Icon: Settings, exact: false, badgeKey: "" },
 ];
 
-export default function AdminNav({ newEnq = 0, newView = 0 }: { newEnq?: number; newView?: number }) {
+export default function AdminNav({ newEnq = 0, newView = 0, email = "", children }: {
+  newEnq?: number; newView?: number; email?: string; children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const badge = (key: string) => key === "enq" ? newEnq : key === "view" ? newView : 0;
+  const initials = (email.split("@")[0].replace(/[^a-z]/gi, "").slice(0, 2) || "A").toUpperCase();
+  const displayName = email.split("@")[0].replace(/[._-]+/g, " ").trim().replace(/\b\w/g, c => c.toUpperCase()) || "Admin";
 
   const NavLinks = () => (
     <nav className="space-y-1" aria-label="Admin">
@@ -51,12 +55,7 @@ export default function AdminNav({ newEnq = 0, newView = 0 }: { newEnq?: number;
         <NavLinks />
       </div>
       <div className="px-4 pb-5 pt-3 border-t border-white/10">
-        <p className="flex items-center gap-2 text-xs text-slate-400 mb-3"><Lock className="w-3.5 h-3.5" /> Manager access only</p>
-        <form action={logoutAction}>
-          <button className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 border border-white/20 hover:bg-white/10 hover:text-white transition">
-            <LogOut className="w-4 h-4" /> Sign out
-          </button>
-        </form>
+        <p className="flex items-center gap-2 text-xs text-slate-400"><Lock className="w-3.5 h-3.5" /> Manager access only</p>
       </div>
     </div>
   );
@@ -68,14 +67,25 @@ export default function AdminNav({ newEnq = 0, newView = 0 }: { newEnq?: number;
         <SidebarBody />
       </aside>
 
-      {/* Mobile top bar */}
-      <div className="lg:hidden sticky top-0 z-40 bg-navy-dark border-b-4 border-gold flex items-center justify-between px-4 h-16">
-        <span className="bg-white rounded-lg px-3 py-1.5 inline-block">
-          <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} className="h-9 w-auto" />
-        </span>
-        <button onClick={() => setOpen(true)} aria-label="Open admin menu" aria-expanded={open} className="p-2 text-white">
-          <Menu className="w-6 h-6" />
-        </button>
+      {/* Content column with blank top bar: avatar + logout only */}
+      <div className="lg:pl-64 flex flex-col min-h-screen bg-sand">
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 h-16 flex items-center gap-3 px-4 sm:px-6">
+          <button onClick={() => setOpen(true)} aria-label="Open admin menu" aria-expanded={open} className="lg:hidden p-2 -ml-2 text-navy">
+            <Menu className="w-6 h-6" />
+          </button>
+          <div className="flex-1" aria-hidden="true" />
+          <span className="grid place-items-center w-10 h-10 rounded-full bg-navy text-white text-sm font-bold ring-2 ring-gold/50 shrink-0" aria-hidden="true">{initials}</span>
+          <span className="hidden sm:block leading-tight min-w-0">
+            <span className="block text-sm font-bold text-navy truncate max-w-44">{displayName}</span>
+            <span className="block text-xs text-slate-400 truncate max-w-44">{email}</span>
+          </span>
+          <form action={logoutAction}>
+            <button className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border-2 border-slate-200 text-sm font-bold text-navy hover:border-gold hover:text-gold-dark transition">
+              <LogOut className="w-4 h-4" /> <span className="hidden sm:inline">Logout</span>
+            </button>
+          </form>
+        </header>
+        <main className="flex-1 w-full mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-16">{children}</main>
       </div>
 
       {/* Mobile drawer */}
