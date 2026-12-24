@@ -62,19 +62,19 @@ export default function HomePage() {
       <section className="relative">
         <div className="relative overflow-hidden bg-navy-dark">
           <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
-            alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover" />
+            alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns" />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/10" aria-hidden="true" />
           <div className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-navy-dark/50 to-transparent" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 flex min-h-[500px] lg:min-h-[560px] items-end pb-28 pt-24 w-full">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 flex min-h-[540px] lg:min-h-[620px] items-end pb-32 pt-24 w-full">
             <div className="grid gap-8 lg:grid-cols-[1.15fr_.85fr] items-end w-full">
               <div>
                 <p className="animate-fade-up text-gold-light font-bold tracking-[0.22em] uppercase text-[11px] sm:text-xs mb-4 flex items-center gap-2">
                   <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> Quality Assured
                 </p>
-                <h1 className="animate-fade-up font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-white leading-[1.02]" style={{ animationDelay: "80ms" }}>Your Next Move,<br />Assured.</h1>
+                <h1 className="animate-fade-up font-serif text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.02] tracking-tight" style={{ animationDelay: "80ms" }}>Your Next Move,<br /><span className="italic text-gold-light">Assured.</span></h1>
                 <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-slate-100 mt-4" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
               </div>
-              <div className="animate-fade-up lg:justify-self-end max-w-md" style={{ animationDelay: "240ms" }}>
+              <div className="animate-fade-up lg:justify-self-end max-w-md rounded-3xl bg-navy-dark/35 backdrop-blur-md ring-1 ring-white/20 shadow-2xl p-6" style={{ animationDelay: "240ms" }}>
                 <p className="text-slate-100/90 leading-relaxed">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
                 <div className="flex flex-wrap gap-3 mt-5">
                   <Link href="/buy" className="btn-primary px-7 py-3.5 text-[15px]">
@@ -88,7 +88,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 -mt-16">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 -mt-20">
           <div className="animate-fade-up" style={{ animationDelay: "320ms" }}>
             <Suspense fallback={<div className="bg-white rounded-2xl p-5 text-sm text-slate-500">Loading search…</div>}>
               <SearchBar defaultType="buy" />
@@ -100,7 +100,7 @@ export default function HomePage() {
               { Icon: MessageCircle, text: "Talk directly to your agent" },
               { Icon: KeyRound, text: "No account needed" },
             ].map(({ Icon, text }) => (
-              <li key={text} className="inline-flex items-center gap-2">
+              <li key={text} className="inline-flex items-center gap-2 bg-white border border-slate-200 shadow-sm rounded-full px-3.5 py-1.5 font-medium">
                 <Icon className="w-4 h-4 text-gold" /> {text}
               </li>
             ))}

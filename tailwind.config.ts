@@ -22,6 +22,7 @@ export default {
       animation: {
         "fade-up": "fadeUp .7s cubic-bezier(.22,.61,.36,1) both",
         "menu-in": "menuIn .16s ease-out both",
+        kenburns: "kenburns 24s ease-in-out infinite alternate",
       },
       keyframes: {
         fadeUp: {
@@ -31,6 +32,10 @@ export default {
         menuIn: {
           from: { opacity: "0", transform: "scale(.96)" },
           to: { opacity: "1", transform: "scale(1)" },
+        },
+        kenburns: {
+          from: { transform: "scale(1)" },
+          to: { transform: "scale(1.08)" },
         },
       },
     },
