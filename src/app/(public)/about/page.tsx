@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Eye, Compass, ShieldCheck, Handshake, BadgeCheck, Lightbulb, Trophy, Phone, MessageCircle, Mail } from "lucide-react";
+import { Eye, Compass, ShieldCheck, Handshake, BadgeCheck, Lightbulb, Trophy, Phone, MessageCircle, Mail, ArrowRight } from "lucide-react";
 import { readStore } from "@/lib/store";
 import { site, whatsappLink } from "@/lib/site";
 import AgentAvatar from "@/components/AgentAvatar";
@@ -41,13 +41,19 @@ export default function AboutPage() {
           <article key={a.id} className="group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition duration-300 hover:-translate-y-1 hover:shadow-xl">
             <a href={`/agents/${a.id}`} className="relative block aspect-[4/3] bg-slate-100" aria-label={`View ${a.name}'s profile`}>
               {a.photo
-                ? <Image src={a.photo} alt={a.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-top" />
+                ? <Image src={a.photo} alt={a.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-top transition duration-500 group-hover:scale-105" />
                 : <span className="grid place-items-center h-full"><AgentAvatar agent={a} size={88} /></span>}
+              {a.title === "Founder" && (
+                <span className="absolute top-3 left-3 bg-gold text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow">Founder</span>
+              )}
             </a>
             <div className="p-6 flex flex-col flex-1">
             <h3 className="font-serif text-lg font-bold text-navy text-center"><a href={`/agents/${a.id}`} className="hover:text-gold transition">{a.name}</a></h3>
             <p className="text-sm font-bold text-gold text-center">{a.title}</p>
             {a.bio && <p className="text-sm text-slate-600 leading-relaxed mt-3 flex-1">{a.bio}</p>}
+            <a href={`/agents/${a.id}`} className="inline-flex items-center gap-1.5 text-sm font-bold text-gold hover:text-gold-dark transition mt-3 self-center">
+              View full profile <ArrowRight className="w-4 h-4" />
+            </a>
             <div className="flex justify-center gap-2 mt-4">
               <a href={`tel:${a.phone.replace(/\s/g, "")}`} aria-label={`Call ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-white transition"><Phone className="w-4 h-4" /></a>
               <a href={whatsappLink(a.whatsapp, `Hello ${a.name.split(" ")[0]}, I'd like to enquire about a property.`)} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full bg-gradient-to-b from-[#20bd63] to-[#0f6e35] text-white shadow transition hover:brightness-110 hover:scale-105"><MessageCircle className="w-4 h-4" /></a>

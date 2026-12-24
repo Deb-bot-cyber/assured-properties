@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
-import AgentAvatar from "@/components/AgentAvatar";
 import { getFeatured, searchProperties, readStore, getPublicDemand, demandTotal } from "@/lib/store";
 import { formatDate } from "@/lib/format";
 import { site, agencyWhatsapp } from "@/lib/site";
@@ -283,23 +282,39 @@ export default function HomePage() {
       </section>
 
       {/* Short team introduction — Brand Guide p.5 */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14" aria-labelledby="team-heading">
-        <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">Meet the team</p>
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="team-heading" className="font-serif text-3xl font-bold text-navy">Fresh perspectives. Shared ambition.</h2>
-          <Link href="/about" className="inline-flex items-center gap-1.5 font-bold text-navy hover:text-gold">Meet the team <ArrowRight className="w-4 h-4" /></Link>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-3 mt-8">
-          {agents.map(a => (
-            <Link key={a.id} href={`/agents/${a.id}`} className="group bg-white border border-slate-200 rounded-2xl p-6 text-center hover:shadow-md transition">
-              <span className="block relative w-[72px] h-[72px] mx-auto rounded-full overflow-hidden bg-slate-100 ring-2 ring-slate-100 transition duration-300 group-hover:scale-105 group-hover:ring-gold/60">
-                <AgentAvatar agent={a} size={72} />
-              </span>
-              <h3 className="font-serif text-lg font-bold text-navy mt-3 group-hover:text-gold transition">{a.name}</h3>
-              <p className="text-sm font-semibold text-gold">{a.title}</p>
-              <span className="inline-flex items-center gap-1 text-sm font-semibold text-navy mt-2">View profile <ArrowRight className="w-3.5 h-3.5" /></span>
-            </Link>
-          ))}
+      <section className="bg-white border-y border-slate-200" aria-labelledby="team-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+          <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2 flex items-center gap-2">
+            <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> Meet the team
+          </p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="team-heading" className="font-serif text-3xl font-bold text-navy">Fresh perspectives. Shared ambition.</h2>
+            <Link href="/about" className="inline-flex items-center gap-1.5 font-bold text-navy hover:text-gold transition">Meet the team <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-3 mt-8">
+            {agents.map(a => (
+              <Link key={a.id} href={`/agents/${a.id}`}
+                className="group relative block aspect-[4/5] rounded-3xl overflow-hidden bg-navy shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
+                aria-label={`View ${a.name}'s profile`}>
+                {a.photo ? (
+                  <Image src={a.photo} alt={a.name} fill sizes="(max-width: 640px) 100vw, 400px" className="object-cover object-top transition duration-500 group-hover:scale-105" />
+                ) : (
+                  <span className="grid place-items-center h-full bg-navy text-white font-serif text-6xl font-bold">{a.name.split(/\s+/).map(w => w[0]).slice(0, 2).join("")}</span>
+                )}
+                <span className="absolute inset-0 bg-gradient-to-t from-navy-dark/90 via-navy-dark/25 to-transparent" aria-hidden="true" />
+                {a.title === "Founder" && (
+                  <span className="absolute top-4 left-4 bg-gold text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">Founder</span>
+                )}
+                <span className="absolute bottom-0 inset-x-0 p-5 sm:p-6">
+                  <span className="block font-serif text-2xl font-bold text-white leading-tight">{a.name}</span>
+                  <span className="block text-gold-light font-semibold text-sm mt-0.5">{a.title}</span>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-white mt-3 opacity-90 transition group-hover:text-gold-light">
+                    View profile <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
