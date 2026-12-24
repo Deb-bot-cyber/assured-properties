@@ -7,3 +7,4 @@ public/uploads/*
 *.log
 
 tsconfig.tsbuildinfo
+.vercel

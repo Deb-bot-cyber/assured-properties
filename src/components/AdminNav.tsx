@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Building2, Mail, CalendarClock, LogOut } from "lucide-react";
+import { LayoutDashboard, Building2, Mail, CalendarClock, ChartColumn, LogOut } from "lucide-react";
 import { logoutAction } from "@/lib/actions";
 
 const links = [
@@ -9,6 +9,7 @@ const links = [
   { href: "/admin/properties", label: "Properties", Icon: Building2, exact: false },
   { href: "/admin/enquiries", label: "Enquiries & Sell Leads", Icon: Mail, exact: false },
   { href: "/admin/viewings", label: "Viewing Requests", Icon: CalendarClock, exact: false },
+  { href: "/admin/demand", label: "Demand Figures", Icon: ChartColumn, exact: false },
 ];
 
 export default function AdminNav({ newEnq = 0, newView = 0 }: { newEnq?: number; newView?: number }) {

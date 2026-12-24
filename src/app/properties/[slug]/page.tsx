@@ -7,7 +7,8 @@ import AgentAvatar from "@/components/AgentAvatar";
 import { ViewingForm, EnquiryForm } from "@/components/LeadForms";
 import { getPublicProperty, getAgent, readStore } from "@/lib/store";
 import { formatPrice, publicStatusLabel } from "@/lib/format";
-import { whatsappLink } from "@/lib/site";
+import { whatsappLink, siteUrl, NON_RESIDENTIAL_TYPES } from "@/lib/site";
+import ShareButtons from "@/components/ShareButtons";
 
 export async function generateStaticParams() {
   return readStore().properties.filter(p => p.publication === "published").map(p => ({ slug: p.slug }));
@@ -16,9 +17,18 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = getPublicProperty((await params).slug);
   if (!p) return { title: "Property not found" };
+  const cover = p.images.find(i => i.url)?.url;
+  const priceLabel = `${formatPrice(p.price)}${p.listingType === "rent" ? "/month" : ""}`;
   return {
-    title: `${p.title} — ${formatPrice(p.price)}`,
+    title: `${p.title} — ${priceLabel}`,
     description: `${p.type} ${p.listingType === "buy" ? "for sale" : "to rent"} in ${p.location}: ${p.bedrooms} bedrooms, ${p.bathrooms} bathrooms, ${p.floorSize} m². ${p.description.slice(0, 110)}…`,
+    openGraph: {
+      type: "website",
+      title: `${p.title} — ${priceLabel}`,
+      description: `${p.type} in ${p.location} · Ref ${p.reference} · ${priceLabel}`,
+      url: `${siteUrl()}/properties/${p.slug}`,
+      images: cover ? [{ url: cover, width: 1200, height: 800, alt: p.images[0]?.alt || p.title }] : undefined,
+    },
   };
 }
 
@@ -29,13 +39,17 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
   const wa = whatsappLink(agent.whatsapp, `Hello ${agent.name.split(" ")[0]}, I'm interested in "${p.title}" (${p.location}) listed at ${formatPrice(p.price)}. Is it still available?`);
   const isActive = p.status === "available" || p.status === "under-offer";
 
+  const residential = !NON_RESIDENTIAL_TYPES.includes(p.type);
   const facts = [
-    { Icon: BedDouble, label: "Bedrooms", value: p.bedrooms || "—" },
-    { Icon: Bath, label: "Bathrooms", value: p.bathrooms || "—" },
+    ...(residential ? [{ Icon: BedDouble, label: "Bedrooms", value: p.bedrooms || "—" }] : []),
+    ...(residential ? [{ Icon: Bath, label: "Bathrooms", value: p.bathrooms || "—" }] : []),
     ...(p.garages ? [{ Icon: Car, label: "Garages", value: p.garages }] : []),
     { Icon: Ruler, label: "Floor size", value: p.floorSize ? `${p.floorSize} m²` : "—" },
     { Icon: Home, label: "Property type", value: p.type },
   ];
+  const detailLines = (p.details ?? []).filter(Boolean);
+  const ytId = p.videoUrl?.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{6,})/)?.[1];
+  const vimeoId = p.videoUrl?.match(/vimeo\.com\/(\d+)/)?.[1];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -76,6 +90,12 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-navy mt-2">{p.title}</h1>
           <p className="flex items-center gap-1.5 text-slate-600 mt-1"><MapPin className="w-4 h-4 text-gold-dark" /> {p.location}, Windhoek</p>
+          {p.listingType === "rent" && !residential && p.floorSize > 0 && (
+            <p className="text-sm text-slate-500 mt-1">≈ {formatPrice(Math.round(p.price / p.floorSize))} per m² · {p.floorSize} m² floor area</p>
+          )}
+          <div className="mt-3">
+            <ShareButtons title={p.title} priceLabel={`${formatPrice(p.price)}${p.listingType === "rent" ? "/month" : ""}`} url={`${siteUrl()}/properties/${p.slug}`} />
+          </div>
 
           <dl className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6">
             {facts.map(({ Icon, label, value }) => (
@@ -95,6 +115,22 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
             <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="flex-1 inline-flex justify-center items-center gap-2 border-2 border-navy text-navy font-bold py-3.5 rounded-lg"><Phone className="w-5 h-5" /> Call Agent</a>
           </div>
 
+          {/* Walkthrough video (optional, supplied by the agent) */}
+          {p.videoUrl && (
+            <section className="mt-8" aria-label="Video walkthrough">
+              <h2 className="font-serif text-xl font-bold text-navy mb-3">Video walkthrough</h2>
+              <div className="relative aspect-video rounded-2xl overflow-hidden bg-black">
+                {ytId ? (
+                  <iframe src={`https://www.youtube-nocookie.com/embed/${ytId}`} title={`${p.title} walkthrough`} className="absolute inset-0 w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowFullScreen />
+                ) : vimeoId ? (
+                  <iframe src={`https://player.vimeo.com/video/${vimeoId}`} title={`${p.title} walkthrough`} className="absolute inset-0 w-full h-full" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
+                ) : (
+                  <video src={p.videoUrl} controls preload="metadata" className="absolute inset-0 w-full h-full" />
+                )}
+              </div>
+            </section>
+          )}
+
           {/* 7. Description */}
           <section className="mt-8">
             <h2 className="font-serif text-xl font-bold text-navy mb-2">About this property</h2>
@@ -113,15 +149,42 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
             </section>
           )}
 
+          {/* Verified sale/rental details (only when supplied) */}
+          {detailLines.length > 0 && (
+            <section className="mt-8" aria-label="Sale and rental details">
+              <h2 className="font-serif text-xl font-bold text-navy mb-3">{p.listingType === "rent" ? "Rental details" : "Sale details"}</h2>
+              <dl className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
+                {detailLines.map((line, i) => {
+                  const idx = line.indexOf(":");
+                  const hasLabel = idx > 0 && idx < 40;
+                  return (
+                    <div key={i} className="flex flex-col sm:flex-row sm:gap-4 px-5 py-3 text-sm">
+                      {hasLabel ? (
+                        <>
+                          <dt className="font-semibold text-navy sm:w-52 shrink-0">{line.slice(0, idx).trim()}</dt>
+                          <dd className="text-slate-700">{line.slice(idx + 1).trim()}</dd>
+                        </>
+                      ) : (
+                        <dd className="text-slate-700">{line}</dd>
+                      )}
+                    </div>
+                  );
+                })}
+              </dl>
+            </section>
+          )}
+
           {/* 10. Agent block */}
           <section className="mt-10 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center" aria-label="Listed by agent">
             <AgentAvatar agent={agent} size={80} />
             <div className="flex-1 min-w-0">
               <p className="text-xs uppercase tracking-wide text-slate-500">Listed by</p>
-              <h2 className="font-serif text-xl font-bold text-navy">{agent.name}</h2>
+              <h2 className="font-serif text-xl font-bold text-navy">
+                <Link href={`/agents/${agent.id}`} className="hover:text-gold transition">{agent.name}</Link>
+              </h2>
               <p className="text-sm text-slate-500">{agent.title}</p>
               <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm">
-                <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 text-navy font-medium hover:text-gold-dark"><Phone className="w-4 h-4" /> {agent.phone}</a>
+                <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 text-navy font-medium hover:text-gold-dark"><Phone className="w-4 h-4" /> {agent.phone} <span className="text-slate-400">(office number)</span></a>
                 <a href={`mailto:${agent.email}`} className="inline-flex items-center gap-1.5 text-navy font-medium hover:text-gold-dark"><Mail className="w-4 h-4" /> {agent.email}</a>
               </div>
             </div>

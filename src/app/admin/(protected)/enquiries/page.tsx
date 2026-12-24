@@ -44,7 +44,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
                     {e.message && <span className="block font-normal text-xs text-slate-500 max-w-56 whitespace-normal mt-0.5">“{e.message}”</span>}</td>
                   <td className="px-4 py-3 text-slate-600">
                     {(e.type === "sell" || e.type === "management")
-                      ? <>{e.location ?? "—"} · {e.propertyType ?? "Property"}{e.type === "sell" ? ` (${e.intent})` : ""}
+                      ? <>{e.location ?? "—"} · {e.propertyType ?? "Property"}{e.type === "sell" ? ` (${e.intent})` : ""}{e.units ? ` · ${e.units}` : ""}
                           {e.askingPrice && <span className="block text-xs">Asking: {e.askingPrice.startsWith("N") ? e.askingPrice : formatPrice(Number(e.askingPrice.replace(/[^0-9.]/g, "")) || 0)}</span>}</>
                       : e.propertyId ? <Link href={`/admin/properties/${e.propertyId}/edit`} className="text-navy font-medium hover:underline">{e.propertyTitle}</Link> : (e.propertyTitle ?? "General enquiry")}
                   </td>

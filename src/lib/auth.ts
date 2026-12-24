@@ -52,3 +52,13 @@ export async function isAdmin() {
 export async function requireAdmin() {
   if (!(await isAdmin())) redirect("/admin/login");
 }
+
+/** Session actor email (for audit trails — never log client data). */
+export async function getSessionEmail(): Promise<string> {
+  const token = (await cookies()).get(COOKIE)?.value;
+  if (!token) return "unknown";
+  try {
+    const data = JSON.parse(Buffer.from(token.split(".")[0], "base64url").toString());
+    return typeof data.email === "string" ? data.email : "unknown";
+  } catch { return "unknown"; }
+}

@@ -27,6 +27,42 @@ Serious about service.
   newest/price sorting, `/management` page + lead type, sitemap/robots,
   JSON-LD on property pages, "Sold/Let" public status labels.
 
+## Launch Brief (Developer Launch Brief) — implemented
+
+Per `Assured_Properties_Website_Developer_Launch_Brief.docx` (retain design,
+improve journey — no redesign):
+
+- **Homepage:** larger logo, shorter hero, brief's supporting line, Find/List
+  buttons + full-width search, then Featured → **Assured Property Match**
+  (anonymous demand; real published figures only, otherwise a neutral
+  invitation — never demo numbers) → prominent **owner section** → Buy/Rent →
+  services → why-us → about → team → contact CTA.
+- **Listings:** demo stock is now **unpublished drafts** in admin (publish
+  verified stock via Admin → Properties → Edit → Publish). Cards show title
+  and are fully clickable; separate Sale/Rental featured links + `/properties`
+  all-listings page; no-results screens offer Clear Filters + **Tell Us What
+  You Need** (`/requirements`) + registration links. Commercial types
+  (Office/Retail/Warehouse/Industrial) supported with bedroom filters hidden
+  for non-residential searches. Detail pages: fullscreen gallery, walkthrough
+  video, WhatsApp share + copy link, verified detail lines (deposit, lease,
+  zoning… only when supplied), commercial rent/m².
+- **Email-only registrations** (`/buyer-registration`, `/renter-registration`):
+  validated server-side (dates, amounts, 2 MB PDF/JPG/PNG magic-byte check),
+  sent by SMTP to the fixed office mailbox and **never stored** in the website
+  DB/admin/files. Success shows only after the mail service accepts. Until
+  `SMTP_*` env vars are configured (see `.env.example`) they fail honestly
+  with a call-us message. Ordinary enquiries/viewings/owner forms are stored
+  in admin as before, with best-effort email notification to the agent/office.
+- **Demand publishing:** Admin → Demand Figures (managers): snapshot date,
+  editable brackets, derived totals, small-count suppression (<5 withheld),
+  30-day staleness hiding, draft/preview/publish/unpublish, audit trail.
+  Public `/demand` shows bars on a shared scale, or a neutral invitation.
+- **Trust/contact:** real supplied team photos (`public/team/`), shareable
+  agent profiles (`/agents/[id]`), office-number labelling, social icons
+  hidden until verified URLs exist, updated Privacy Policy disclosures,
+  canonical/OG metadata per listing, optional GA4 (`NEXT_PUBLIC_GA_ID`,
+  lead events only — no contact details).
+
 ## Run locally
 
 ```bash

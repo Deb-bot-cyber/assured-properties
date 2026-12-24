@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { CheckCircle2, Send, CalendarClock, ClipboardCheck } from "lucide-react";
 import { submitEnquiry, submitViewing, submitSell, submitManagement, submitGeneralEnquiry, type FormResult } from "@/lib/actions";
+import { trackEvent } from "@/components/Analytics";
 import { PROPERTY_TYPES } from "@/lib/site";
 
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold bg-white";
@@ -16,13 +17,13 @@ function Shell({ title, icon, children }: { title: string; icon: React.ReactNode
   );
 }
 
-function useSubmit(action: (fd: FormData) => Promise<FormResult>) {
+function useSubmit(action: (fd: FormData) => Promise<FormResult>, eventName = "lead_submit") {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); setState("sending");
     const r = await action(new FormData(e.currentTarget));
-    if (r.ok) setState("done"); else { setState("error"); setError(r.error); }
+    if (r.ok) { setState("done"); trackEvent(eventName); } else { setState("error"); setError(r.error); }
   };
   return { state, error, onSubmit };
 }
@@ -35,11 +36,12 @@ const doneBox = (msg: string) => (
 const errBox = (error: string) => <p className="rounded-lg bg-red-50 border border-red-200 text-red-800 px-4 py-3 text-sm" role="alert">{error}</p>;
 
 export function ViewingForm({ propertyId, propertyTitle }: { propertyId: string; propertyTitle: string }) {
-  const { state, error, onSubmit } = useSubmit(fd => submitViewing(propertyId, propertyTitle, fd));
+  const { state, error, onSubmit } = useSubmit(fd => submitViewing(propertyId, propertyTitle, fd), "viewing_request");
   return (
     <Shell title="Request a Viewing" icon={<CalendarClock className="w-5 h-5 text-gold-dark" />}>
       {state === "done" ? doneBox("Thank you — your viewing request has been sent. The agent will call you to confirm a time.") : (
         <form onSubmit={onSubmit} className="space-y-3">
+          <p className="text-sm text-slate-500">This sends a request — your viewing is confirmed once the agent calls you back.</p>
           {state === "error" && errBox(error)}
           <div><label htmlFor="v-name" className={label}>Your name *</label><input id="v-name" name="name" required autoComplete="name" className={input} /></div>
           <div><label htmlFor="v-phone" className={label}>Phone / WhatsApp *</label><input id="v-phone" name="phone" required type="tel" autoComplete="tel" className={input} /></div>
@@ -56,7 +58,7 @@ export function ViewingForm({ propertyId, propertyTitle }: { propertyId: string;
 }
 
 export function EnquiryForm({ propertyId, propertyTitle }: { propertyId: string; propertyTitle: string }) {
-  const { state, error, onSubmit } = useSubmit(fd => submitEnquiry(propertyId, propertyTitle, fd));
+  const { state, error, onSubmit } = useSubmit(fd => submitEnquiry(propertyId, propertyTitle, fd), "property_enquiry");
   return (
     <Shell title="Send an Enquiry" icon={<Send className="w-5 h-5 text-gold-dark" />}>
       {state === "done" ? doneBox("Thank you — your enquiry has been sent. We’ll be in touch shortly.") : (
@@ -77,8 +79,8 @@ export function EnquiryForm({ propertyId, propertyTitle }: { propertyId: string;
   );
 }
 
-export function SellForm() {
-  const { state, error, onSubmit } = useSubmit(submitSell);
+export function SellForm({ defaultIntent = "selling" }: { defaultIntent?: "selling" | "letting" }) {
+  const { state, error, onSubmit } = useSubmit(submitSell, "property_assessment");
   if (state === "done") return doneBox("Thank you — your request has been received. An agent will call you to arrange a free property assessment.");
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -101,7 +103,7 @@ export function SellForm() {
         <div className="flex gap-2">
           {(["selling", "letting"] as const).map(v => (
             <label key={v} className="flex-1">
-              <input type="radio" name="intent" value={v} defaultChecked={v === "selling"} className="peer sr-only" />
+              <input type="radio" name="intent" value={v} defaultChecked={v === defaultIntent} className="peer sr-only" />
               <span className="block text-center rounded-lg border border-slate-300 py-2.5 text-sm font-semibold capitalize peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy cursor-pointer">{v}</span>
             </label>
           ))}
@@ -118,7 +120,7 @@ export function SellForm() {
 }
 
 export function ManagementForm() {
-  const { state, error, onSubmit } = useSubmit(submitManagement);
+  const { state, error, onSubmit } = useSubmit(submitManagement, "management_enquiry");
   if (state === "done") return doneBox("Thank you — your management enquiry has been received. We’ll call you to discuss how we can help.");
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -136,6 +138,17 @@ export function ManagementForm() {
           </select>
         </div>
       </div>
+      <div><label htmlFor="m-units" className={label}>Number of units</label><input id="m-units" name="units" inputMode="numeric" placeholder="e.g. 1 house, 4 flats, 6 units" className={input} /></div>
+      <fieldset>
+        <legend className={label}>Management services you need</legend>
+        <div className="space-y-2">
+          {["Tenant communication", "Rental administration", "Maintenance coordination"].map(svc => (
+            <label key={svc} className="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer">
+              <input type="checkbox" name="services" value={svc} className="w-4 h-4 accent-[#c90000]" /> {svc}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div><label htmlFor="m-msg" className={label}>Message</label><textarea id="m-msg" name="message" rows={4} className={input} placeholder="Tell us about the property and what you need help with…" /></div>
       <button disabled={state === "sending"} className="w-full bg-gold hover:bg-gold-dark text-white font-bold py-3.5 rounded-lg disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Discuss Property Management"}
@@ -146,7 +159,7 @@ export function ManagementForm() {
 }
 
 export function GeneralEnquiryForm() {
-  const { state, error, onSubmit } = useSubmit(submitGeneralEnquiry);
+  const { state, error, onSubmit } = useSubmit(submitGeneralEnquiry, "general_enquiry");
   if (state === "done") return doneBox("Thank you — your message has been sent. We’ll reply shortly.");
   return (
     <form onSubmit={onSubmit} className="space-y-4">

@@ -30,7 +30,7 @@ export default function AboutPage() {
           <p className="font-serif text-lg font-bold text-navy">Your property. Your ambitions. Our commitment.</p>
         </div>
         <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
-          <Image src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1400&q=80" alt="A conversation with our team about your next move" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+          <Image src="/team/team-group.jpg" alt="The Assured Properties team in our office" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
         </div>
       </div>
 
@@ -38,9 +38,14 @@ export default function AboutPage() {
       <p className="text-slate-600 mt-2 max-w-2xl">Fresh perspectives. Shared ambition. Behind Assured Properties is a team that believes professionalism and personality belong together.</p>
       <div className="grid gap-5 md:grid-cols-3 mt-8">
         {agents.map(a => (
-          <article key={a.id} className="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col">
-            <span className="flex justify-center"><AgentAvatar agent={a} size={88} /></span>
-            <h3 className="font-serif text-lg font-bold text-navy mt-3 text-center">{a.name}</h3>
+          <article key={a.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+            <a href={`/agents/${a.id}`} className="relative block aspect-[4/3] bg-slate-100" aria-label={`View ${a.name}'s profile`}>
+              {a.photo
+                ? <Image src={a.photo} alt={a.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-top" />
+                : <span className="grid place-items-center h-full"><AgentAvatar agent={a} size={88} /></span>}
+            </a>
+            <div className="p-6 flex flex-col flex-1">
+            <h3 className="font-serif text-lg font-bold text-navy text-center"><a href={`/agents/${a.id}`} className="hover:text-gold transition">{a.name}</a></h3>
             <p className="text-sm font-bold text-gold text-center">{a.title}</p>
             {a.bio && <p className="text-sm text-slate-600 leading-relaxed mt-3 flex-1">{a.bio}</p>}
             <div className="flex justify-center gap-2 mt-4">
@@ -48,8 +53,20 @@ export default function AboutPage() {
               <a href={whatsappLink(a.whatsapp, `Hello ${a.name.split(" ")[0]}, I'd like to enquire about a property.`)} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full bg-[#178a44] text-white hover:bg-[#12703a] transition"><MessageCircle className="w-4 h-4" /></a>
               <a href={`mailto:${a.email}`} aria-label={`Email ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-white transition"><Mail className="w-4 h-4" /></a>
             </div>
+            </div>
           </article>
         ))}
+      </div>
+
+      <div className="grid gap-5 md:grid-cols-2 mt-12">
+        <figure className="relative aspect-[16/10] rounded-2xl overflow-hidden">
+          <Image src="/team/viewing-mandy.jpg" alt="Mandy Stephanus showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+          <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-dark/80 to-transparent text-white text-sm font-semibold px-5 pt-10 pb-4">Out with clients, every week</figcaption>
+        </figure>
+        <figure className="relative aspect-[16/10] rounded-2xl overflow-hidden">
+          <Image src="/team/viewing-jessica.jpg" alt="Jessica Gertze showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+          <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-dark/80 to-transparent text-white text-sm font-semibold px-5 pt-10 pb-4">Professional presentation, personal service</figcaption>
+        </figure>
       </div>
 
       <div className="grid md:grid-cols-2 gap-5 mt-12">

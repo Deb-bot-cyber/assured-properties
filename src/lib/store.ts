@@ -55,6 +55,36 @@ export function getFeatured(limit = 6) {
 export function getAgent(id: string) {
   return readStore().agents.find(a => a.id === id) ?? readStore().agents[0];
 }
+
+/* ---------- anonymous demand snapshot (Launch Brief 03C/03E) ---------- */
+
+/** Brackets with fewer than this many people are withheld publicly (small-count suppression). */
+export const DEMAND_SUPPRESS_BELOW = 5;
+/** Snapshots older than this are hidden publicly as stale. */
+export const DEMAND_STALE_DAYS = 30;
+
+export const demandTotal = (brackets: { count: number }[]) => brackets.reduce((s, b) => s + b.count, 0);
+export const visibleBrackets = (brackets: { label: string; count: number }[]) =>
+  brackets.filter(b => b.count >= DEMAND_SUPPRESS_BELOW);
+
+/**
+ * Public demand, or null when figures must be hidden: unpublished, stale
+ * (>30 days), or no verified registrations yet. Preview (admin only) bypasses.
+ */
+export function getPublicDemand(preview = false) {
+  const d = readStore().demand;
+  if (!d) return null;
+  if (preview) return d;
+  if (d.status !== "published" || !d.snapshotDate) return null;
+  const ageDays = (Date.now() - +new Date(d.snapshotDate)) / 86_400_000;
+  if (Number.isNaN(ageDays) || ageDays > DEMAND_STALE_DAYS) return null;
+  if (demandTotal(d.buyerBrackets) === 0 && demandTotal(d.tenantBrackets) === 0) return null;
+  return d;
+}
+export const isDemandStale = (snapshotDate: string) => {
+  const age = (Date.now() - +new Date(snapshotDate)) / 86_400_000;
+  return Number.isNaN(age) || age > DEMAND_STALE_DAYS;
+};
 export function uniqueSlug(title: string, excludeId?: string) {
   const s = readStore(); const base = slugify(title); let slug = base; let i = 2;
   while (s.properties.some(p => p.slug === slug && p.id !== excludeId)) slug = `${base}-${i++}`;

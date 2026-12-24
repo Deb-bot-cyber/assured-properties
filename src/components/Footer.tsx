@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, MessageCircle, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 import { site, agencyWhatsapp } from "@/lib/site";
 
 export default function Footer() {
@@ -14,11 +14,7 @@ export default function Footer() {
           </span>
           <p className="text-sm text-slate-400">A modern property brand. Proudly Namibian. Serious about service.</p>
           <p className="text-sm text-slate-400 mt-1">100% Namibian-owned estate agency.</p>
-          <div className="flex gap-2 mt-4">
-            {[{ Icon: Facebook, label: "Facebook" }, { Icon: Instagram, label: "Instagram" }, { Icon: Linkedin, label: "LinkedIn" }].map(({ Icon, label }) => (
-              <a key={label} href="#" aria-label={label} className="grid place-items-center w-9 h-9 rounded-full bg-white/10 hover:bg-gold hover:text-white transition"><Icon className="w-4 h-4" /></a>
-            ))}
-          </div>
+          {/* Social icons hidden until verified profile URLs are supplied (Launch Brief 04) */}
         </div>
         <nav aria-label="Properties">
           <h3 className="text-white font-bold mb-3 font-serif">Properties</h3>

@@ -3,20 +3,25 @@ import Image from "next/image";
 import { Suspense } from "react";
 import {
   ArrowRight, Phone, MessageCircle, Tag, Search, KeyRound, ClipboardList,
-  HeartHandshake, Landmark, Lightbulb, Handshake, Flag, CalendarClock,
+  HeartHandshake, Landmark, Lightbulb, Handshake, Flag,
 } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
 import AgentAvatar from "@/components/AgentAvatar";
-import { getFeatured, searchProperties, readStore } from "@/lib/store";
+import { getFeatured, searchProperties, readStore, getPublicDemand, demandTotal } from "@/lib/store";
+import { formatDate } from "@/lib/format";
 import { site, agencyWhatsapp } from "@/lib/site";
 
-/** Homepage copy & structure per Assured Properties Brand Guide (pp.2–3, 5). */
+/** Homepage copy & structure per Assured Properties Brand Guide (pp.2–3, 5). Dynamic so featured stock and published demand figures are always current (and hide when stale). */
+export const dynamic = "force-dynamic";
 export default function HomePage() {
   const featured = getFeatured(6);
   const buyCount = searchProperties({ listingType: "buy" }).length;
   const rentCount = searchProperties({ listingType: "rent" }).length;
   const agents = readStore().agents;
+  const demand = getPublicDemand();
+  const buyersTotal = demand ? demandTotal(demand.buyerBrackets) : 0;
+  const tenantsTotal = demand ? demandTotal(demand.tenantBrackets) : 0;
 
   const services = [
     {
@@ -34,7 +39,7 @@ export default function HomePage() {
       text: "From comfortable homes to practical business premises, we connect tenants and landlords through a straightforward, personalised rental experience. Our focus is on finding the right fit for both parties.",
       ctas: [
         { label: "Find a Rental", href: "/rent", primary: true },
-        { label: "Find a Tenant", href: "/sell", primary: false },
+        { label: "Find a Tenant", href: "/sell?intent=letting", primary: false },
       ],
     },
     {
@@ -58,20 +63,20 @@ export default function HomePage() {
       <section className="relative bg-navy-dark">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
           alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover opacity-40" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-14 sm:py-20">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
           <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs sm:text-sm mb-3">Quality Assured</p>
           <h1 className="font-serif text-4xl sm:text-6xl font-extrabold text-white max-w-3xl leading-[1.05]">Your Next Move, Assured.</h1>
           <p className="font-serif text-xl sm:text-2xl text-white mt-4 max-w-2xl">A fresh approach to property. A personal commitment to you.</p>
-          <p className="text-slate-200 mt-3 max-w-xl">Whether you’re buying, selling, renting or investing, we’re here to make your property journey simpler, smarter and more personal.</p>
-          <div className="flex flex-wrap gap-3 mt-7">
+          <p className="text-slate-200 mt-3 max-w-xl">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
+          <div className="flex flex-wrap gap-3 mt-6">
             <Link href="/buy" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg">
-              Explore Properties <ArrowRight className="w-5 h-5" />
+              Find a Property <ArrowRight className="w-5 h-5" />
             </Link>
             <Link href="/sell" className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-navy font-bold px-6 py-3.5 rounded-lg transition">
               List Your Property
             </Link>
           </div>
-          <div className="mt-10">
+          <div className="mt-7">
             <Suspense fallback={<div className="bg-white rounded-2xl p-5 text-sm text-slate-500">Loading search…</div>}>
               <SearchBar defaultType="buy" />
             </Suspense>
@@ -86,13 +91,97 @@ export default function HomePage() {
             <h2 id="featured-heading" className="font-serif text-3xl font-bold text-navy">Featured Properties</h2>
             <p className="text-slate-600 mt-1">Live listings, presented properly.</p>
           </div>
-          <Link href="/buy" className="hidden sm:inline-flex items-center gap-1.5 font-bold text-navy hover:text-gold">View all <ArrowRight className="w-4 h-4" /></Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/buy" className="hidden sm:inline-flex font-semibold text-navy hover:text-gold px-2 py-1">Sale listings</Link>
+            <Link href="/rent" className="hidden sm:inline-flex font-semibold text-navy hover:text-gold px-2 py-1">Rental listings</Link>
+            <Link href="/properties" className="inline-flex items-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white transition font-bold px-4 py-2 rounded-lg text-sm">View all properties <ArrowRight className="w-4 h-4" /></Link>
+          </div>
         </div>
         {featured.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map(p => <PropertyCard key={p.id} p={p} />)}
           </div>
         ) : <p className="text-slate-500">Featured properties will appear here soon.</p>}
+      </section>
+
+      {/* ASSURED PROPERTY MATCH — anonymous demand (Launch Brief 03C).
+          Real published figures only; otherwise a neutral invitation (never demo numbers). */}
+      <section className="bg-sand border-y border-slate-200" aria-labelledby="match-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
+          <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs">Assured Property Match</p>
+          <h2 id="match-heading" className="font-serif text-3xl font-bold text-navy mt-1">See who is actively looking</h2>
+          <p className="text-slate-600 mt-1">Are you selling or letting? View current buyer and rental demand.</p>
+          <div className="grid gap-5 md:grid-cols-2 mt-7">
+            <div className="rounded-2xl bg-navy text-white p-6 sm:p-7 flex flex-col">
+              {demand && buyersTotal > 0 ? (
+                <>
+                  <p className="font-serif text-5xl font-extrabold">{buyersTotal}</p>
+                  <p className="font-bold text-lg mt-1">Buyers with verified bank pre-approvals</p>
+                  <Link href="/demand#buyers" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-gold-light">View buyer demand <ArrowRight className="w-4 h-4" /></Link>
+                </>
+              ) : (
+                <>
+                  <p className="font-serif text-2xl font-bold">Verified buyers are registering now</p>
+                  <p className="text-slate-200 text-sm mt-2 flex-1">Pre-approved buyers share their budgets and preferred areas with us — list your property to reach them.</p>
+                  <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-gold-light">Already pre-approved? Register <ArrowRight className="w-4 h-4" /></Link>
+                </>
+              )}
+            </div>
+            <div className="rounded-2xl bg-gold text-white p-6 sm:p-7 flex flex-col">
+              {demand && tenantsTotal > 0 ? (
+                <>
+                  <p className="font-serif text-5xl font-extrabold">{tenantsTotal}</p>
+                  <p className="font-bold text-lg mt-1">Active rental seekers</p>
+                  <Link href="/demand#tenants" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-red-100">View rental demand <ArrowRight className="w-4 h-4" /></Link>
+                </>
+              ) : (
+                <>
+                  <p className="font-serif text-2xl font-bold">Rental seekers are registering now</p>
+                  <p className="text-red-50 text-sm mt-2 flex-1">Tenants share their budgets and preferred areas. Let your property and meet the demand.</p>
+                  <Link href="/renter-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-red-100">Looking for a rental? Register <ArrowRight className="w-4 h-4" /></Link>
+                </>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-4">
+            <p className="text-sm text-slate-500 flex-1">
+              {demand ? <>Last updated: {formatDate(demand.snapshotDate)} · Anonymous figures only — no personal information is shown.</> : "Demand figures are published only when there is enough verified information to share safely."}
+            </p>
+            <Link href="/sell" className="inline-flex justify-center items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg shrink-0">List Your Property <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2 mt-5">
+            <div className="bg-white border border-slate-200 rounded-2xl p-5">
+              <h3 className="font-serif text-lg font-bold text-navy">Already pre-approved?</h3>
+              <p className="text-sm text-slate-600 mt-1">Tell us what you are looking for.</p>
+              <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 font-bold text-gold hover:text-gold-dark mt-3">Register buyer requirements <ArrowRight className="w-4 h-4" /></Link>
+            </div>
+            <div className="bg-white border border-slate-200 rounded-2xl p-5">
+              <h3 className="font-serif text-lg font-bold text-navy">Looking for a rental?</h3>
+              <p className="text-sm text-slate-600 mt-1">Tell us your budget and preferred area.</p>
+              <Link href="/renter-registration" className="inline-flex items-center gap-1.5 font-bold text-gold hover:text-gold-dark mt-3">Find my next home <ArrowRight className="w-4 h-4" /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Owner section — prominent, immediately after featured demand (Launch Brief 03) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-12" aria-labelledby="owner-heading">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden">
+            <Image src="/team/viewing-jessica.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+          </div>
+          <div>
+            <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs">For property owners</p>
+            <h2 id="owner-heading" className="font-serif text-3xl font-bold text-navy mt-1">Thinking of selling or renting out your property?</h2>
+            <p className="text-slate-600 mt-3 leading-relaxed">Let us help you explore your options, present your property professionally and connect with prospective buyers or tenants.</p>
+            <div className="flex flex-wrap gap-2 mt-6">
+              <Link href="/sell" className="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg">List Your Property <ArrowRight className="w-4 h-4" /></Link>
+              <Link href="/sell?intent=letting" className="inline-flex items-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-5 py-3 rounded-lg transition">Find a Tenant</Link>
+              <Link href="/management" className="inline-flex items-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-5 py-3 rounded-lg transition">Discuss Property Management</Link>
+            </div>
+            <p className="text-xs text-slate-400 mt-3">A market price assessment is not a formal valuation.</p>
+          </div>
+        </div>
       </section>
 
       {/* Buy / Rent choices */}
@@ -165,7 +254,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 py-14 text-center">
           <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">About us</p>
           <h2 id="about-heading" className="font-serif text-3xl font-bold text-navy">A fresh perspective. A personal commitment.</h2>
-          <p className="text-slate-600 mt-4 leading-relaxed">
+          <div className="relative aspect-[16/7] rounded-2xl overflow-hidden mt-6">
+            <Image src="/team/viewing-mandy.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 768px) 100vw, 760px" className="object-cover" />
+          </div>
+          <p className="text-slate-600 mt-5 leading-relaxed">
             At Assured Properties, we believe property is about more than buildings. It’s about people, possibilities and the decisions that shape their future.
             We are a proudly 100% Namibian-owned estate agency, founded by Gavin Kandombo, a young entrepreneur whose extensive background in banking and
             financial services has shaped his appreciation for people, business and informed financial decisions.
@@ -184,11 +276,14 @@ export default function HomePage() {
         </div>
         <div className="grid gap-5 sm:grid-cols-3 mt-8">
           {agents.map(a => (
-            <article key={a.id} className="bg-white border border-slate-200 rounded-2xl p-6 text-center">
-              <span className="flex justify-center"><AgentAvatar agent={a} size={72} /></span>
-              <h3 className="font-serif text-lg font-bold text-navy mt-3">{a.name}</h3>
+            <Link key={a.id} href={`/agents/${a.id}`} className="group bg-white border border-slate-200 rounded-2xl p-6 text-center hover:shadow-md transition">
+              <span className="block relative w-[72px] h-[72px] mx-auto rounded-full overflow-hidden bg-slate-100">
+                <AgentAvatar agent={a} size={72} />
+              </span>
+              <h3 className="font-serif text-lg font-bold text-navy mt-3 group-hover:text-gold transition">{a.name}</h3>
               <p className="text-sm font-semibold text-gold">{a.title}</p>
-            </article>
+              <span className="inline-flex items-center gap-1 text-sm font-semibold text-navy mt-2">View profile <ArrowRight className="w-3.5 h-3.5" /></span>
+            </Link>
           ))}
         </div>
       </section>
@@ -200,7 +295,7 @@ export default function HomePage() {
           <p className="text-slate-200 mt-3 max-w-xl mx-auto">Thinking about selling, searching for your next home or exploring property opportunities? Whatever stage you’re at, we’d love to hear from you.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-7">
             <a href={site.phoneHref} className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg"><Phone className="w-5 h-5" /> Speak to an Agent</a>
-            <Link href="/buy" className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-navy font-bold px-6 py-3.5 rounded-lg transition"><CalendarClock className="w-5 h-5" /> Arrange a Viewing</Link>
+            <Link href="/buy" className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-navy font-bold px-6 py-3.5 rounded-lg transition">Browse Properties <ArrowRight className="w-5 h-5" /></Link>
             <a href={agencyWhatsapp("Hello Assured Properties, I'd like to enquire about a property.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#178a44] hover:bg-[#12703a] text-white font-bold px-6 py-3.5 rounded-lg"><MessageCircle className="w-5 h-5" /> WhatsApp</a>
           </div>
         </div>

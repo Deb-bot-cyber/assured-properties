@@ -24,6 +24,8 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
   const [erfSize, setErfSize] = useState(initial?.erfSize ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [featuresText, setFeaturesText] = useState(initial?.features.join("\n") ?? "");
+  const [detailsText, setDetailsText] = useState(initial?.details?.join("\n") ?? "");
+  const [videoUrl, setVideoUrl] = useState(initial?.videoUrl ?? "");
   const [agentId, setAgentId] = useState(initial?.agentId ?? agents[0]?.id ?? "");
   const [status, setStatus] = useState<Property["status"]>(initial?.status ?? "available");
   const [featured, setFeatured] = useState(initial?.featured ?? false);
@@ -64,6 +66,8 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
       garages: garages === "" ? undefined : Number(garages), floorSize: Number(floorSize) || 0,
       erfSize: erfSize === "" ? undefined : Number(erfSize), description,
       features: featuresText.split("\n").map(s => s.trim()).filter(Boolean),
+      details: detailsText.split("\n").map(s => s.trim()).filter(Boolean),
+      videoUrl: videoUrl.trim() || undefined,
       agentId, status, publication, featured, images,
     };
     try { await saveProperty(payload); }
@@ -114,6 +118,11 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
           <textarea id="pf-desc" rows={5} className={input} value={description} onChange={e => setDescription(e.target.value)} /></div>
         <div><label htmlFor="pf-feat" className={label}>Features (one per line)</label>
           <textarea id="pf-feat" rows={4} className={input} value={featuresText} onChange={e => setFeaturesText(e.target.value)} placeholder={"Built-in braai\nBorehole\nAlarm system"} /></div>
+        <div><label htmlFor="pf-details" className={label}>Sale / rental details (optional, one per line as “Label: value”)</label>
+          <textarea id="pf-details" rows={4} className={input} value={detailsText} onChange={e => setDetailsText(e.target.value)} placeholder={"Deposit: N$15,000\nLease term: 12 months\nPet policy: Small pets allowed\nZoning: Commercial"} />
+          <p className="text-xs text-slate-400 mt-1">Only add verified details you have confirmed (deposit, move-in date, utilities, lease term, pet policy; or zoning, parking, operating costs, VAT).</p></div>
+        <div><label htmlFor="pf-video" className={label}>Video walkthrough URL (optional)</label>
+          <input id="pf-video" className={input} value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="YouTube, Vimeo or direct .mp4 link" /></div>
         <label className="flex items-center gap-2.5 text-sm font-medium text-navy cursor-pointer">
           <input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)} className="w-4 h-4 accent-[#0f2a44]" />
           Featured property (shown near the top of the homepage)

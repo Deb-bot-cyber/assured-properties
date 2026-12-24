@@ -6,7 +6,8 @@ import { Phone, MessageCircle, Info } from "lucide-react";
 export const metadata: Metadata = { title: "Sell Your Property" };
 
 /** Property Sales copy from the Brand Guide (p.3). */
-export default function SellPage() {
+export default async function SellPage({ searchParams }: { searchParams: Promise<{ intent?: string }> }) {
+  const intent = (await searchParams).intent === "letting" ? "letting" : "selling";
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 pb-16 grid lg:grid-cols-[1fr_480px] gap-10 items-start">
       <div>
@@ -37,7 +38,7 @@ export default function SellPage() {
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6" aria-label="Request a property assessment">
         <h2 className="font-serif text-xl font-bold text-navy mb-1">Request Property Assessment</h2>
         <p className="text-sm text-slate-500 mb-4">Selling? Choose “Selling” below. Landlord? Choose “Letting”.</p>
-        <SellForm />
+        <SellForm defaultIntent={intent} />
       </section>
     </div>
   );
