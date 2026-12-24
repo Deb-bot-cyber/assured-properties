@@ -6,7 +6,7 @@ import { readStore } from "@/lib/store";
 import { formatPrice, formatDate, statusLabel } from "@/lib/format";
 import { PropertyRowActions } from "@/components/AdminActions";
 
-export const metadata: Metadata = { title: "Properties", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Listings", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 const pubCls: Record<string, string> = { published: "bg-emerald-100 text-emerald-800", draft: "bg-amber-100 text-amber-800", archived: "bg-slate-200 text-slate-600" };
@@ -17,7 +17,7 @@ export default function AdminPropertiesPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-navy">Properties</h1>
+          <h1 className="font-serif text-3xl font-bold text-navy">Listings</h1>
           <p className="text-slate-500 text-sm mt-1">Publication state (Draft / Published / Archived) controls public visibility, separately from market status.</p>
         </div>
         <Link href="/admin/properties/new" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg">

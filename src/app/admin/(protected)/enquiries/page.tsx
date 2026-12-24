@@ -20,7 +20,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
 
   return (
     <div>
-      <h1 className="font-serif text-3xl font-bold text-navy">Enquiries &amp; Sell Leads</h1>
+      <h1 className="font-serif text-3xl font-bold text-navy">Ordinary enquiries</h1>
       <p className="text-slate-500 text-sm mt-1 mb-5">Property enquiries from listing pages, general messages, and “Sell Your Property” requests.</p>
       <div className="flex gap-2 mb-5">
         {tab("/admin/enquiries", "All", !filter)}

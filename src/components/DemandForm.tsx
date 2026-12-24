@@ -7,17 +7,17 @@ import type { DemandBracket, DemandSnapshot } from "@/lib/types";
 
 const input = "rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold w-full";
 
-function BracketRows({ title, rows, setRows }: {
+function BracketRows({ title, rows, setRows, flush = false }: {
   title: string; rows: DemandBracket[];
-  setRows: (rows: DemandBracket[]) => void;
+  setRows: (rows: DemandBracket[]) => void; flush?: boolean;
 }) {
   const total = rows.reduce((s, b) => s + (Number(b.count) || 0), 0);
   const update = (i: number, patch: Partial<DemandBracket>) =>
     setRows(rows.map((r, x) => x === i ? { ...r, ...patch } : r));
   return (
-    <fieldset className="bg-white border border-slate-200 rounded-2xl p-5">
+    <fieldset className={flush ? "border-0 p-0 m-0 min-w-0" : "bg-white border border-slate-200 rounded-2xl p-5"}>
       <legend className="sr-only">{title}</legend>
-      <h3 className="font-serif text-lg font-bold text-navy">{title}</h3>
+      <h3 className={flush ? "text-base font-bold text-navy" : "font-serif text-lg font-bold text-navy"}>{title}</h3>
       <div className="mt-3 space-y-2">
         {rows.map((b, i) => (
           <div key={i} className="flex items-center gap-2">
@@ -81,10 +81,25 @@ export default function DemandForm({ initial }: { initial: DemandSnapshot }) {
         </p>
       )}
 
-      <div className="grid lg:grid-cols-2 gap-5 mt-5">
-        <BracketRows title="Purchase budget — verified buyers" rows={buyers} setRows={setBuyers} />
-        <BracketRows title="Monthly rental — rental seekers" rows={tenants} setRows={setTenants} />
-      </div>
+      <section className="bg-white border border-slate-200 rounded-2xl mt-5 overflow-hidden" aria-label="Price band counts">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-baseline justify-between gap-3">
+          <h3 className="font-serif text-lg font-bold text-navy">Price band counts</h3>
+          <span className="text-xs text-slate-400">Anonymous totals only</span>
+        </div>
+        <div className="grid md:grid-cols-2">
+          <div className="p-5 md:border-r border-slate-100">
+            <BracketRows title="Purchase budget" rows={buyers} setRows={setBuyers} flush />
+          </div>
+          <div className="p-5">
+            <BracketRows title="Monthly rental" rows={tenants} setRows={setTenants} flush />
+          </div>
+        </div>
+        {small.length === 0 && (
+          <p className="mx-5 mb-5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-2.5 text-sm font-medium" role="status">
+            ✓ Totals reconcile. No low-count categories in this snapshot.
+          </p>
+        )}
+      </section>
 
       <p className="bg-sand border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-600 mt-5">
         Hide small or stale counts. Never enter client names, letters, contact details or reference reports here — anonymous aggregate totals only.

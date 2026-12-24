@@ -5,7 +5,7 @@ import { getAdminCounts } from "@/lib/actions";
 import { readStore } from "@/lib/store";
 import { formatDateTime } from "@/lib/format";
 
-export const metadata: Metadata = { title: "Dashboard", robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: "Overview", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
@@ -28,7 +28,7 @@ export default async function DashboardPage() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-navy">Dashboard</h1>
+          <h1 className="font-serif text-3xl font-bold text-navy">Overview</h1>
           <p className="text-slate-500 text-sm mt-1">What needs your attention today.</p>
         </div>
         <Link href="/admin/properties/new" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg">
