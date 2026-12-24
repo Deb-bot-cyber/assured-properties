@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, Pencil, Ellipsis, Tag, BadgeDollarSign, Star, Archive, RotateCcw, Undo2, Trash2 } from "lucide-react";
 import { setPropertyStatus, setPublication, toggleFeatured, deleteProperty, setEnquiryStatus, setViewingStatus } from "@/lib/actions";
@@ -17,12 +17,44 @@ export function PropertyRowActions({ p }: { p: Property }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const askConfirm = useConfirm();
   const run = (fn: () => Promise<void>) => start(async () => { await fn(); setOpen(false); router.refresh(); });
+
+  const toggleMenu = () => {
+    if (open) { setOpen(false); return; }
+    const rect = btnRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const menuH = 340; // flips above the button when there isn't room below
+    const top = rect.bottom + 8 + menuH > window.innerHeight ? Math.max(8, rect.top - menuH - 8) : rect.bottom + 8;
+    setPos({ top, right: window.innerWidth - rect.right });
+    setOpen(true);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (!btnRef.current?.contains(e.target as Node) && !menuRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const onScrollOrResize = () => setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onScrollOrResize);
+    window.addEventListener("scroll", onScrollOrResize, true);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener("scroll", onScrollOrResize, true);
+    };
+  }, [open]);
   const closedLabel = p.listingType === "buy" ? "Mark Sold" : "Mark Rented";
   const isLive = p.publication === "published";
   return (
-    <div className="flex flex-col items-end gap-2 min-w-44">
+    <div className="relative flex flex-col items-end gap-2 min-w-44">
       <div className="flex items-center gap-2">
         {isLive ? (
           <a href={`/properties/${p.slug}`} target="_blank" rel="noreferrer" title="View on website"
@@ -39,14 +71,15 @@ export function PropertyRowActions({ p }: { p: Property }) {
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy text-white text-[13px] font-bold hover:bg-navy-light shadow-sm transition">
           <Pencil className="w-4 h-4" /> Edit
         </a>
-        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="More actions"
+        <button ref={btnRef} type="button" onClick={toggleMenu} aria-expanded={open} aria-haspopup="menu" aria-label="More actions"
           className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg border text-[13px] font-semibold shadow-sm transition ${open ? "border-navy bg-navy text-white" : "border-slate-300 bg-white text-slate-600 hover:border-navy/40 hover:text-navy"}`}>
           <Ellipsis className="w-4 h-4" /> More
         </button>
       </div>
 
-      {open && (
-        <div className="w-52 rounded-xl border border-slate-200 bg-white shadow-xl p-1.5 space-y-0.5" role="menu" aria-label="More actions">
+      {open && pos && (
+        <div ref={menuRef} style={{ top: pos.top, right: pos.right }}
+          className="fixed z-[60] w-52 rounded-xl border border-slate-200 bg-white shadow-2xl p-1.5 space-y-0.5 animate-fade-up" role="menu" aria-label="More actions">
           <p className="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Change status</p>
           {p.status === "available" && (
             <button disabled={pending} className={menuBtn} onClick={() => run(() => setPropertyStatus(p.id, "under-offer"))}>
