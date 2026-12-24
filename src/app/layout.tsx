@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Lato } from "next/font/google";
 import "./globals.css";
 import { site, siteUrl } from "@/lib/site";
 
-/** Editorial serif display headings (Playfair Display) · Inter body — clean modern direction. */
-const montserrat = Playfair_Display({ subsets: ["latin"], weight: ["500", "600", "700", "800"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+/** Lato across the whole project: regular/bold body + heavy display headings. */
+const lato = Lato({ subsets: ["latin"], weight: ["400", "700", "900"], style: ["normal", "italic"], variable: "--font-sans", display: "swap" });
+const latoDisplay = Lato({ subsets: ["latin"], weight: ["700", "900"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
 /** Suggested homepage SEO from the Brand Guide (p.5). */
 export const metadata: Metadata = {
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 /** Root shell only — public chrome lives in (public)/layout.tsx; admin has its own shell with a blank top bar. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${inter.variable}`}>
+    <html lang="en" className={`${lato.variable} ${latoDisplay.variable}`}>
       <body className="min-h-screen flex flex-col font-sans">{children}</body>
     </html>
   );

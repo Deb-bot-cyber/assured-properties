@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Inter", ui-sans-system, system-ui, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Lato", ui-sans-system, system-ui, sans-serif;
+  --font-serif: "Lato", system-ui, sans-serif;
 }
 html { scroll-behavior: smooth; }
 body { @apply bg-sand text-ink antialiased; }
