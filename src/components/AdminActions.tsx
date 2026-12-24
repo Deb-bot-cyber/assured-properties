@@ -17,7 +17,7 @@ export function PropertyRowActions({ p }: { p: Property }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [open, setOpen] = useState(false);
-  const [pos, setPos] = useState<{ top: number; right: number } | null>(null);
+  const [pos, setPos] = useState<{ top: number; right: number; flipped: boolean } | null>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const askConfirm = useConfirm();
@@ -27,11 +27,27 @@ export function PropertyRowActions({ p }: { p: Property }) {
     if (open) { setOpen(false); return; }
     const rect = btnRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const menuH = 340; // flips above the button when there isn't room below
-    const top = rect.bottom + 8 + menuH > window.innerHeight ? Math.max(8, rect.top - menuH - 8) : rect.bottom + 8;
-    setPos({ top, right: window.innerWidth - rect.right });
+    const GAP = 6;
+    const estH = 340; // first estimate; corrected to the real height below once rendered
+    const flipped = rect.bottom + GAP + estH > window.innerHeight;
+    setPos({
+      top: flipped ? Math.max(8, rect.top - estH - GAP) : rect.bottom + GAP,
+      right: window.innerWidth - rect.right,
+      flipped,
+    });
     setOpen(true);
   };
+
+  // Snap the menu to the exact measured height so it hugs its button (no floating gap).
+  useEffect(() => {
+    if (!open || !pos || !menuRef.current || !btnRef.current) return;
+    const rect = btnRef.current.getBoundingClientRect();
+    const h = menuRef.current.offsetHeight;
+    const GAP = 6;
+    const ideal = pos.flipped ? rect.top - h - GAP : rect.bottom + GAP;
+    if (Math.abs(ideal - pos.top) > 2) setPos({ ...pos, top: Math.max(8, ideal) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -78,8 +94,9 @@ export function PropertyRowActions({ p }: { p: Property }) {
       </div>
 
       {open && pos && (
-        <div ref={menuRef} style={{ top: pos.top, right: pos.right }}
-          className="fixed z-[60] w-52 rounded-xl border border-slate-200 bg-white shadow-2xl p-1.5 space-y-0.5 animate-fade-up" role="menu" aria-label="More actions">
+        <div ref={menuRef} style={{ top: pos.top, right: pos.right, transformOrigin: pos.flipped ? "bottom right" : "top right" }}
+          className="fixed z-[60] w-52 rounded-xl border border-slate-200 bg-white shadow-2xl p-1.5 space-y-0.5 animate-menu-in" role="menu" aria-label="More actions">
+          <span aria-hidden="true" className={`absolute right-9 w-3 h-3 bg-white rotate-45 ${pos.flipped ? "-bottom-[7px] border-b border-r border-slate-200" : "-top-[7px] border-t border-l border-slate-200"}`} />
           <p className="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Change status</p>
           {p.status === "available" && (
             <button disabled={pending} className={menuBtn} onClick={() => run(() => setPropertyStatus(p.id, "under-offer"))}>
