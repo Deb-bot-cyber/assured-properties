@@ -3,6 +3,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, Pencil, Ellipsis, Tag, BadgeDollarSign, Star, Archive, RotateCcw, Undo2, Trash2 } from "lucide-react";
 import { setPropertyStatus, setPublication, toggleFeatured, deleteProperty, setEnquiryStatus, setViewingStatus } from "@/lib/actions";
+import { useConfirm } from "@/components/ConfirmDialog";
 import type { Property } from "@/lib/types";
 
 const menuBtn = "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-[13px] font-semibold text-slate-700 hover:bg-sand hover:text-navy transition disabled:opacity-50 whitespace-nowrap";
@@ -16,6 +17,7 @@ export function PropertyRowActions({ p }: { p: Property }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [open, setOpen] = useState(false);
+  const askConfirm = useConfirm();
   const run = (fn: () => Promise<void>) => start(async () => { await fn(); setOpen(false); router.refresh(); });
   const closedLabel = p.listingType === "buy" ? "Mark Sold" : "Mark Rented";
   const isLive = p.publication === "published";
@@ -83,7 +85,15 @@ export function PropertyRowActions({ p }: { p: Property }) {
 
           <div className="border-t border-slate-100 mt-1.5 pt-1.5">
             <button disabled={pending} className={`${menuBtn} text-red-700 hover:bg-red-50 hover:text-red-700`}
-              onClick={() => { if (confirm("Delete this property permanently? This cannot be undone.")) run(() => deleteProperty(p.id)); }}>
+              onClick={async () => {
+                const ok = await askConfirm({
+                  title: "Delete this property?",
+                  message: `“${p.title}” (${p.reference}) will be permanently deleted, including its photos. This cannot be undone.`,
+                  confirmLabel: "Delete property",
+                  destructive: true,
+                });
+                if (ok) run(() => deleteProperty(p.id));
+              }}>
               <Trash2 className="w-4 h-4" /> Delete property
             </button>
           </div>

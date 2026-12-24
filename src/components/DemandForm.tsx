@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Eye, Lock } from "lucide-react";
 import { saveDemand, unpublishDemand } from "@/lib/actions";
+import { useConfirm } from "@/components/ConfirmDialog";
 import type { DemandBracket, DemandSnapshot } from "@/lib/types";
 
 const input = "rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold w-full transition";
@@ -38,6 +39,7 @@ function BracketRows({ title, rows, setRows, flush = false }: {
 
 export default function DemandForm({ initial }: { initial: DemandSnapshot }) {
   const router = useRouter();
+  const askConfirm = useConfirm();
   const [date, setDate] = useState(initial.snapshotDate || "");
   const [buyers, setBuyers] = useState<DemandBracket[]>(initial.buyerBrackets);
   const [tenants, setTenants] = useState<DemandBracket[]>(initial.tenantBrackets);
@@ -115,12 +117,26 @@ export default function DemandForm({ initial }: { initial: DemandSnapshot }) {
           <Eye className="w-4 h-4" /> Preview
         </a>
         {status === "published" ? (
-          <button type="button" disabled={!!busy} onClick={async () => { if (confirm("Unpublish these figures? The public site will show the neutral invitation instead.")) { setBusy("unpublish"); await unpublishDemand(); setStatus("draft"); setBusy(null); router.refresh(); } }}
+          <button type="button" disabled={!!busy} onClick={async () => {
+            const ok = await askConfirm({
+              title: "Unpublish demand figures?",
+              message: "The public site will show the neutral invitation instead of the counts. Your draft figures stay saved here.",
+              confirmLabel: "Unpublish",
+            });
+            if (ok) { setBusy("unpublish"); await unpublishDemand(); setStatus("draft"); setBusy(null); router.refresh(); }
+          }}
             className="inline-flex items-center gap-2 border-2 border-red-300 text-red-700 font-bold px-5 py-3 rounded-lg hover:bg-red-50 disabled:opacity-60">
             {busy === "unpublish" && <Loader2 className="w-4 h-4 animate-spin" />} Unpublish
           </button>
         ) : (
-          <button type="button" disabled={!!busy || future} onClick={() => { if (confirm("Publish these anonymous figures on the public website?")) save("published"); }}
+          <button type="button" disabled={!!busy || future} onClick={async () => {
+            const ok = await askConfirm({
+              title: "Publish demand figures?",
+              message: "These anonymous totals and brackets will become visible on the public Buyer & Tenant Demand page and the homepage Property Match section.",
+              confirmLabel: "Publish counts",
+            });
+            if (ok) save("published");
+          }}
             className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg disabled:opacity-60">
             {busy === "published" && <Loader2 className="w-4 h-4 animate-spin" />} Publish counts
           </button>

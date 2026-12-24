@@ -7,6 +7,7 @@ import {
   LayoutDashboard, Building2, Mail, CalendarClock, ChartColumn, Settings, LogOut, Lock, Menu, X,
 } from "lucide-react";
 import { logoutAction } from "@/lib/actions";
+import { ConfirmProvider } from "@/components/ConfirmDialog";
 
 /** Admin sidebar per Launch Brief Appendix 05: Overview · Listings · Ordinary enquiries · Viewing requests · Demand figures · Settings. */
 const links = [
@@ -85,7 +86,9 @@ export default function AdminNav({ newEnq = 0, newView = 0, email = "", children
             </button>
           </form>
         </header>
-        <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-5 sm:py-6 pb-10">{children}</main>
+        <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-5 sm:py-6 pb-10">
+          <ConfirmProvider>{children}</ConfirmProvider>
+        </main>
       </div>
 
       {/* Mobile drawer */}
