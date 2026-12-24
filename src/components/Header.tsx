@@ -52,7 +52,7 @@ export default function Header() {
           ))}
           <div className="pt-2 pb-1">
             <Link href="/contact" onClick={() => setOpen(false)}
-              className="block text-center rounded-lg bg-gold hover:bg-gold-dark text-white font-bold py-3">
+              className="w-full btn-primary py-3">
               Contact Us
             </Link>
           </div>

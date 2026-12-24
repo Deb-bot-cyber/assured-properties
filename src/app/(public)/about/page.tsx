@@ -50,7 +50,7 @@ export default function AboutPage() {
             {a.bio && <p className="text-sm text-slate-600 leading-relaxed mt-3 flex-1">{a.bio}</p>}
             <div className="flex justify-center gap-2 mt-4">
               <a href={`tel:${a.phone.replace(/\s/g, "")}`} aria-label={`Call ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-white transition"><Phone className="w-4 h-4" /></a>
-              <a href={whatsappLink(a.whatsapp, `Hello ${a.name.split(" ")[0]}, I'd like to enquire about a property.`)} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full bg-[#178a44] text-white hover:bg-[#12703a] transition"><MessageCircle className="w-4 h-4" /></a>
+              <a href={whatsappLink(a.whatsapp, `Hello ${a.name.split(" ")[0]}, I'd like to enquire about a property.`)} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full bg-gradient-to-b from-[#20bd63] to-[#0f6e35] text-white shadow transition hover:brightness-110 hover:scale-105"><MessageCircle className="w-4 h-4" /></a>
               <a href={`mailto:${a.email}`} aria-label={`Email ${a.name}`} className="grid place-items-center w-10 h-10 rounded-full border-2 border-navy text-navy hover:bg-navy hover:text-white transition"><Mail className="w-4 h-4" /></a>
             </div>
             </div>

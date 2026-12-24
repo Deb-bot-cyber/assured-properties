@@ -30,8 +30,8 @@ export default async function SellPage({ searchParams }: { searchParams: Promise
         <div className="mt-6 bg-white border border-slate-200 rounded-2xl p-5 max-w-xl">
           <h2 className="font-bold text-navy">Prefer to talk first?</h2>
           <div className="flex flex-wrap gap-3 mt-3">
-            <a href={site.phoneHref} className="inline-flex items-center gap-2 border-2 border-navy text-navy font-bold px-4 py-2.5 rounded-lg"><Phone className="w-4 h-4" /> {site.phone}</a>
-            <a href={agencyWhatsapp("Hello, I'd like a free assessment for my property.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#178a44] text-white font-bold px-4 py-2.5 rounded-lg"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
+            <a href={site.phoneHref} className="inline-flex items-center gap-2 btn-outline px-4 py-2.5 rounded-lg"><Phone className="w-4 h-4" /> {site.phone}</a>
+            <a href={agencyWhatsapp("Hello, I'd like a free assessment for my property.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 btn-whatsapp font-bold px-4 py-2.5 rounded-lg"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
           </div>
         </div>
       </div>

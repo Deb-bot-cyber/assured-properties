@@ -145,10 +145,10 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
                 <span className="relative block aspect-[4/3] bg-slate-100">
                   <Image src={im.url} alt={im.alt} fill sizes="220px" className="object-cover" />
                 </span>
-                {i === 0 && <span className="absolute top-2 left-2 bg-gold text-white text-[11px] font-bold px-2 py-1 rounded-full">Cover</span>}
+                {i === 0 && <span className="absolute top-2 left-2 btn-primary text-[11px] font-bold px-2 py-1 rounded-full">Cover</span>}
                 <span className="absolute bottom-2 inset-x-2 flex justify-center gap-1">
                   <button type="button" onClick={() => move(i, -1)} aria-label="Move earlier" className="grid place-items-center w-8 h-8 rounded-full bg-white/95 text-navy shadow"><ChevronLeft className="w-4 h-4" /></button>
-                  <button type="button" onClick={() => setCover(i)} aria-label="Set as cover photo" className={`grid place-items-center w-8 h-8 rounded-full shadow ${i === 0 ? "bg-gold text-white" : "bg-white/95 text-navy"}`}><Star className="w-4 h-4" /></button>
+                  <button type="button" onClick={() => setCover(i)} aria-label="Set as cover photo" className={`grid place-items-center w-8 h-8 rounded-full shadow ${i === 0 ? "btn-primary" : "bg-white/95 text-navy"}`}><Star className="w-4 h-4" /></button>
                   <button type="button" onClick={() => move(i, 1)} aria-label="Move later" className="grid place-items-center w-8 h-8 rounded-full bg-white/95 text-navy shadow"><ChevronRight className="w-4 h-4" /></button>
                   <button type="button" onClick={() => setImages(prev => prev.filter((_, x) => x !== i))} aria-label="Delete photo" className="grid place-items-center w-8 h-8 rounded-full bg-white/95 text-red-600 shadow"><Trash2 className="w-4 h-4" /></button>
                 </span>
@@ -159,7 +159,7 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <button type="button" disabled={!!saving} onClick={() => save("draft")} className="border-2 border-navy text-navy font-bold px-6 py-3 rounded-lg hover:bg-sand disabled:opacity-60 inline-flex items-center gap-2">
+        <button type="button" disabled={!!saving} onClick={() => save("draft")} className="btn-outline px-6 py-3 rounded-lg hover:bg-sand disabled:opacity-60 inline-flex items-center gap-2">
           {saving === "draft" && <Loader2 className="w-4 h-4 animate-spin" />} Save Draft
         </button>
         <button type="button" disabled={!!saving} onClick={() => save("published")} className="bg-navy hover:bg-navy-light text-white font-bold px-6 py-3 rounded-lg disabled:opacity-60 inline-flex items-center gap-2">

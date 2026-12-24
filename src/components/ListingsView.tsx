@@ -29,9 +29,9 @@ export default function ListingsView({ listingType, heading, intro, sp }: {
         {listingType === "buy" ? (
           <a href="/buyer-registration" className="inline-flex items-center gap-1.5 bg-navy text-white font-bold px-4 py-2.5 rounded-lg text-sm hover:bg-navy-light">Already Pre-Approved? Register your requirements</a>
         ) : (
-          <a href="/renter-registration" className="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-4 py-2.5 rounded-lg text-sm">Find My Next Home — register your requirements</a>
+          <a href="/renter-registration" className="inline-flex items-center gap-1.5 btn-primary font-bold px-4 py-2.5 rounded-lg text-sm">Find My Next Home — register your requirements</a>
         )}
-        <a href="/demand" className="inline-flex items-center gap-1.5 border-2 border-navy text-navy font-bold px-4 py-2.5 rounded-lg text-sm hover:bg-navy hover:text-white transition">See buyer &amp; tenant demand</a>
+        <a href="/demand" className="inline-flex items-center gap-1.5 btn-outline px-4 py-2.5 rounded-lg text-sm hover:bg-navy hover:text-white transition">See buyer &amp; tenant demand</a>
       </div>
       <div className="mt-6">
         <Suspense fallback={<div className="bg-white rounded-2xl p-5 text-slate-500 text-sm">Loading search…</div>}>
@@ -55,10 +55,10 @@ export default function ListingsView({ listingType, heading, intro, sp }: {
           <p className="text-slate-500 text-sm mt-1">Try widening your price range or choosing another location — or tell us what you need and we’ll watch for it.</p>
           <div className="flex flex-wrap justify-center gap-2 mt-4">
             <a href={listingType === "buy" ? "/buy" : "/rent"} className="bg-navy text-white font-semibold px-5 py-2.5 rounded-lg">Clear filters</a>
-            <a href="/requirements" className="bg-gold hover:bg-gold-dark text-white font-bold px-5 py-2.5 rounded-lg">Tell Us What You Need</a>
+            <a href="/requirements" className="btn-primary font-bold px-5 py-2.5 rounded-lg">Tell Us What You Need</a>
             {listingType === "buy"
-              ? <a href="/buyer-registration" className="border-2 border-navy text-navy font-semibold px-5 py-2.5 rounded-lg">Already Pre-Approved?</a>
-              : <a href="/renter-registration" className="border-2 border-navy text-navy font-semibold px-5 py-2.5 rounded-lg">Find My Next Home</a>}
+              ? <a href="/buyer-registration" className="btn-outline px-5 py-2.5 rounded-lg">Already Pre-Approved?</a>
+              : <a href="/renter-registration" className="btn-outline px-5 py-2.5 rounded-lg">Find My Next Home</a>}
           </div>
         </div>
       )}

@@ -44,7 +44,7 @@ export default function PropertyCard({ p }: { p: Property }) {
           {p.floorSize > 0 && <span className="inline-flex items-center gap-1.5"><Ruler className="w-4 h-4 text-navy" /> {p.floorSize} m²</span>}
         </div>
         <Link href={`/properties/${p.slug}`} className="relative z-10 mt-auto pt-3">
-          <span className="block text-center rounded-lg bg-gold hover:bg-gold-dark text-white font-bold py-2.5 transition">View Property</span>
+          <span className="w-full btn-primary py-2.5">View Property</span>
         </Link>
       </div>
     </article>

@@ -34,11 +34,11 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
               Sellers: list your property and we’ll match it to registered buyers. Buyers: register your pre-approval today.
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
-              <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-4 py-2.5 rounded-lg text-sm">Already Pre-Approved? <ArrowRight className="w-4 h-4" /></Link>
-              <Link href="/sell" className="inline-flex items-center gap-1.5 border-2 border-white text-white font-bold px-4 py-2.5 rounded-lg text-sm">List Your Property</Link>
+              <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 btn-primary font-bold px-4 py-2.5 rounded-lg text-sm">Already Pre-Approved? <ArrowRight className="w-4 h-4" /></Link>
+              <Link href="/sell" className="inline-flex items-center gap-1.5 btn-white-outline font-bold px-4 py-2.5 rounded-lg text-sm">List Your Property</Link>
             </div>
           </section>
-          <section className="rounded-2xl bg-gold text-white p-6 sm:p-8" aria-label="Rental demand">
+          <section className="rounded-2xl btn-primary p-6 sm:p-8" aria-label="Rental demand">
             <ShieldCheck className="w-8 h-8" />
             <h2 className="font-serif text-2xl font-bold mt-3">Rental seekers are registering now</h2>
             <p className="text-red-50 mt-2 text-sm leading-relaxed">
@@ -47,7 +47,7 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
               <Link href="/renter-registration" className="inline-flex items-center gap-1.5 bg-white text-gold-dark font-bold px-4 py-2.5 rounded-lg text-sm">Find My Next Home <ArrowRight className="w-4 h-4" /></Link>
-              <Link href="/sell?intent=letting" className="inline-flex items-center gap-1.5 border-2 border-white text-white font-bold px-4 py-2.5 rounded-lg text-sm">Find a Tenant</Link>
+              <Link href="/sell?intent=letting" className="inline-flex items-center gap-1.5 btn-white-outline font-bold px-4 py-2.5 rounded-lg text-sm">Find a Tenant</Link>
             </div>
           </section>
         </div>
@@ -64,7 +64,7 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
             <p className="flex-1 text-sm text-slate-600 bg-sand border border-slate-200 rounded-xl px-4 py-3">
               Buyers have verified, current pre-approvals. Rental seekers are not approved tenants. No personal information is shown.
             </p>
-            <Link href="/sell" className="inline-flex justify-center items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg shrink-0">
+            <Link href="/sell" className="inline-flex justify-center items-center gap-1.5 btn-primary font-bold px-6 py-3.5 rounded-lg shrink-0">
               List Your Property <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

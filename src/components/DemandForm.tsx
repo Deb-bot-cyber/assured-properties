@@ -109,7 +109,7 @@ export default function DemandForm({ initial }: { initial: DemandSnapshot }) {
 
       <div className="flex flex-wrap gap-2 mt-5">
         <button type="button" disabled={!!busy} onClick={() => save("draft")}
-          className="inline-flex items-center gap-2 border-2 border-navy text-navy font-bold px-5 py-3 rounded-lg hover:bg-sand disabled:opacity-60">
+          className="inline-flex items-center gap-2 btn-outline px-5 py-3 rounded-lg hover:bg-sand disabled:opacity-60">
           {busy === "draft" && <Loader2 className="w-4 h-4 animate-spin" />} Save draft
         </button>
         <a href="/demand?preview=1" target="_blank" rel="noreferrer"
@@ -137,7 +137,7 @@ export default function DemandForm({ initial }: { initial: DemandSnapshot }) {
             });
             if (ok) save("published");
           }}
-            className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg disabled:opacity-60">
+            className="inline-flex items-center gap-2 btn-primary font-bold px-5 py-3 rounded-lg disabled:opacity-60">
             {busy === "published" && <Loader2 className="w-4 h-4 animate-spin" />} Publish counts
           </button>
         )}

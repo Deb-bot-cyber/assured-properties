@@ -23,7 +23,7 @@ export default function RequirementsPage() {
             <span className="block text-sm text-slate-200 mt-1">Register your budget and preferred area so we can identify suitable properties.</span>
             <span className="inline-flex items-center gap-1.5 font-bold text-sm mt-3 text-gold-light">Register buyer requirements <ArrowRight className="w-4 h-4" /></span>
           </Link>
-          <Link href="/renter-registration" className="block bg-gold text-white rounded-2xl p-5 hover:bg-gold-dark transition">
+          <Link href="/renter-registration" className="block btn-primary rounded-2xl p-5 hover:bg-gold-dark transition">
             <span className="font-serif font-bold text-lg">Looking for a rental?</span>
             <span className="block text-sm text-red-50 mt-1">Tell us your monthly budget and preferred area.</span>
             <span className="inline-flex items-center gap-1.5 font-bold text-sm mt-3">Find my next home <ArrowRight className="w-4 h-4" /></span>

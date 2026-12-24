@@ -48,7 +48,7 @@ export default async function AdminSettingsPage() {
             <a href="/api/admin/export?type=enquiries" className="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white font-bold px-4 py-2.5 rounded-lg text-sm">
               <Download className="w-4 h-4" /> <Mail className="w-4 h-4" /> Enquiries CSV
             </a>
-            <a href="/api/admin/export?type=viewings" className="inline-flex items-center gap-2 border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-4 py-2.5 rounded-lg text-sm transition">
+            <a href="/api/admin/export?type=viewings" className="inline-flex items-center gap-2 btn-outline font-bold px-4 py-2.5 rounded-lg text-sm transition">
               <Download className="w-4 h-4" /> <CalendarClock className="w-4 h-4" /> Viewing requests CSV
             </a>
           </div>

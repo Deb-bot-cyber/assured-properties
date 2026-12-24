@@ -15,7 +15,7 @@ export default function AllPropertiesPage() {
       <p className="text-slate-600 mt-2">Every available home for sale and rent, in one place.</p>
       <div className="flex flex-wrap gap-2 mt-5">
         <Link href="/buy" className="bg-navy text-white font-bold px-5 py-2.5 rounded-lg text-sm">View sale listings</Link>
-        <Link href="/rent" className="border-2 border-navy text-navy font-bold px-5 py-2.5 rounded-lg text-sm">View rental listings</Link>
+        <Link href="/rent" className="btn-outline px-5 py-2.5 rounded-lg text-sm">View rental listings</Link>
         <Link href="/demand" className="border-2 border-gold text-gold-dark font-bold px-5 py-2.5 rounded-lg text-sm">See who is looking</Link>
       </div>
       <p className="mt-8 mb-4 text-sm text-slate-600" role="status">{results.length} {results.length === 1 ? "property" : "properties"} available</p>
@@ -30,7 +30,7 @@ export default function AllPropertiesPage() {
           <p className="text-slate-500 text-sm mt-1">Verified listings are being prepared. Tell us what you need and we’ll be in touch.</p>
           <div className="flex flex-wrap justify-center gap-2 mt-4">
             <Link href="/requirements" className="bg-navy text-white font-semibold px-5 py-2.5 rounded-lg">Tell Us What You Need</Link>
-            <Link href="/buyer-registration" className="border-2 border-navy text-navy font-semibold px-5 py-2.5 rounded-lg">Already Pre-Approved?</Link>
+            <Link href="/buyer-registration" className="btn-outline px-5 py-2.5 rounded-lg">Already Pre-Approved?</Link>
             <Link href="/renter-registration" className="border-2 border-gold text-gold-dark font-semibold px-5 py-2.5 rounded-lg">Find My Next Home</Link>
           </div>
         </div>

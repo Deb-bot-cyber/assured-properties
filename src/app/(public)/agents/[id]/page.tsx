@@ -54,14 +54,14 @@ export default async function AgentProfilePage({ params }: { params: Promise<{ i
             </div>
           )}
           <div className="flex flex-wrap gap-2 mt-6">
-            <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg">
+            <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 btn-primary font-bold px-5 py-3 rounded-lg">
               <Phone className="w-4 h-4" /> {isOfficeNumber ? `Call office · ${agent.phone}` : `Call ${agent.phone}`}
             </a>
             <a href={whatsappLink(agent.whatsapp, `Hello ${agent.name.split(" ")[0]}, I'd like to enquire about a property.`)} target="_blank" rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#178a44] hover:bg-[#12703a] text-white font-bold px-5 py-3 rounded-lg">
+              className="inline-flex items-center gap-2 btn-whatsapp font-bold px-5 py-3 rounded-lg">
               <MessageCircle className="w-4 h-4" /> WhatsApp
             </a>
-            <a href={`mailto:${agent.email}`} className="inline-flex items-center gap-2 border-2 border-navy text-navy font-bold px-5 py-3 rounded-lg hover:bg-navy hover:text-white transition">
+            <a href={`mailto:${agent.email}`} className="inline-flex items-center gap-2 btn-outline px-5 py-3 rounded-lg hover:bg-navy hover:text-white transition">
               <Mail className="w-4 h-4" /> {agent.email}
             </a>
           </div>

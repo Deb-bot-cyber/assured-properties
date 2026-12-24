@@ -20,7 +20,7 @@ export default function AdminPropertiesPage() {
           <h1 className="font-serif text-3xl font-bold text-navy">Listings</h1>
           <p className="text-slate-500 text-sm mt-1">Publication state (Draft / Published / Archived) controls public visibility, separately from market status.</p>
         </div>
-        <Link href="/admin/properties/new" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg">
+        <Link href="/admin/properties/new" className="inline-flex items-center gap-2 btn-primary font-bold px-5 py-3 rounded-lg">
           <Plus className="w-5 h-5" /> Add Property
         </Link>
       </div>

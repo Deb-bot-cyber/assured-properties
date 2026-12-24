@@ -73,10 +73,10 @@ export default function HomePage() {
           <p className="animate-fade-up font-serif text-xl sm:text-2xl text-white mt-4 max-w-2xl" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
           <p className="animate-fade-up text-slate-200 mt-3 max-w-xl" style={{ animationDelay: "240ms" }}>Buy, sell, rent or manage your property with a team committed to making every move count.</p>
           <div className="animate-fade-up flex flex-wrap gap-3 mt-6" style={{ animationDelay: "320ms" }}>
-            <Link href="/buy" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg shadow-lg shadow-black/25 transition hover:-translate-y-0.5 active:translate-y-0">
+            <Link href="/buy" className="inline-flex items-center gap-2 btn-primary font-bold px-6 py-3.5 rounded-lg shadow-lg shadow-black/25 transition hover:-translate-y-0.5 active:translate-y-0">
               Find a Property <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link href="/sell" className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-navy font-bold px-6 py-3.5 rounded-lg transition">
+            <Link href="/sell" className="inline-flex items-center gap-2 btn-white-outline font-bold px-6 py-3.5 rounded-lg transition">
               List Your Property
             </Link>
           </div>
@@ -109,7 +109,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/buy" className="hidden sm:inline-flex font-semibold text-navy hover:text-gold px-2 py-1">Sale listings</Link>
             <Link href="/rent" className="hidden sm:inline-flex font-semibold text-navy hover:text-gold px-2 py-1">Rental listings</Link>
-            <Link href="/properties" className="inline-flex items-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white transition font-bold px-4 py-2 rounded-lg text-sm">View all properties <ArrowRight className="w-4 h-4" /></Link>
+            <Link href="/properties" className="inline-flex items-center gap-1.5 btn-outline transition font-bold px-4 py-2 rounded-lg text-sm">View all properties <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
         {featured.length ? (
@@ -142,7 +142,7 @@ export default function HomePage() {
                 </>
               )}
             </div>
-            <div className="rounded-2xl bg-gold text-white p-6 sm:p-7 flex flex-col shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div className="rounded-2xl btn-primary p-6 sm:p-7 flex flex-col shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
               {demand && tenantsTotal > 0 ? (
                 <>
                   <p className="font-serif text-5xl font-extrabold">{tenantsTotal}</p>
@@ -162,7 +162,7 @@ export default function HomePage() {
             <p className="text-sm text-slate-500 flex-1">
               {demand ? <>Last updated: {formatDate(demand.snapshotDate)} · Anonymous figures only — no personal information is shown.</> : "Demand figures are published only when there is enough verified information to share safely."}
             </p>
-            <Link href="/sell" className="inline-flex justify-center items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg shrink-0">List Your Property <ArrowRight className="w-4 h-4" /></Link>
+            <Link href="/sell" className="inline-flex justify-center items-center gap-1.5 btn-primary font-bold px-5 py-3 rounded-lg shrink-0">List Your Property <ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="grid gap-5 md:grid-cols-2 mt-5">
             <div className="bg-white border border-slate-200 rounded-2xl p-5">
@@ -190,9 +190,9 @@ export default function HomePage() {
             <h2 id="owner-heading" className="font-serif text-3xl font-bold text-navy mt-1">Thinking of selling or renting out your property?</h2>
             <p className="text-slate-600 mt-3 leading-relaxed">Let us help you explore your options, present your property professionally and connect with prospective buyers or tenants.</p>
             <div className="flex flex-wrap gap-2 mt-6">
-              <Link href="/sell" className="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-5 py-3 rounded-lg">List Your Property <ArrowRight className="w-4 h-4" /></Link>
-              <Link href="/sell?intent=letting" className="inline-flex items-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-5 py-3 rounded-lg transition">Find a Tenant</Link>
-              <Link href="/management" className="inline-flex items-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-5 py-3 rounded-lg transition">Discuss Property Management</Link>
+              <Link href="/sell" className="inline-flex items-center gap-1.5 btn-primary font-bold px-5 py-3 rounded-lg">List Your Property <ArrowRight className="w-4 h-4" /></Link>
+              <Link href="/sell?intent=letting" className="inline-flex items-center gap-1.5 btn-outline font-bold px-5 py-3 rounded-lg transition">Find a Tenant</Link>
+              <Link href="/management" className="inline-flex items-center gap-1.5 btn-outline font-bold px-5 py-3 rounded-lg transition">Discuss Property Management</Link>
             </div>
             <p className="text-xs text-slate-400 mt-3">A market price assessment is not a formal valuation.</p>
           </div>
@@ -211,7 +211,7 @@ export default function HomePage() {
             <span className="absolute bottom-0 p-6 text-white">
               <span className="block font-serif text-2xl sm:text-3xl font-bold">{c.title}</span>
               <span className="block text-slate-200 text-sm mt-1">{c.count} {c.count === 1 ? "property" : "properties"} available</span>
-              <span className="inline-flex items-center gap-1.5 mt-3 bg-gold text-white font-bold px-4 py-2 rounded-lg text-sm">Browse now <ArrowRight className="w-4 h-4" /></span>
+              <span className="inline-flex items-center gap-1.5 mt-3 btn-primary font-bold px-4 py-2 rounded-lg text-sm">Browse now <ArrowRight className="w-4 h-4" /></span>
             </span>
           </Link>
         ))}
@@ -232,8 +232,8 @@ export default function HomePage() {
                   {ctas.map(c => (
                     <Link key={c.label} href={c.href}
                       className={c.primary
-                        ? "inline-flex items-center gap-1.5 bg-gold hover:bg-gold-dark text-white font-bold px-4 py-2.5 rounded-lg text-sm"
-                        : "inline-flex items-center gap-1.5 border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold px-4 py-2.5 rounded-lg text-sm transition"}>
+                        ? "inline-flex items-center gap-1.5 btn-primary font-bold px-4 py-2.5 rounded-lg text-sm"
+                        : "inline-flex items-center gap-1.5 btn-outline font-bold px-4 py-2.5 rounded-lg text-sm transition"}>
                       {c.label} <ArrowRight className="w-4 h-4" />
                     </Link>
                   ))}
@@ -309,9 +309,9 @@ export default function HomePage() {
           <h2 id="cta-heading" className="font-serif text-3xl font-bold text-white">Great moves begin with a conversation.</h2>
           <p className="text-slate-200 mt-3 max-w-xl mx-auto">Thinking about selling, searching for your next home or exploring property opportunities? Whatever stage you’re at, we’d love to hear from you.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-7">
-            <a href={site.phoneHref} className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg"><Phone className="w-5 h-5" /> Speak to an Agent</a>
-            <Link href="/buy" className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-navy font-bold px-6 py-3.5 rounded-lg transition">Browse Properties <ArrowRight className="w-5 h-5" /></Link>
-            <a href={agencyWhatsapp("Hello Assured Properties, I'd like to enquire about a property.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-[#178a44] hover:bg-[#12703a] text-white font-bold px-6 py-3.5 rounded-lg"><MessageCircle className="w-5 h-5" /> WhatsApp</a>
+            <a href={site.phoneHref} className="inline-flex items-center gap-2 btn-primary font-bold px-6 py-3.5 rounded-lg"><Phone className="w-5 h-5" /> Speak to an Agent</a>
+            <Link href="/buy" className="inline-flex items-center gap-2 btn-white-outline font-bold px-6 py-3.5 rounded-lg transition">Browse Properties <ArrowRight className="w-5 h-5" /></Link>
+            <a href={agencyWhatsapp("Hello Assured Properties, I'd like to enquire about a property.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 btn-whatsapp font-bold px-6 py-3.5 rounded-lg"><MessageCircle className="w-5 h-5" /> WhatsApp</a>
           </div>
         </div>
       </section>

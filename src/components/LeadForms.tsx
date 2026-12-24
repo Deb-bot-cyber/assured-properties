@@ -48,7 +48,7 @@ export function ViewingForm({ propertyId, propertyTitle }: { propertyId: string;
           <div><label htmlFor="v-email" className={label}>Email (optional)</label><input id="v-email" name="email" type="email" autoComplete="email" className={input} /></div>
           <div><label htmlFor="v-date" className={label}>Preferred date &amp; time *</label><input id="v-date" name="dateTime" required type="datetime-local" className={input} /></div>
           <div><label htmlFor="v-msg" className={label}>Message</label><textarea id="v-msg" name="message" rows={3} className={input} placeholder="Anything the agent should know?" /></div>
-          <button disabled={state === "sending"} className="w-full bg-gold hover:bg-gold-dark text-white font-bold py-3 rounded-lg disabled:opacity-60">
+          <button disabled={state === "sending"} className="w-full btn-primary font-bold py-3 rounded-lg disabled:opacity-60">
             {state === "sending" ? "Sending…" : "Request Viewing"}
           </button>
         </form>
@@ -70,7 +70,7 @@ export function EnquiryForm({ propertyId, propertyTitle }: { propertyId: string;
             <div><label htmlFor="e-email" className={label}>Email</label><input id="e-email" name="email" type="email" autoComplete="email" className={input} /></div>
           </div>
           <div><label htmlFor="e-msg" className={label}>Message *</label><textarea id="e-msg" name="message" required rows={4} className={input} defaultValue={`Hello, I'm interested in ${propertyTitle}. Please contact me.`} /></div>
-          <button disabled={state === "sending"} className="w-full border-2 border-navy text-navy hover:bg-navy hover:text-white font-bold py-3 rounded-lg transition disabled:opacity-60">
+          <button disabled={state === "sending"} className="w-full btn-outline font-bold py-3 rounded-lg transition disabled:opacity-60">
             {state === "sending" ? "Sending…" : "Send Enquiry"}
           </button>
         </form>
@@ -111,7 +111,7 @@ export function SellForm({ defaultIntent = "selling" }: { defaultIntent?: "selli
       </fieldset>
       <div><label htmlFor="s-price" className={label}>Approximate asking price (optional)</label><input id="s-price" name="askingPrice" inputMode="decimal" placeholder="N$" className={input} /></div>
       <div><label htmlFor="s-msg" className={label}>Message</label><textarea id="s-msg" name="message" rows={4} className={input} placeholder="Tell us about the property…" /></div>
-      <button disabled={state === "sending"} className="w-full inline-flex justify-center items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold py-3.5 rounded-lg disabled:opacity-60">
+      <button disabled={state === "sending"} className="w-full inline-flex justify-center items-center gap-2 btn-primary font-bold py-3.5 rounded-lg disabled:opacity-60">
         <ClipboardCheck className="w-5 h-5" /> {state === "sending" ? "Sending…" : "Request Property Assessment"}
       </button>
       <p className="text-xs text-slate-500">We’ll only use your details to contact you about this property. See our <a href="/privacy" className="underline">privacy policy</a>.</p>
@@ -150,7 +150,7 @@ export function ManagementForm() {
         </div>
       </fieldset>
       <div><label htmlFor="m-msg" className={label}>Message</label><textarea id="m-msg" name="message" rows={4} className={input} placeholder="Tell us about the property and what you need help with…" /></div>
-      <button disabled={state === "sending"} className="w-full bg-gold hover:bg-gold-dark text-white font-bold py-3.5 rounded-lg disabled:opacity-60">
+      <button disabled={state === "sending"} className="w-full btn-primary font-bold py-3.5 rounded-lg disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Discuss Property Management"}
       </button>
       <p className="text-xs text-slate-500">We’ll only use your details to contact you about this enquiry. See our <a href="/privacy" className="underline">privacy policy</a>.</p>
@@ -170,7 +170,7 @@ export function GeneralEnquiryForm() {
       </div>
       <div><label htmlFor="c-email" className={label}>Email</label><input id="c-email" name="email" type="email" className={input} /></div>
       <div><label htmlFor="c-msg" className={label}>Message *</label><textarea id="c-msg" name="message" required rows={5} className={input} /></div>
-      <button disabled={state === "sending"} className="bg-gold hover:bg-gold-dark text-white font-bold px-8 py-3 rounded-lg disabled:opacity-60">
+      <button disabled={state === "sending"} className="btn-primary font-bold px-8 py-3 rounded-lg disabled:opacity-60">
         {state === "sending" ? "Sending…" : "Send Message"}
       </button>
     </form>

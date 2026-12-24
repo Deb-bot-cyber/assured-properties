@@ -39,8 +39,8 @@ function Feedback({ phase, error, retry, successText }: { phase: Phase; error: s
       <h3 className="font-serif text-xl font-bold text-navy mt-2">Could not send</h3>
       <p className="text-red-800 mt-1 text-sm">{error}</p>
       <div className="flex flex-wrap gap-2 mt-4">
-        <button type="button" onClick={retry} className="bg-gold hover:bg-gold-dark text-white font-bold px-5 py-2.5 rounded-lg">Try again</button>
-        <Link href="/contact" className="inline-block border-2 border-navy text-navy font-bold px-5 py-2.5 rounded-lg bg-white">Contact us</Link>
+        <button type="button" onClick={retry} className="btn-primary font-bold px-5 py-2.5 rounded-lg">Try again</button>
+        <Link href="/contact" className="inline-block btn-outline px-5 py-2.5 rounded-lg bg-white">Contact us</Link>
       </div>
     </div>
   );
@@ -141,7 +141,7 @@ export function BuyerRegistrationForm() {
       </div>
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-t border-slate-200 pt-4">
         <p className="text-xs text-slate-500 flex-1">At least one contact required. No website database storage. Pre-approval is not final financing.</p>
-        <button disabled={phase === "sending"} className="inline-flex justify-center items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg disabled:opacity-60">
+        <button disabled={phase === "sending"} className="inline-flex justify-center items-center gap-2 btn-primary font-bold px-6 py-3.5 rounded-lg disabled:opacity-60">
           <Send className="w-4 h-4" /> {phase === "sending" ? "Sending…" : "Register My Requirements"}
         </button>
       </div>
@@ -203,7 +203,7 @@ export function RenterRegistrationForm() {
       </fieldset>
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-t border-slate-200 pt-4">
         <p className="text-xs text-slate-500 flex-1">No tenant approval or lease is guaranteed.</p>
-        <button disabled={phase === "sending"} className="inline-flex justify-center items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg disabled:opacity-60">
+        <button disabled={phase === "sending"} className="inline-flex justify-center items-center gap-2 btn-primary font-bold px-6 py-3.5 rounded-lg disabled:opacity-60">
           <Send className="w-4 h-4" /> {phase === "sending" ? "Sending…" : "Register Rental Requirements"}
         </button>
       </div>

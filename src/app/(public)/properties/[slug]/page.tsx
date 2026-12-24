@@ -200,7 +200,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
               </div>
             </div>
             <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
-              <a href={wa} target="_blank" rel="noreferrer" className="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 bg-[#178a44] hover:bg-[#12703a] text-white font-bold px-5 py-2.5 rounded-lg whitespace-nowrap shadow transition"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
+              <a href={wa} target="_blank" rel="noreferrer" className="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 btn-whatsapp font-bold px-5 py-2.5 rounded-lg whitespace-nowrap shadow transition"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
               <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 border-2 border-white/70 text-white hover:bg-white hover:text-navy font-bold px-5 py-2.5 rounded-lg whitespace-nowrap transition"><Phone className="w-4 h-4" /> Call agent</a>
             </div>
           </section>
@@ -222,7 +222,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
         <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-slate-200 grid grid-cols-3 pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_12px_rgba(0,0,0,0.08)]">
           <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="flex flex-col items-center gap-0.5 py-2.5 text-navy font-semibold text-xs"><Phone className="w-5 h-5" /> Call</a>
           <a href={wa} target="_blank" rel="noreferrer" className="flex flex-col items-center gap-0.5 py-2.5 text-[#178a44] font-semibold text-xs border-x border-slate-200"><MessageCircle className="w-5 h-5" /> WhatsApp</a>
-          <a href="#viewing" className="flex flex-col items-center gap-0.5 py-2.5 bg-gold text-white font-bold text-xs"><CalendarClock className="w-5 h-5" /> Request Viewing</a>
+          <a href="#viewing" className="flex flex-col items-center gap-0.5 py-2.5 btn-primary font-bold text-xs"><CalendarClock className="w-5 h-5" /> Request Viewing</a>
         </div>
       )}
     </div>

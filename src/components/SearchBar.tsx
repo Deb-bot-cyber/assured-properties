@@ -79,7 +79,7 @@ export default function SearchBar({ defaultType = "buy", compact = false }: { de
           </div>
         )}
       </div>
-      <button type="submit" className="mt-4 w-full md:w-auto inline-flex justify-center items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-8 py-3 rounded-lg text-base shadow-lg shadow-gold/25 transition hover:-translate-y-0.5 active:translate-y-0">
+      <button type="submit" className="mt-4 w-full md:w-auto inline-flex justify-center items-center gap-2 btn-primary font-bold px-8 py-3 rounded-lg text-base shadow-lg shadow-gold/25 transition hover:-translate-y-0.5 active:translate-y-0">
         <Search className="w-5 h-5" /> Search Properties
       </button>
     </form>
