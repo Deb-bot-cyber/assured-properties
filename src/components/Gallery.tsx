@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import type { PropertyImage } from "@/lib/types";
 
-export default function Gallery({ images, title }: { images: PropertyImage[]; title: string }) {
+export default function Gallery({ images, title, wide = false }: { images: PropertyImage[]; title: string; wide?: boolean }) {
   const valid = images.filter(i => i.url);
   const [index, setIndex] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
@@ -25,7 +25,7 @@ export default function Gallery({ images, title }: { images: PropertyImage[]; ti
   const cur = valid[index];
   return (
     <div>
-      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 select-none shadow-xl ring-1 ring-black/5"
+      <div className={`relative overflow-hidden bg-slate-100 select-none shadow-xl ring-1 ring-black/5 ${wide ? "rounded-3xl aspect-[16/10] lg:aspect-[21/9]" : "rounded-2xl aspect-[16/10]"}`}
         onTouchStart={e => { touchX.current = e.touches[0].clientX; }}
         onTouchEnd={e => {
           if (touchX.current === null) return;

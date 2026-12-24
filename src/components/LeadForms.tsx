@@ -10,7 +10,7 @@ const label = "block text-sm font-semibold text-navy mb-1.5";
 
 function Shell({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+    <section className="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-900/5 p-5 sm:p-6">
       <h2 className="flex items-center gap-2 font-serif text-xl font-bold text-navy mb-4">{icon}{title}</h2>
       {children}
     </section>

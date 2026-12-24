@@ -32,6 +32,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="flex items-center gap-2.5 font-serif text-xl font-bold text-navy mb-3">
+      <span className="inline-block w-1.5 h-6 rounded bg-gold shrink-0" aria-hidden="true" /> {children}
+    </h2>
+  );
+}
+
 export default async function PropertyPage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getPublicProperty((await params).slug);
   if (!p) notFound();
@@ -72,53 +80,52 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
         <span className="text-navy font-medium">{p.location}</span>
       </nav>
 
-      <div className="grid lg:grid-cols-[1fr_380px] gap-8 items-start">
+      {/* 1. Gallery — full-width cinematic hero */}
+      <Gallery images={p.images} title={p.title} wide />
+
+      <div className="grid lg:grid-cols-[1fr_380px] gap-6 lg:gap-8 items-start mt-6">
         <div className="min-w-0">
-          {/* 1. Gallery */}
-          <Gallery images={p.images} title={p.title} />
+          {/* 2–4. Price header card: price, status, title, location, share */}
+          <section className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6" aria-label="Price and location">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-3">
+                  <p className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+                    {formatPrice(p.price)}
+                    {p.listingType === "rent" && <span className="text-base font-medium text-slate-500"> /month</span>}
+                  </p>
+                  <span className={`text-sm font-bold text-white px-3 py-1.5 rounded-full shadow-sm ${p.status === "available" ? "bg-gold" : p.status === "under-offer" ? "bg-navy" : "bg-slate-700"}`}>
+                    {publicStatusLabel(p.status, p.listingType)}
+                  </span>
+                  <span className="text-sm text-slate-500">Listing reference <span className="font-bold text-navy">{p.reference}</span></span>
+                </div>
+                <h1 className="font-serif text-2xl sm:text-3xl font-bold text-navy mt-3 leading-snug">{p.title}</h1>
+                <p className="flex items-center gap-1.5 text-slate-600 mt-1.5"><MapPin className="w-4 h-4 text-gold shrink-0" /> {p.location}, Windhoek</p>
+                {p.listingType === "rent" && !residential && p.floorSize > 0 && (
+                  <p className="text-sm text-slate-500 mt-1">≈ {formatPrice(Math.round(p.price / p.floorSize))} per m² · {p.floorSize} m² floor area</p>
+                )}
+              </div>
+              <ShareButtons title={p.title} priceLabel={`${formatPrice(p.price)}${p.listingType === "rent" ? "/month" : ""}`} url={`${siteUrl()}/properties/${p.slug}`} />
+            </div>
+          </section>
 
-          {/* 2–4. Price, status, title, key facts */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <p className="text-3xl sm:text-4xl font-bold text-navy">
-              {formatPrice(p.price)}
-              {p.listingType === "rent" && <span className="text-base font-medium text-slate-500"> /month</span>}
-            </p>
-            <span className={`text-sm font-bold text-white px-3 py-1.5 rounded-full ${p.status === "available" ? "bg-gold" : p.status === "under-offer" ? "bg-navy" : "bg-slate-700"}`}>
-              {publicStatusLabel(p.status, p.listingType)}
-            </span>
-            <span className="text-sm text-slate-500">Listing reference <span className="font-bold text-navy">{p.reference}</span></span>
-          </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-navy mt-2">{p.title}</h1>
-          <p className="flex items-center gap-1.5 text-slate-600 mt-1"><MapPin className="w-4 h-4 text-gold-dark" /> {p.location}, Windhoek</p>
-          {p.listingType === "rent" && !residential && p.floorSize > 0 && (
-            <p className="text-sm text-slate-500 mt-1">≈ {formatPrice(Math.round(p.price / p.floorSize))} per m² · {p.floorSize} m² floor area</p>
-          )}
-          <div className="mt-3">
-            <ShareButtons title={p.title} priceLabel={`${formatPrice(p.price)}${p.listingType === "rent" ? "/month" : ""}`} url={`${siteUrl()}/properties/${p.slug}`} />
-          </div>
-
-          <dl className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6">
+          <dl className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4">
             {facts.map(({ Icon, label, value }) => (
-              <div key={label} className="bg-white border border-slate-200 rounded-xl p-3 text-center transition hover:border-gold/50 hover:shadow-md">
-                <Icon className="w-5 h-5 mx-auto text-navy" />
-                <dt className="text-[11px] uppercase tracking-wide text-slate-500 mt-1.5">{label}</dt>
-                <dd className="font-bold text-navy">{value}</dd>
+              <div key={label} className="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 text-center transition duration-300 hover:-translate-y-0.5 hover:border-gold/50 hover:shadow-md">
+                <span className="grid place-items-center w-10 h-10 mx-auto rounded-full bg-sand text-navy"><Icon className="w-5 h-5" /></span>
+                <dt className="text-[11px] uppercase tracking-wide text-slate-500 mt-2">{label}</dt>
+                <dd className="font-bold text-navy mt-0.5">{value}</dd>
               </div>
             ))}
           </dl>
           {p.erfSize ? <p className="text-sm text-slate-500 mt-3">Erf size: <span className="font-semibold text-navy">{p.erfSize} m²</span></p> : null}
 
-          {/* 5–6. CTA hierarchy (desktop): primary viewing form is alongside; quick actions here */}
-          <div className="flex flex-col sm:flex-row gap-3 mt-6 lg:hidden">
-            <a href="#viewing" className="flex-1 inline-flex justify-center items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold py-3.5 rounded-lg"><CalendarClock className="w-5 h-5" /> Request Viewing</a>
-            <a href={wa} target="_blank" rel="noreferrer" className="flex-1 inline-flex justify-center items-center gap-2 bg-[#178a44] text-white font-bold py-3.5 rounded-lg"><MessageCircle className="w-5 h-5" /> WhatsApp Agent</a>
-            <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="flex-1 inline-flex justify-center items-center gap-2 border-2 border-navy text-navy font-bold py-3.5 rounded-lg"><Phone className="w-5 h-5" /> Call Agent</a>
-          </div>
+          {/* CTAs 5–6 are served by the sticky sidebar (desktop/tablet) and the mobile sticky bar */}
 
           {/* Walkthrough video (optional, supplied by the agent) */}
           {p.videoUrl && (
-            <section className="mt-8" aria-label="Video walkthrough">
-              <h2 className="font-serif text-xl font-bold text-navy mb-3">Video walkthrough</h2>
+            <section className="mt-5 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6" aria-label="Video walkthrough">
+              <SectionTitle>Video walkthrough</SectionTitle>
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-black">
                 {ytId ? (
                   <iframe src={`https://www.youtube-nocookie.com/embed/${ytId}`} title={`${p.title} walkthrough`} className="absolute inset-0 w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowFullScreen />
@@ -132,18 +139,20 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
           )}
 
           {/* 7. Description */}
-          <section className="mt-8">
-            <h2 className="font-serif text-xl font-bold text-navy mb-2">About this property</h2>
-            <p className="text-slate-700 leading-relaxed whitespace-pre-line">{p.description}</p>
+          <section className="mt-5 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6">
+            <SectionTitle>About this property</SectionTitle>
+            <p className="text-slate-700 text-[15px] leading-7 whitespace-pre-line">{p.description}</p>
           </section>
 
           {/* 8. Features */}
           {p.features.length > 0 && (
-            <section className="mt-8">
-              <h2 className="font-serif text-xl font-bold text-navy mb-3">Features</h2>
-              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2">
+            <section className="mt-5 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6">
+              <SectionTitle>Features</SectionTitle>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
                 {p.features.map(f => (
-                  <li key={f} className="flex items-start gap-2 text-slate-700"><Check className="w-4 h-4 mt-1 shrink-0 text-emerald-600" /> {f}</li>
+                  <li key={f} className="flex items-center gap-2.5 text-slate-700 text-[15px]">
+                    <span className="grid place-items-center w-6 h-6 rounded-full bg-emerald-50 shrink-0"><Check className="w-3.5 h-3.5 text-emerald-600" /></span> {f}
+                  </li>
                 ))}
               </ul>
             </section>
@@ -151,8 +160,8 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
 
           {/* Verified sale/rental details (only when supplied) */}
           {detailLines.length > 0 && (
-            <section className="mt-8" aria-label="Sale and rental details">
-              <h2 className="font-serif text-xl font-bold text-navy mb-3">{p.listingType === "rent" ? "Rental details" : "Sale details"}</h2>
+            <section className="mt-5" aria-label="Sale and rental details">
+              <SectionTitle>{p.listingType === "rent" ? "Rental details" : "Sale details"}</SectionTitle>
               <dl className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-100 overflow-hidden">
                 {detailLines.map((line, i) => {
                   const idx = line.indexOf(":");
@@ -175,22 +184,24 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
           )}
 
           {/* 10. Agent block */}
-          <section className="mt-10 bg-white border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center" aria-label="Listed by agent">
-            <AgentAvatar agent={agent} size={80} />
+          <section className="mt-5 bg-navy-dark text-white rounded-2xl shadow-lg p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center border-t-4 border-gold" aria-label="Listed by agent">
+            <span className="rounded-full ring-2 ring-gold/70 shrink-0 overflow-hidden block w-20 h-20">
+              <AgentAvatar agent={agent} size={80} />
+            </span>
             <div className="flex-1 min-w-0">
-              <p className="text-xs uppercase tracking-wide text-slate-500">Listed by</p>
-              <h2 className="font-serif text-xl font-bold text-navy">
-                <Link href={`/agents/${agent.id}`} className="hover:text-gold transition">{agent.name}</Link>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-light">Listed by</p>
+              <h2 className="font-serif text-2xl font-bold text-white mt-1">
+                <Link href={`/agents/${agent.id}`} className="hover:text-gold-light transition">{agent.name}</Link>
               </h2>
-              <p className="text-sm text-slate-500">{agent.title}</p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-sm">
-                <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 text-navy font-medium hover:text-gold-dark"><Phone className="w-4 h-4" /> {agent.phone} <span className="text-slate-400">(office number)</span></a>
-                <a href={`mailto:${agent.email}`} className="inline-flex items-center gap-1.5 text-navy font-medium hover:text-gold-dark"><Mail className="w-4 h-4" /> {agent.email}</a>
+              <p className="text-sm text-slate-300">{agent.title}</p>
+              <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-3 text-sm">
+                <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-100 font-medium hover:text-gold-light transition"><Phone className="w-4 h-4" /> {agent.phone} <span className="text-slate-400">(office number)</span></a>
+                <a href={`mailto:${agent.email}`} className="inline-flex items-center gap-1.5 text-slate-100 font-medium hover:text-gold-light transition"><Mail className="w-4 h-4" /> {agent.email}</a>
               </div>
             </div>
             <div className="flex sm:flex-col gap-2 w-full sm:w-auto">
-              <a href={wa} target="_blank" rel="noreferrer" className="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 bg-[#1faa55] text-white font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
-              <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 border-2 border-navy text-navy font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap"><Phone className="w-4 h-4" /> Call</a>
+              <a href={wa} target="_blank" rel="noreferrer" className="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 bg-[#178a44] hover:bg-[#12703a] text-white font-bold px-5 py-2.5 rounded-lg whitespace-nowrap shadow transition"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
+              <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="flex-1 sm:flex-none inline-flex justify-center items-center gap-2 border-2 border-white/70 text-white hover:bg-white hover:text-navy font-bold px-5 py-2.5 rounded-lg whitespace-nowrap transition"><Phone className="w-4 h-4" /> Call agent</a>
             </div>
           </section>
         </div>
