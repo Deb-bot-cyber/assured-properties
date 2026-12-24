@@ -134,11 +134,16 @@ export default function HomePage() {
           Real published figures only; otherwise a neutral invitation (never demo numbers). */}
       <section className="bg-sand border-y border-slate-200" aria-labelledby="match-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
-          <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs">Assured Property Match</p>
-          <h2 id="match-heading" className="font-serif text-4xl font-semibold text-navy mt-1">See who is actively looking</h2>
-          <p className="text-slate-600 mt-1">Are you selling or letting? View current buyer and rental demand.</p>
-          <div className="grid gap-5 md:grid-cols-2 mt-7">
-            <div className="rounded-2xl bg-navy text-white p-6 sm:p-7 flex flex-col shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs">Assured Property Match</p>
+              <h2 id="match-heading" className="font-serif text-4xl font-semibold text-navy mt-1">See who is actively looking</h2>
+            </div>
+            <p className="text-slate-600 max-w-sm text-sm leading-relaxed sm:text-right">Are you selling or letting? View current buyer and rental demand — anonymous figures only.</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="rounded-3xl bg-navy text-white p-7 flex flex-col text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <span className="grid place-items-center w-11 h-11 rounded-full bg-white/10 mb-5"><ShieldCheck className="w-5 h-5 text-gold-light" /></span>
               {demand && buyersTotal > 0 ? (
                 <>
                   <p className="font-serif text-5xl font-extrabold">{buyersTotal}</p>
@@ -149,11 +154,12 @@ export default function HomePage() {
                 <>
                   <p className="font-serif text-2xl font-bold">Verified buyers are registering now</p>
                   <p className="text-slate-200 text-sm mt-2 flex-1">Pre-approved buyers share their budgets and preferred areas with us — list your property to reach them.</p>
-                  <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-gold-light">Already pre-approved? Register <ArrowRight className="w-4 h-4" /></Link>
+                  <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 text-gold-light hover:text-white transition hover:gap-2.5">Register as a buyer <ArrowRight className="w-4 h-4" /></Link>
                 </>
               )}
             </div>
-            <div className="rounded-2xl btn-primary p-6 sm:p-7 flex flex-col shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div className="rounded-3xl bg-gradient-to-br from-[#e00000] to-gold-dark text-white p-7 flex flex-col text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <span className="grid place-items-center w-11 h-11 rounded-full bg-white/15 mb-5"><KeyRound className="w-5 h-5" /></span>
               {demand && tenantsTotal > 0 ? (
                 <>
                   <p className="font-serif text-5xl font-extrabold">{tenantsTotal}</p>
@@ -164,7 +170,7 @@ export default function HomePage() {
                 <>
                   <p className="font-serif text-2xl font-bold">Rental seekers are registering now</p>
                   <p className="text-red-50 text-sm mt-2 flex-1">Tenants share their budgets and preferred areas. Let your property and meet the demand.</p>
-                  <Link href="/renter-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-red-100">Looking for a rental? Register <ArrowRight className="w-4 h-4" /></Link>
+                  <Link href="/renter-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-red-50 transition hover:gap-2.5">Register as a tenant <ArrowRight className="w-4 h-4" /></Link>
                 </>
               )}
             </div>
@@ -173,19 +179,7 @@ export default function HomePage() {
             <p className="text-sm text-slate-500 flex-1">
               {demand ? <>Last updated: {formatDate(demand.snapshotDate)} · Anonymous figures only — no personal information is shown.</> : "Demand figures are published only when there is enough verified information to share safely."}
             </p>
-            <Link href="/sell" className="inline-flex justify-center items-center gap-1.5 btn-primary font-bold px-5 py-3 rounded-lg shrink-0">List Your Property <ArrowRight className="w-4 h-4" /></Link>
-          </div>
-          <div className="grid gap-5 md:grid-cols-2 mt-5">
-            <div className="bg-white border border-slate-200 rounded-2xl p-5">
-              <h3 className="font-serif text-lg font-bold text-navy">Already pre-approved?</h3>
-              <p className="text-sm text-slate-600 mt-1">Tell us what you are looking for.</p>
-              <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 font-bold text-gold hover:text-gold-dark mt-3">Register buyer requirements <ArrowRight className="w-4 h-4" /></Link>
-            </div>
-            <div className="bg-white border border-slate-200 rounded-2xl p-5">
-              <h3 className="font-serif text-lg font-bold text-navy">Looking for a rental?</h3>
-              <p className="text-sm text-slate-600 mt-1">Tell us your budget and preferred area.</p>
-              <Link href="/renter-registration" className="inline-flex items-center gap-1.5 font-bold text-gold hover:text-gold-dark mt-3">Find my next home <ArrowRight className="w-4 h-4" /></Link>
-            </div>
+            <Link href="/sell" className="btn-primary px-6 py-3 text-sm shrink-0">List Your Property <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
       </section>
@@ -240,16 +234,16 @@ export default function HomePage() {
           </div>
           <div className="border-t border-slate-200">
             {services.map(({ title, text, ctas }, i) => (
-              <article key={title} className="group grid grid-cols-[44px_1fr] lg:grid-cols-[64px_280px_1fr_auto] items-center gap-x-4 gap-y-3 py-6 border-b border-slate-200">
+              <article key={title} className="group grid grid-cols-[44px_1fr] lg:grid-cols-[64px_280px_1fr_auto] items-center gap-x-4 gap-y-3 py-6 px-3 -mx-3 rounded-2xl border-b border-slate-200 transition hover:bg-sand/70">
                 <span className="font-serif text-xl text-gold">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-serif text-2xl font-semibold text-navy transition group-hover:text-gold">{title}</h3>
                 <p className="col-span-2 lg:col-span-1 text-sm text-slate-600 leading-relaxed">{text}</p>
-                <div className="col-span-2 lg:col-span-1 flex flex-wrap gap-2 lg:justify-self-end">
+                <div className="col-span-2 lg:col-span-1 flex flex-wrap items-center gap-x-5 gap-y-2 lg:justify-self-end">
                   {ctas.map(c => (
                     <Link key={c.label} href={c.href}
                       className={c.primary
-                        ? "btn-primary px-5 py-2.5 text-sm"
-                        : "btn-outline px-5 py-2.5 text-sm"}>
+                        ? "inline-flex items-center gap-1.5 text-[15px] font-bold text-gold transition hover:gap-2.5 hover:text-gold-dark hover:underline hover:underline-offset-4"
+                        : "inline-flex items-center gap-1.5 text-[15px] font-bold text-navy transition hover:gap-2.5 hover:text-gold hover:underline hover:underline-offset-4"}>
                       {c.label} <ArrowRight className="w-4 h-4" />
                     </Link>
                   ))}
