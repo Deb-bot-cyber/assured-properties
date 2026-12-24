@@ -310,7 +310,6 @@ export default function HomePage() {
           <p className="text-slate-200 mt-3 max-w-xl mx-auto">Thinking about selling, searching for your next home or exploring property opportunities? Whatever stage you’re at, we’d love to hear from you.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-7">
             <a href={site.phoneHref} className="inline-flex items-center gap-2 btn-primary font-bold px-6 py-3.5 rounded-lg"><Phone className="w-5 h-5" /> Speak to an Agent</a>
-            <Link href="/buy" className="inline-flex items-center gap-2 btn-white-outline font-bold px-6 py-3.5 rounded-lg transition">Browse Properties <ArrowRight className="w-5 h-5" /></Link>
             <a href={agencyWhatsapp("Hello Assured Properties, I'd like to enquire about a property.")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 btn-whatsapp font-bold px-6 py-3.5 rounded-lg"><MessageCircle className="w-5 h-5" /> WhatsApp</a>
           </div>
         </div>

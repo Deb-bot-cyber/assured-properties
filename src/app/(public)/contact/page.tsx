@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GeneralEnquiryForm } from "@/components/LeadForms";
 import { site, agencyWhatsapp } from "@/lib/site";
-import { Phone, MessageCircle, Mail, MapPin, Clock, CalendarClock } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 
 export const metadata: Metadata = { title: "Contact Us" };
 
@@ -16,7 +16,6 @@ export default function ContactPage() {
         <p className="text-slate-600 mt-3">Thinking about selling, searching for your next home or exploring property opportunities? Whatever stage you’re at, we’d love to hear from you. Let’s talk property. Let’s talk possibilities.</p>
         <div className="flex flex-wrap gap-2 mt-6">
           <a href={site.phoneHref} className="inline-flex items-center gap-2 btn-primary font-bold px-5 py-3 rounded-lg"><Phone className="w-4 h-4" /> Speak to an Agent</a>
-          <Link href="/buy" className="inline-flex items-center gap-2 btn-outline font-bold px-5 py-3 rounded-lg transition"><CalendarClock className="w-4 h-4" /> Browse Properties</Link>
         </div>
         <ul className="mt-8 space-y-4 text-slate-700">
           <li className="flex gap-3"><MapPin className="w-5 h-5 text-gold shrink-0" /> {site.address}</li>
