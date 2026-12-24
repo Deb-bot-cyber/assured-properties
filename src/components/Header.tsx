@@ -28,13 +28,13 @@ export default function Header() {
         </Link>
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
-            <Link key={l.href} href={l.href}
-              className={`px-2.5 xl:px-3 py-2 rounded-md text-sm font-semibold transition whitespace-nowrap ${active(l.href) ? "text-gold bg-sand" : "text-navy hover:text-gold hover:bg-sand"}`}>
+            <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined}
+              className={`px-2.5 xl:px-3 py-2 text-sm font-semibold transition whitespace-nowrap ${active(l.href) ? "text-gold underline decoration-gold decoration-2 underline-offset-8" : "text-navy hover:text-gold"}`}>
               {l.label}
             </Link>
           ))}
           <Link href="/contact"
-            className={`ml-2 px-4 py-2.5 rounded-md text-sm font-bold text-white transition whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-gold hover:bg-gold-dark"}`}>
+            className={`ml-3 px-5 py-2.5 rounded-full text-sm font-bold text-white shadow-md shadow-red-900/20 transition hover:-translate-y-0.5 hover:shadow-lg whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-gradient-to-r from-[#e00000] to-gold-dark hover:brightness-110"}`}>
             Contact Us
           </Link>
         </nav>

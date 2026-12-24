@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { BedDouble, Bath, Ruler, MapPin } from "lucide-react";
+import { BedDouble, Bath, Ruler, MapPin, ArrowRight } from "lucide-react";
 import type { Property } from "@/lib/types";
 import { formatPrice, publicStatusLabel } from "@/lib/format";
 import { NON_RESIDENTIAL_TYPES } from "@/lib/site";
@@ -10,7 +10,7 @@ const badge: Record<string, string> = {
   available: "bg-gold", "under-offer": "bg-navy", sold: "bg-slate-700", rented: "bg-slate-700",
 };
 
-export default function PropertyCard({ p }: { p: Property }) {
+export default function PropertyCard({ p, variant = "button" }: { p: Property; variant?: "button" | "link" }) {
   const cover = p.images.find(i => i.url)?.url ?? "";
   const residential = !NON_RESIDENTIAL_TYPES.includes(p.type);
   return (
@@ -34,8 +34,8 @@ export default function PropertyCard({ p }: { p: Property }) {
             {p.title}
           </Link>
         </h3>
-        <p className="text-xl font-bold text-navy">
-          {formatPrice(p.price)}{p.listingType === "rent" && <span className="text-sm font-medium text-slate-500"> /month</span>}
+        <p className="font-serif text-2xl font-bold text-navy">
+          {formatPrice(p.price)}{p.listingType === "rent" && <span className="text-sm font-sans font-medium text-slate-500"> /month</span>}
         </p>
         <p className="flex items-center gap-1.5 text-sm text-slate-600"><MapPin className="w-4 h-4 shrink-0 text-gold" /> {p.location} · {p.type}</p>
         <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600 pt-1">
@@ -43,9 +43,15 @@ export default function PropertyCard({ p }: { p: Property }) {
           {p.bathrooms > 0 && <span className="inline-flex items-center gap-1.5"><Bath className="w-4 h-4 text-navy" /> {p.bathrooms}</span>}
           {p.floorSize > 0 && <span className="inline-flex items-center gap-1.5"><Ruler className="w-4 h-4 text-navy" /> {p.floorSize} m²</span>}
         </div>
-        <Link href={`/properties/${p.slug}`} className="relative z-10 mt-auto pt-3">
-          <span className="w-full btn-primary py-2.5">View Property</span>
-        </Link>
+        {variant === "link" ? (
+          <span className="relative z-10 mt-auto pt-3 inline-flex items-center gap-1.5 text-sm font-bold text-navy transition group-hover:text-gold group-hover:gap-2.5 pointer-events-none">
+            View property <ArrowRight className="w-4 h-4" />
+          </span>
+        ) : (
+          <Link href={`/properties/${p.slug}`} className="relative z-10 mt-auto pt-3">
+            <span className="w-full btn-primary py-2.5">View Property</span>
+          </Link>
+        )}
       </div>
     </article>
   );

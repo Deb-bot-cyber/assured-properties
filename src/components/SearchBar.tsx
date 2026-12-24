@@ -5,7 +5,7 @@ import { Search, SlidersHorizontal } from "lucide-react";
 import { LOCATIONS, PROPERTY_TYPES, NON_RESIDENTIAL_TYPES } from "@/lib/site";
 import type { ListingType } from "@/lib/types";
 
-const selectCls = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-gold";
+const selectCls = "w-full rounded-full border border-slate-300 bg-white pl-4 pr-9 py-2.5 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-gold transition";
 const labelCls = "block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5";
 
 export default function SearchBar({ defaultType = "buy", compact = false }: { defaultType?: ListingType; compact?: boolean }) {

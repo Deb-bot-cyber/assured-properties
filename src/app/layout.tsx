@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Montserrat } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { site, siteUrl } from "@/lib/site";
 
-/** Brand Guide: Montserrat headings · Inter body. */
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-serif", display: "swap" });
+/** Editorial serif display headings (Playfair Display) · Inter body — clean modern direction. */
+const montserrat = Playfair_Display({ subsets: ["latin"], weight: ["500", "600", "700", "800"], style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 /** Suggested homepage SEO from the Brand Guide (p.5). */
