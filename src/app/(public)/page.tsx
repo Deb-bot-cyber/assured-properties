@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Suspense } from "react";
 import {
   ArrowRight, Phone, MessageCircle, Tag, Search, KeyRound, ClipboardList,
-  HeartHandshake, Landmark, Lightbulb, Handshake, Flag, ShieldCheck,
+  HeartHandshake, Landmark, Lightbulb, Handshake, Flag, ShieldCheck, Check,
 } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
@@ -186,20 +186,36 @@ export default function HomePage() {
 
       {/* Owner section — prominent, immediately after featured demand (Launch Brief 03) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-12" aria-labelledby="owner-heading">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden">
-            <Image src="/team/viewing-jessica.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
+        <div className="grid md:grid-cols-2 overflow-hidden rounded-[2rem] bg-white border border-slate-200 shadow-xl shadow-slate-900/5">
+          <div className="group relative min-h-72 overflow-hidden">
+            <Image src="/team/viewing-jessica.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover transition duration-700 group-hover:scale-105" />
+            <span className="absolute inset-0 bg-gradient-to-t from-navy-dark/45 via-transparent to-transparent" aria-hidden="true" />
+            <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 bg-white/95 backdrop-blur text-navy text-sm font-bold rounded-full pl-3 pr-4 py-2 shadow-lg">
+              <span className="grid place-items-center w-7 h-7 rounded-full bg-gold text-white"><ClipboardList className="w-4 h-4" /></span>
+              Free property assessment
+            </span>
           </div>
-          <div>
-            <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs">For property owners</p>
-            <h2 id="owner-heading" className="font-serif text-4xl font-semibold text-navy mt-1 leading-tight">Thinking of selling or renting out your property?</h2>
-            <p className="text-slate-600 mt-3 leading-relaxed">Let us help you explore your options, present your property professionally and connect with prospective buyers or tenants.</p>
-            <div className="flex flex-wrap gap-2 mt-6">
-              <Link href="/sell" className="inline-flex items-center gap-1.5 btn-primary font-bold px-5 py-3 rounded-lg">List Your Property <ArrowRight className="w-4 h-4" /></Link>
-              <Link href="/sell?intent=letting" className="inline-flex items-center gap-1.5 btn-outline font-bold px-5 py-3 rounded-lg transition">Find a Tenant</Link>
-              <Link href="/management" className="inline-flex items-center gap-1.5 btn-outline font-bold px-5 py-3 rounded-lg transition">Discuss Property Management</Link>
+          <div className="p-7 sm:p-10 flex flex-col justify-center">
+            <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs flex items-center gap-2">
+              <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> For property owners
+            </p>
+            <h2 id="owner-heading" className="font-serif text-4xl font-semibold text-navy mt-3 leading-tight">Thinking of selling or renting out your property?</h2>
+            <p className="text-slate-600 mt-4 leading-relaxed">Let us help you explore your options, present your property professionally and connect with prospective buyers or tenants.</p>
+            <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
+              {["Professional presentation & marketing", "Enquiries, viewings and negotiations handled for you", "Free, no-obligation property assessment"].map(t => (
+                <li key={t} className="flex items-center gap-2.5">
+                  <span className="grid place-items-center w-6 h-6 rounded-full bg-emerald-50 shrink-0"><Check className="w-3.5 h-3.5 text-emerald-600" /></span> {t}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap items-center gap-3 mt-7">
+              <Link href="/sell" className="btn-primary px-6 py-3.5 text-[15px]">List Your Property <ArrowRight className="w-4 h-4" /></Link>
+              <Link href="/sell?intent=letting" className="btn-outline px-6 py-3.5 text-[15px]">Find a Tenant</Link>
             </div>
-            <p className="text-xs text-slate-400 mt-3">A market price assessment is not a formal valuation.</p>
+            <Link href="/management" className="inline-flex items-center gap-1.5 font-bold text-navy hover:text-gold transition hover:gap-2.5 mt-4 text-[15px]">
+              Or discuss Property Management <ArrowRight className="w-4 h-4" />
+            </Link>
+            <p className="text-xs text-slate-400 mt-4 italic">A market price assessment is not a formal valuation.</p>
           </div>
         </div>
       </section>
