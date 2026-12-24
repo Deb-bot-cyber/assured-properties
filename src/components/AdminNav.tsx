@@ -85,7 +85,7 @@ export default function AdminNav({ newEnq = 0, newView = 0, email = "", children
             </button>
           </form>
         </header>
-        <main className="flex-1 w-full mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-16">{children}</main>
+        <main className="flex-1 w-full px-3 sm:px-5 lg:px-6 py-5 sm:py-6 pb-10">{children}</main>
       </div>
 
       {/* Mobile drawer */}

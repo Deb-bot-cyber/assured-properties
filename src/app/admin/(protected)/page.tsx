@@ -26,7 +26,7 @@ export default async function DashboardPage() {
   ];
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
           <h1 className="font-serif text-3xl font-bold text-navy">Overview</h1>
           <p className="text-slate-500 text-sm mt-1">What needs your attention today.</p>

@@ -28,31 +28,31 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
         {tab("/admin/enquiries?filter=sell", "Sell / Let leads", filter === "sell")}
         {tab("/admin/enquiries?filter=management", "Management leads", filter === "management")}
       </div>
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm min-w-[900px]">
             <thead><tr className="bg-navy text-white text-left">
-              <th className="px-4 py-3 font-semibold">Name</th><th className="px-4 py-3 font-semibold">Property / Lead</th>
-              <th className="px-4 py-3 font-semibold">Phone</th><th className="px-4 py-3 font-semibold">Email</th>
-              <th className="px-4 py-3 font-semibold">Date</th><th className="px-4 py-3 font-semibold">Type</th>
-              <th className="px-4 py-3 font-semibold">Status</th>
+              <th className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">Name</th><th className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">Property / Lead</th>
+              <th className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">Phone</th><th className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">Email</th>
+              <th className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">Date</th><th className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">Type</th>
+              <th className="px-4 py-3.5 text-xs font-bold uppercase tracking-wider">Status</th>
             </tr></thead>
             <tbody className="divide-y divide-slate-100">
               {list.map(e => (
-                <tr key={e.id} className="align-top hover:bg-sand/60">
-                  <td className="px-4 py-3 font-semibold text-navy whitespace-nowrap">{e.name}
-                    {e.message && <span className="block font-normal text-xs text-slate-500 max-w-56 whitespace-normal mt-0.5">“{e.message}”</span>}</td>
-                  <td className="px-4 py-3 text-slate-600">
+                <tr key={e.id} className="align-top even:bg-sand/70 hover:bg-[#e8eef7] transition-colors">
+                  <td className="px-4 py-3.5 font-semibold text-navy whitespace-nowrap">{e.name}
+                    {e.message && <span className="block font-normal text-xs text-slate-500 max-w-56 whitespace-normal mt-0.5 line-clamp-2">“{e.message}”</span>}</td>
+                  <td className="px-4 py-3.5 text-slate-600">
                     {(e.type === "sell" || e.type === "management")
                       ? <>{e.location ?? "—"} · {e.propertyType ?? "Property"}{e.type === "sell" ? ` (${e.intent})` : ""}{e.units ? ` · ${e.units}` : ""}
                           {e.askingPrice && <span className="block text-xs">Asking: {e.askingPrice.startsWith("N") ? e.askingPrice : formatPrice(Number(e.askingPrice.replace(/[^0-9.]/g, "")) || 0)}</span>}</>
                       : e.propertyId ? <Link href={`/admin/properties/${e.propertyId}/edit`} className="text-navy font-medium hover:underline">{e.propertyTitle}</Link> : (e.propertyTitle ?? "General enquiry")}
                   </td>
-                  <td className="px-4 py-3 whitespace-nowrap"><a href={`tel:${e.phone.replace(/\s/g, "")}`} className="text-navy font-medium hover:underline">{e.phone}</a></td>
-                  <td className="px-4 py-3">{e.email ? <a href={`mailto:${e.email}`} className="text-navy hover:underline break-all">{e.email}</a> : "—"}</td>
-                  <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{formatDateTime(e.createdAt)}</td>
-                  <td className="px-4 py-3"><span className={`px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${e.type !== "enquiry" ? "bg-gold/10 text-gold-dark" : "bg-sand text-navy"}`}>{e.type === "sell" ? "Sell lead" : e.type === "management" ? "Management" : "Enquiry"}</span></td>
-                  <td className="px-4 py-3"><EnquiryStatusSelect id={e.id} status={e.status} /></td>
+                  <td className="px-4 py-3.5 whitespace-nowrap"><a href={`tel:${e.phone.replace(/\s/g, "")}`} className="text-navy font-medium hover:underline">{e.phone}</a></td>
+                  <td className="px-4 py-3.5">{e.email ? <a href={`mailto:${e.email}`} className="text-navy hover:underline break-all">{e.email}</a> : "—"}</td>
+                  <td className="px-4 py-3.5 text-slate-500 whitespace-nowrap">{formatDateTime(e.createdAt)}</td>
+                  <td className="px-4 py-3.5"><span className={`px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${e.type !== "enquiry" ? "bg-gold/10 text-gold-dark" : "bg-sand text-navy"}`}>{e.type === "sell" ? "Sell lead" : e.type === "management" ? "Management" : "Enquiry"}</span></td>
+                  <td className="px-4 py-3.5"><EnquiryStatusSelect id={e.id} status={e.status} /></td>
                 </tr>
               ))}
               {!list.length && <tr><td colSpan={7} className="px-4 py-8 text-center text-slate-500">No records here yet.</td></tr>}

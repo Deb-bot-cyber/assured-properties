@@ -5,7 +5,7 @@ import { Loader2, Eye, Lock } from "lucide-react";
 import { saveDemand, unpublishDemand } from "@/lib/actions";
 import type { DemandBracket, DemandSnapshot } from "@/lib/types";
 
-const input = "rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold w-full";
+const input = "rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold w-full transition";
 
 function BracketRows({ title, rows, setRows, flush = false }: {
   title: string; rows: DemandBracket[];
