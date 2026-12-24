@@ -5,7 +5,7 @@ import { site, agencyWhatsapp } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-dark text-slate-200">
+    <footer className="bg-navy-dark text-slate-200 border-t-4 border-gold">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12 grid gap-10 md:grid-cols-4">
         <div>
           {/* Brand Guide: navy logo belongs on white — shown in a white panel (no reversed version approved) */}

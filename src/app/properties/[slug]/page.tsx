@@ -99,7 +99,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
 
           <dl className="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-6">
             {facts.map(({ Icon, label, value }) => (
-              <div key={label} className="bg-white border border-slate-200 rounded-xl p-3 text-center">
+              <div key={label} className="bg-white border border-slate-200 rounded-xl p-3 text-center transition hover:border-gold/50 hover:shadow-md">
                 <Icon className="w-5 h-5 mx-auto text-navy" />
                 <dt className="text-[11px] uppercase tracking-wide text-slate-500 mt-1.5">{label}</dt>
                 <dd className="font-bold text-navy">{value}</dd>

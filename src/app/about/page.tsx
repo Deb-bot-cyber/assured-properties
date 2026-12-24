@@ -38,7 +38,7 @@ export default function AboutPage() {
       <p className="text-slate-600 mt-2 max-w-2xl">Fresh perspectives. Shared ambition. Behind Assured Properties is a team that believes professionalism and personality belong together.</p>
       <div className="grid gap-5 md:grid-cols-3 mt-8">
         {agents.map(a => (
-          <article key={a.id} className="bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col">
+          <article key={a.id} className="group bg-white border border-slate-200 rounded-2xl overflow-hidden flex flex-col transition duration-300 hover:-translate-y-1 hover:shadow-xl">
             <a href={`/agents/${a.id}`} className="relative block aspect-[4/3] bg-slate-100" aria-label={`View ${a.name}'s profile`}>
               {a.photo
                 ? <Image src={a.photo} alt={a.name} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-top" />

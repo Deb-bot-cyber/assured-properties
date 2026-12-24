@@ -25,7 +25,7 @@ export default function Gallery({ images, title }: { images: PropertyImage[]; ti
   const cur = valid[index];
   return (
     <div>
-      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 select-none"
+      <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-slate-100 select-none shadow-xl ring-1 ring-black/5"
         onTouchStart={e => { touchX.current = e.touches[0].clientX; }}
         onTouchEnd={e => {
           if (touchX.current === null) return;

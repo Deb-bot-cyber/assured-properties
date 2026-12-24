@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Suspense } from "react";
 import {
   ArrowRight, Phone, MessageCircle, Tag, Search, KeyRound, ClipboardList,
-  HeartHandshake, Landmark, Lightbulb, Handshake, Flag,
+  HeartHandshake, Landmark, Lightbulb, Handshake, Flag, ShieldCheck,
 } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
@@ -60,27 +60,42 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="relative bg-navy-dark">
+      <section className="relative bg-navy-dark overflow-hidden">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
-          alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover opacity-40" />
+          alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/90 via-navy-dark/65 to-navy-dark/25" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy-dark/70 to-transparent" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-10 sm:py-14">
-          <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs sm:text-sm mb-3">Quality Assured</p>
-          <h1 className="font-serif text-4xl sm:text-6xl font-extrabold text-white max-w-3xl leading-[1.05]">Your Next Move, Assured.</h1>
-          <p className="font-serif text-xl sm:text-2xl text-white mt-4 max-w-2xl">A fresh approach to property. A personal commitment to you.</p>
-          <p className="text-slate-200 mt-3 max-w-xl">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
-          <div className="flex flex-wrap gap-3 mt-6">
-            <Link href="/buy" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg">
+          <p className="animate-fade-up text-gold-light font-bold tracking-[0.18em] uppercase text-xs sm:text-sm mb-3 flex items-center gap-2">
+            <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> Quality Assured
+          </p>
+          <h1 className="animate-fade-up font-serif text-4xl sm:text-6xl font-extrabold text-white max-w-3xl leading-[1.05] tracking-tight" style={{ animationDelay: "80ms" }}>Your Next Move, Assured.</h1>
+          <p className="animate-fade-up font-serif text-xl sm:text-2xl text-white mt-4 max-w-2xl" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
+          <p className="animate-fade-up text-slate-200 mt-3 max-w-xl" style={{ animationDelay: "240ms" }}>Buy, sell, rent or manage your property with a team committed to making every move count.</p>
+          <div className="animate-fade-up flex flex-wrap gap-3 mt-6" style={{ animationDelay: "320ms" }}>
+            <Link href="/buy" className="inline-flex items-center gap-2 bg-gold hover:bg-gold-dark text-white font-bold px-6 py-3.5 rounded-lg shadow-lg shadow-black/25 transition hover:-translate-y-0.5 active:translate-y-0">
               Find a Property <ArrowRight className="w-5 h-5" />
             </Link>
             <Link href="/sell" className="inline-flex items-center gap-2 border-2 border-white text-white hover:bg-white hover:text-navy font-bold px-6 py-3.5 rounded-lg transition">
               List Your Property
             </Link>
           </div>
-          <div className="mt-7">
+          <div className="animate-fade-up mt-7" style={{ animationDelay: "400ms" }}>
             <Suspense fallback={<div className="bg-white rounded-2xl p-5 text-sm text-slate-500">Loading search…</div>}>
               <SearchBar defaultType="buy" />
             </Suspense>
           </div>
+          <ul className="animate-fade-up flex flex-wrap gap-2 mt-5 text-sm text-white" style={{ animationDelay: "480ms" }} aria-label="Why search with us">
+            {[
+              { Icon: ShieldCheck, text: "Verified listings with real photos" },
+              { Icon: MessageCircle, text: "Talk directly to your agent" },
+              { Icon: KeyRound, text: "No account needed" },
+            ].map(({ Icon, text }) => (
+              <li key={text} className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-3.5 py-1.5">
+                <Icon className="w-4 h-4 text-gold-light" /> {text}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -112,7 +127,7 @@ export default function HomePage() {
           <h2 id="match-heading" className="font-serif text-3xl font-bold text-navy mt-1">See who is actively looking</h2>
           <p className="text-slate-600 mt-1">Are you selling or letting? View current buyer and rental demand.</p>
           <div className="grid gap-5 md:grid-cols-2 mt-7">
-            <div className="rounded-2xl bg-navy text-white p-6 sm:p-7 flex flex-col">
+            <div className="rounded-2xl bg-navy text-white p-6 sm:p-7 flex flex-col shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
               {demand && buyersTotal > 0 ? (
                 <>
                   <p className="font-serif text-5xl font-extrabold">{buyersTotal}</p>
@@ -127,7 +142,7 @@ export default function HomePage() {
                 </>
               )}
             </div>
-            <div className="rounded-2xl bg-gold text-white p-6 sm:p-7 flex flex-col">
+            <div className="rounded-2xl bg-gold text-white p-6 sm:p-7 flex flex-col shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
               {demand && tenantsTotal > 0 ? (
                 <>
                   <p className="font-serif text-5xl font-extrabold">{tenantsTotal}</p>
@@ -190,7 +205,7 @@ export default function HomePage() {
           { href: "/buy", title: "Buy a Home", count: buyCount, img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80", alt: "House for sale" },
           { href: "/rent", title: "Rent a Home", count: rentCount, img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80", alt: "Apartment interior to rent" },
         ].map(c => (
-          <Link key={c.href} href={c.href} className="group relative rounded-2xl overflow-hidden aspect-[16/8] block">
+          <Link key={c.href} href={c.href} className="group relative rounded-2xl overflow-hidden aspect-[16/8] block shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
             <Image src={c.img} alt={c.alt} fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover group-hover:scale-105 transition duration-500" />
             <span className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/30 to-transparent" />
             <span className="absolute bottom-0 p-6 text-white">
@@ -209,8 +224,8 @@ export default function HomePage() {
           <h2 id="services-heading" className="font-serif text-3xl font-bold text-navy">Our property services</h2>
           <div className="grid gap-5 md:grid-cols-2 mt-8">
             {services.map(({ Icon, title, text, ctas }) => (
-              <article key={title} className="rounded-2xl border border-slate-200 bg-sand p-6 flex flex-col">
-                <span className="grid place-items-center w-12 h-12 rounded-xl bg-navy text-white"><Icon className="w-6 h-6" /></span>
+              <article key={title} className="group rounded-2xl border border-slate-200 bg-sand p-6 flex flex-col transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-gold/50 hover:bg-white">
+                <span className="grid place-items-center w-12 h-12 rounded-xl bg-navy text-white transition group-hover:bg-gold group-hover:scale-105"><Icon className="w-6 h-6" /></span>
                 <h3 className="font-serif text-xl font-bold text-navy mt-4">{title}</h3>
                 <p className="text-sm text-slate-600 mt-2 leading-relaxed flex-1">{text}</p>
                 <div className="flex flex-wrap gap-2 mt-5">
@@ -235,7 +250,7 @@ export default function HomePage() {
         <h2 id="why-heading" className="font-serif text-3xl font-bold text-navy text-center">Because every move matters.</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mt-8">
           {why.map(({ Icon, title, text }) => (
-            <div key={title} className="bg-white rounded-2xl border border-slate-200 p-6">
+            <div key={title} className="bg-white rounded-2xl border border-slate-200 p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-gold/40">
               <span className="grid place-items-center w-11 h-11 rounded-full bg-sand text-gold"><Icon className="w-6 h-6" /></span>
               <h3 className="font-bold text-navy mt-4">{title}</h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">{text}</p>
@@ -277,7 +292,7 @@ export default function HomePage() {
         <div className="grid gap-5 sm:grid-cols-3 mt-8">
           {agents.map(a => (
             <Link key={a.id} href={`/agents/${a.id}`} className="group bg-white border border-slate-200 rounded-2xl p-6 text-center hover:shadow-md transition">
-              <span className="block relative w-[72px] h-[72px] mx-auto rounded-full overflow-hidden bg-slate-100">
+              <span className="block relative w-[72px] h-[72px] mx-auto rounded-full overflow-hidden bg-slate-100 ring-2 ring-slate-100 transition duration-300 group-hover:scale-105 group-hover:ring-gold/60">
                 <AgentAvatar agent={a} size={72} />
               </span>
               <h3 className="font-serif text-lg font-bold text-navy mt-3 group-hover:text-gold transition">{a.name}</h3>

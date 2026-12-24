@@ -81,7 +81,7 @@ function DemandPanel({ title, subtitle, brackets, total, barClass, allBrackets, 
   const max = sharedMax;
   const suppressed = allBrackets.length - brackets.length;
   return (
-    <section id={title.startsWith("Pre") ? "buyers" : "tenants"} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 scroll-mt-24" aria-label={title}>
+    <section id={title.startsWith("Pre") ? "buyers" : "tenants"} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 scroll-mt-24 shadow-sm transition duration-300 hover:shadow-lg" aria-label={title}>
       <h2 className="font-serif text-2xl font-bold text-navy">{title}</h2>
       <p className="text-sm text-slate-500 mt-0.5">{subtitle}</p>
       <ul className="mt-5 space-y-4">

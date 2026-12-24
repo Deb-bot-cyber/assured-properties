@@ -19,6 +19,15 @@ export default {
         sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
         serif: ["var(--font-serif)", "Montserrat", "system-ui", "sans-serif"],
       },
+      animation: {
+        "fade-up": "fadeUp .7s cubic-bezier(.22,.61,.36,1) both",
+      },
+      keyframes: {
+        fadeUp: {
+          from: { opacity: "0", transform: "translateY(18px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
     },
   },
   plugins: [],

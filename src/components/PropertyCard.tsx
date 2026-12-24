@@ -14,7 +14,7 @@ export default function PropertyCard({ p }: { p: Property }) {
   const cover = p.images.find(i => i.url)?.url ?? "";
   const residential = !NON_RESIDENTIAL_TYPES.includes(p.type);
   return (
-    <article className="group relative bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition flex flex-col">
+    <article className="group relative bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition duration-300 flex flex-col">
       <Link href={`/properties/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-slate-100" aria-label={`View ${p.title}`}>
         {cover ? (
           <Image src={cover} alt={p.images[0]?.alt || p.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover group-hover:scale-105 transition duration-500" />

@@ -11,3 +11,9 @@ body { @apply bg-sand text-ink antialiased; }
 
 /* Accessible keyboard focus (Brand Guide: visible focus, contrast) */
 :focus-visible { outline: 3px solid #0e1e46; outline-offset: 2px; border-radius: 4px; }
+
+/* Branded text selection + gentle motion that respects reduced-motion settings */
+::selection { background: #c90000; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
