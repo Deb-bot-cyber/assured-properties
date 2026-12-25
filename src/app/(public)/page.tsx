@@ -260,7 +260,7 @@ export default function HomePage() {
       </section>
 
       {/* Owner section — prominent, immediately after featured demand (Launch Brief 03) */}
-      <section className="w-full px-3 sm:px-4 py-12" aria-labelledby="owner-heading">
+      <section className="w-full px-5 sm:px-[60px] lg:px-[80px] py-12" aria-labelledby="owner-heading">
         <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-900/5">
           <div className="group relative min-h-72 overflow-hidden">
             <Image src="/team/viewing-jessica.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover transition duration-700 group-hover:scale-105" />
@@ -270,7 +270,7 @@ export default function HomePage() {
               Free property assessment
             </span>
           </div>
-          <div className="px-5 py-8 sm:px-11 lg:px-16 flex flex-col justify-center">
+          <div className="p-6 sm:p-8 flex flex-col justify-center">
             <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs flex items-center gap-2">
               <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> For property owners
             </p>
