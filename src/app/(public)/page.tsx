@@ -67,7 +67,7 @@ export default function HomePage() {
         <Image src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=80"
           alt="A bright modern home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [object-position:72%_20%] [filter:saturate(1.05)_brightness(1.03)]" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/35 to-transparent" aria-hidden="true" />
-        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-navy-dark/40 via-navy-dark/10 to-transparent" aria-hidden="true" />
+        <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-navy-dark/70 via-navy-dark/30 to-transparent" aria-hidden="true" />
         </div>
         <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-auto pt-28">
           <div className="animate-fade-up flex flex-wrap gap-2">
@@ -76,27 +76,27 @@ export default function HomePage() {
               { Icon: ShieldCheck, text: "Namibia" },
               { Icon: KeyRound, text: "Quality Assured" },
             ].map(({ Icon, text }) => (
-              <span key={text} className="inline-flex items-center gap-1.5 rounded-full bg-white/75 ring-1 ring-white/60 backdrop-blur px-3.5 py-1.5 text-xs font-semibold text-navy shadow-sm">
-                <Icon className="w-3.5 h-3.5 text-gold" /> {text}
+              <span key={text} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-3.5 py-1.5 text-xs font-semibold text-white">
+                <Icon className="w-3.5 h-3.5 text-gold-light" /> {text}
               </span>
             ))}
           </div>
         </div>
         <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-6">
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-navy leading-[1.06] tracking-tight drop-shadow-[0_1px_14px_rgba(255,255,255,0.55)]">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.06] tracking-tight drop-shadow-[0_2px_16px_rgba(8,18,43,0.45)]">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "220ms" }}>Move,</span>
             <br />
-            <span className="animate-fade-up relative inline-block italic font-bold text-gold-dark" style={{ animationDelay: "320ms" }}>
+            <span className="animate-fade-up relative inline-block italic font-bold text-white" style={{ animationDelay: "320ms" }}>
               Assured.
               <span className="animate-underline-grow absolute left-0 -bottom-1.5 h-[5px] w-full origin-left rounded-full bg-gradient-to-r from-gold to-gold-light" aria-hidden="true" />
             </span>
           </h1>
           <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr] items-end mt-6">
-            <p className="animate-fade-up font-serif italic text-lg sm:text-xl text-navy/85 max-w-xl drop-shadow-[0_1px_10px_rgba(255,255,255,0.5)]" style={{ animationDelay: "180ms" }}>A fresh approach to property. A personal commitment to you.</p>
-            <div className="animate-fade-up lg:justify-self-end max-w-sm rounded-3xl bg-white/75 backdrop-blur-md ring-1 ring-white/60 shadow-xl p-5" style={{ animationDelay: "260ms" }}>
-              <p className="text-slate-600 text-sm leading-relaxed">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
+            <p className="animate-fade-up font-serif italic text-lg sm:text-xl text-white max-w-xl drop-shadow-[0_1px_10px_rgba(8,18,43,0.45)]" style={{ animationDelay: "180ms" }}>A fresh approach to property. A personal commitment to you.</p>
+            <div className="animate-fade-up lg:justify-self-end max-w-sm rounded-3xl bg-navy-dark/45 backdrop-blur-md ring-1 ring-white/25 shadow-xl p-5" style={{ animationDelay: "260ms" }}>
+              <p className="text-white/85 text-sm leading-relaxed">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
               <div className="flex flex-wrap gap-3 mt-5">
                 <Link href="/buy" className="btn-primary px-6 py-3 text-sm">
                   Find a Property <ArrowRight className="w-4 h-4" />
@@ -114,14 +114,14 @@ export default function HomePage() {
               <SearchBar defaultType="buy" />
             </Suspense>
           </div>
-          <ul className="animate-fade-up flex flex-wrap gap-2 mt-4 text-sm text-navy" style={{ animationDelay: "450ms" }} aria-label="Why search with us">
+          <ul className="animate-fade-up flex flex-wrap gap-2 mt-4 text-sm text-white" style={{ animationDelay: "450ms" }} aria-label="Why search with us">
             {[
               { Icon: ShieldCheck, text: "Verified listings with real photos" },
               { Icon: MessageCircle, text: "Talk directly to your agent" },
               { Icon: KeyRound, text: "No account needed" },
             ].map(({ Icon, text }) => (
-              <li key={text} className="inline-flex items-center gap-2 rounded-full bg-white/85 ring-1 ring-white/60 backdrop-blur px-3.5 py-1.5 font-medium shadow-sm transition hover:bg-white">
-                <Icon className="w-4 h-4 text-gold" /> {text}
+              <li key={text} className="inline-flex items-center gap-2 rounded-full bg-navy-dark/40 ring-1 ring-white/25 backdrop-blur px-3.5 py-1.5 font-medium transition hover:bg-navy-dark/55">
+                <Icon className="w-4 h-4 text-gold-light" /> {text}
               </li>
             ))}
           </ul>
