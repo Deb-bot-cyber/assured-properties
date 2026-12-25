@@ -20,7 +20,7 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const active = (href: string) => pathname.startsWith(href);
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-navy shadow-[0_2px_0_0_#c90000,0_6px_24px_rgba(8,18,43,0.08)]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-navy shadow-[0_6px_24px_rgba(8,18,43,0.08)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between h-[84px]">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
@@ -29,7 +29,7 @@ export default function Header() {
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
             <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined}
-              className={`px-2.5 xl:px-3 py-2 text-sm font-semibold transition whitespace-nowrap ${active(l.href) ? "text-gold underline decoration-gold decoration-2 underline-offset-8" : "text-navy hover:text-gold"}`}>
+              className={`px-2.5 xl:px-3 py-2 text-sm font-semibold transition whitespace-nowrap ${active(l.href) ? "text-gold" : "text-navy hover:text-gold"}`}>
               {l.label}
             </Link>
           ))}

@@ -64,7 +64,7 @@ export default function AdminNav({ newEnq = 0, newView = 0, email = "", children
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="hidden lg:block fixed inset-y-0 left-0 w-64 bg-navy-dark border-r-4 border-gold z-40" aria-label="Admin sidebar">
+      <aside className="hidden lg:block fixed inset-y-0 left-0 w-64 bg-navy-dark border-r border-white/10 z-40" aria-label="Admin sidebar">
         <SidebarBody />
       </aside>
 
@@ -81,7 +81,7 @@ export default function AdminNav({ newEnq = 0, newView = 0, email = "", children
             <span className="block text-xs text-slate-400 truncate max-w-44">{email}</span>
           </span>
           <form action={logoutAction}>
-            <button className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border-2 border-slate-200 text-sm font-bold text-navy hover:border-gold hover:text-gold-dark transition">
+            <button className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border-2 border-slate-200 text-sm font-bold text-navy hover:border-navy/40 hover:text-navy-dark transition">
               <LogOut className="w-4 h-4" /> <span className="hidden sm:inline">Logout</span>
             </button>
           </form>
