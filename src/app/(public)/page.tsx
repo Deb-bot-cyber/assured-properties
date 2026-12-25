@@ -69,7 +69,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-navy-dark/35" aria-hidden="true" />
         <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-navy-dark/45 to-transparent" aria-hidden="true" />
         </div>
-        <div className="relative w-full px-12 sm:px-11 lg:px-16 pt-24 sm:pt-28">
+        <div className="relative w-full px-12 sm:px-11 lg:px-16 pt-24 sm:pt-24">
           <div className="animate-fade-up flex flex-wrap gap-2">
             {[
               { Icon: MapPin, text: "Windhoek" },
@@ -82,7 +82,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-auto pt-24">
+        <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-7">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.06] tracking-tight">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
@@ -108,7 +108,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative w-full px-12 sm:px-11 lg:px-16 pb-6 sm:pb-8 pt-8">
+        <div className="relative w-full px-12 sm:px-11 lg:px-16 pb-6 sm:pb-8 pt-8 mt-auto">
           <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
             <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
               <SearchBar defaultType="buy" />
