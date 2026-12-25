@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
+import Faq from "@/components/Faq";
 import { getFeatured, searchProperties, readStore, getPublicDemand, demandTotal } from "@/lib/store";
 import { formatDate } from "@/lib/format";
 import { site, agencyWhatsapp } from "@/lib/site";
@@ -59,7 +60,8 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="relative z-10 flex flex-col min-h-[calc(100svh-4.5rem)] bg-navy-dark">
+      <section className="px-3 pt-3 sm:px-5 sm:pt-5">
+        <div className="relative z-10 flex flex-col min-h-[92svh] overflow-hidden rounded-[2rem] bg-navy-dark shadow-2xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
           alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [filter:saturate(1.06)]" />
@@ -110,6 +112,58 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+        </div>
+      </section>
+
+      {/* Intro — partner statement + mini features (reference layout) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14" aria-labelledby="intro-heading">
+        <div className="grid gap-10 lg:grid-cols-2 items-start">
+          <div>
+            <h2 id="intro-heading" className="font-serif text-4xl font-semibold text-navy leading-tight">Your property journey,<br />guided by people who care.</h2>
+            <p className="text-slate-600 mt-4 leading-relaxed max-w-md">
+              Assured Properties is a proudly 100% Namibian-owned estate agency. From your first search to the final signature,
+              we keep communication direct, honest and personal.
+            </p>
+            <Link href="/about" className="btn-primary px-6 py-3 text-sm mt-6">About Us <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              { Icon: MapPin, title: "Local knowledge", text: "Windhoek suburbs, prices and areas — known street by street." },
+              { Icon: ShieldCheck, title: "Verified listings", text: "Real photos, correct prices and current availability status." },
+              { Icon: MessageCircle, title: "Direct agent contact", text: "Call or WhatsApp the assigned agent from every listing." },
+              { Icon: KeyRound, title: "No account needed", text: "Search, enquire and request a viewing in under a minute." },
+            ].map(({ Icon, title, text }) => (
+              <div key={title} className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md">
+                <Icon className="w-5 h-5 text-navy" />
+                <h3 className="font-bold text-navy text-[15px] mt-3">{title}</h3>
+                <p className="text-xs text-slate-500 leading-relaxed mt-1">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* How it works — dark panel with step cards */}
+        <div className="mt-14 rounded-[2rem] bg-navy-dark p-6 sm:p-8 shadow-xl">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-white">How it works</h3>
+            <Link href="/properties" className="btn-white-outline px-5 py-2.5 text-sm">Our Properties <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { href: "/buy", title: "Browse & filter", text: "Search homes for sale and rent by location, type, price and bedrooms." },
+              { href: "/properties", title: "View the details", text: "Real photos, floor sizes, features and key facts on every listing page." },
+              { href: "/buy", title: "Request a viewing", text: "Send a viewing request in under a minute — your agent confirms it with you." },
+              { href: "/about", title: "Talk to your agent", text: "Call or WhatsApp the assigned agent directly from any property." },
+            ].map((s, i) => (
+              <Link key={s.title} href={s.href} className="group bg-white rounded-2xl p-5 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                <span className="inline-block bg-sand text-gold-dark text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">Step {String(i + 1).padStart(2, "0")}</span>
+                <h4 className="font-bold text-navy mt-3 group-hover:text-gold transition">{s.title}</h4>
+                <p className="text-sm text-slate-600 leading-relaxed mt-1.5">{s.text}</p>
+                <span className="inline-flex items-center gap-1 text-sm font-bold text-navy mt-3 transition group-hover:gap-2.5 group-hover:text-gold">Explore <ArrowRight className="w-4 h-4" /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -368,6 +422,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Faq />
 
       {/* Contact CTA — Brand Guide p.4 (full-width image card, reference style) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-16" aria-labelledby="cta-heading">
