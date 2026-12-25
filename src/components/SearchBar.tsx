@@ -1,13 +1,13 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Search, SlidersHorizontal, MapPin, Building2, Banknote, CircleDollarSign, BedDouble, ChevronDown, Home, KeyRound, X } from "lucide-react";
+import { Search, SlidersHorizontal, MapPin, Building2, Banknote, CircleDollarSign, BedDouble, Home, KeyRound, X } from "lucide-react";
+import Select from "@/components/Select";
 import { LOCATIONS, PROPERTY_TYPES, NON_RESIDENTIAL_TYPES } from "@/lib/site";
 import type { ListingType } from "@/lib/types";
 
 const fieldLabel = "block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300 whitespace-nowrap truncate";
 const fieldControl = "w-full bg-transparent text-white font-semibold text-[15px] focus:outline-none placeholder:text-slate-400 min-w-0 truncate";
-const selectOpts = { className: "text-navy" } as const;
 const segment = "flex items-center gap-2.5 min-w-0 rounded-full bg-white/[0.06] ring-1 ring-white/10 px-3 py-2 transition hover:bg-white/[0.09] focus-within:bg-white/10 focus-within:ring-white/40";
 
 function FieldIcon({ children }: { children: React.ReactNode }) {
@@ -78,13 +78,8 @@ export default function SearchBar({ defaultType = "buy", compact = false }: { de
           <FieldIcon><MapPin className="w-[18px] h-[18px]" /></FieldIcon>
           <div className="min-w-0 flex-1">
             <label htmlFor="sb-location" className={fieldLabel}>Location</label>
-            <div className="relative">
-              <select id="sb-location" className={`${fieldControl} appearance-none pr-5 cursor-pointer`} value={location} onChange={e => setLocation(e.target.value)}>
-                <option value="" {...selectOpts}>All locations</option>
-                {LOCATIONS.map(l => <option key={l} value={l} {...selectOpts}>{l}</option>)}
-              </select>
-              <ChevronDown className="w-4 h-4 text-slate-300 absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
+            <Select id="sb-location" variant="dark" ariaLabel="Location" value={location} onChange={setLocation}
+              options={[{ value: "", label: "All locations" }, ...LOCATIONS.map(l => ({ value: l, label: l }))]} />
           </div>
         </div>
 
@@ -92,13 +87,8 @@ export default function SearchBar({ defaultType = "buy", compact = false }: { de
           <FieldIcon><Building2 className="w-[18px] h-[18px]" /></FieldIcon>
           <div className="min-w-0 flex-1">
             <label htmlFor="sb-ptype" className={fieldLabel}>Property type</label>
-            <div className="relative">
-              <select id="sb-ptype" className={`${fieldControl} appearance-none pr-5 cursor-pointer`} value={ptype} onChange={e => setPtype(e.target.value)}>
-                <option value="" {...selectOpts}>All types</option>
-                {PROPERTY_TYPES.map(t => <option key={t} value={t} {...selectOpts}>{t}</option>)}
-              </select>
-              <ChevronDown className="w-4 h-4 text-slate-300 absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" />
-            </div>
+            <Select id="sb-ptype" variant="dark" ariaLabel="Property type" value={ptype} onChange={setPtype}
+              options={[{ value: "", label: "All types" }, ...PROPERTY_TYPES.map(t => ({ value: t, label: t }))]} />
           </div>
         </div>
 
@@ -123,13 +113,8 @@ export default function SearchBar({ defaultType = "buy", compact = false }: { de
             <FieldIcon><BedDouble className="w-[18px] h-[18px]" /></FieldIcon>
             <div className="min-w-0 flex-1">
               <label htmlFor="sb-beds" className={fieldLabel}>Bedrooms</label>
-              <div className="relative">
-                <select id="sb-beds" className={`${fieldControl} appearance-none pr-5 cursor-pointer`} value={beds} onChange={e => setBeds(e.target.value)}>
-                  <option value="" {...selectOpts}>Any</option>
-                  {[1, 2, 3, 4, 5].map(n => <option key={n} value={n} {...selectOpts}>{n}+</option>)}
-                </select>
-                <ChevronDown className="w-4 h-4 text-slate-300 absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              <Select id="sb-beds" variant="dark" ariaLabel="Bedrooms" value={beds} onChange={setBeds}
+                options={[{ value: "", label: "Any" }, ...[1, 2, 3, 4, 5].map(n => ({ value: String(n), label: `${n}+` }))]} />
             </div>
           </div>
         )}

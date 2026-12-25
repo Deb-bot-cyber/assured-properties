@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { Eye, Pencil, Ellipsis, Tag, BadgeDollarSign, Star, Archive, RotateCcw, Undo2, Trash2 } from "lucide-react";
 import { setPropertyStatus, setPublication, toggleFeatured, deleteProperty, setEnquiryStatus, setViewingStatus } from "@/lib/actions";
 import { useConfirm } from "@/components/ConfirmDialog";
+import Select from "@/components/Select";
 import type { Property } from "@/lib/types";
 
 const menuBtn = "w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-left text-[13px] font-semibold text-slate-700 hover:bg-sand hover:text-navy transition disabled:opacity-50 whitespace-nowrap";
@@ -156,19 +157,23 @@ export function PropertyRowActions({ p }: { p: Property }) {
 export function EnquiryStatusSelect({ id, status }: { id: string; status: string }) {
   const router = useRouter();
   return (
-    <select aria-label="Enquiry status" value={status} onChange={async e => { await setEnquiryStatus(id, e.target.value as never); router.refresh(); }}
-      className="rounded-lg border border-slate-300 px-2.5 py-2 text-[13px] font-medium bg-white shadow-sm">
-      <option value="new">New</option><option value="contacted">Contacted</option><option value="closed">Closed</option>
-    </select>
+    <span className="block w-32">
+      <Select ariaLabel="Enquiry status" value={status}
+        buttonClassName="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-[13px] font-medium shadow-sm hover:border-navy/40 transition"
+        onChange={async v => { await setEnquiryStatus(id, v as never); router.refresh(); }}
+        options={[{ value: "new", label: "New" }, { value: "contacted", label: "Contacted" }, { value: "closed", label: "Closed" }]} />
+    </span>
   );
 }
 
 export function ViewingStatusSelect({ id, status }: { id: string; status: string }) {
   const router = useRouter();
   return (
-    <select aria-label="Viewing status" value={status} onChange={async e => { await setViewingStatus(id, e.target.value as never); router.refresh(); }}
-      className="rounded-lg border border-slate-300 px-2.5 py-2 text-[13px] font-medium bg-white shadow-sm">
-      <option value="new">New</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option>
-    </select>
+    <span className="block w-36">
+      <Select ariaLabel="Viewing status" value={status}
+        buttonClassName="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-[13px] font-medium shadow-sm hover:border-navy/40 transition"
+        onChange={async v => { await setViewingStatus(id, v as never); router.refresh(); }}
+        options={[{ value: "new", label: "New" }, { value: "confirmed", label: "Confirmed" }, { value: "completed", label: "Completed" }, { value: "cancelled", label: "Cancelled" }]} />
+    </span>
   );
 }

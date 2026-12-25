@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CheckCircle2, Send, CalendarClock, ClipboardCheck } from "lucide-react";
 import { submitEnquiry, submitViewing, submitSell, submitManagement, submitGeneralEnquiry, type FormResult } from "@/lib/actions";
 import { trackEvent } from "@/components/Analytics";
+import Select from "@/components/Select";
 import { PROPERTY_TYPES } from "@/lib/site";
 
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold bg-white";
@@ -93,9 +94,8 @@ export function SellForm({ defaultIntent = "selling" }: { defaultIntent?: "selli
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="s-loc" className={label}>Property location *</label><input id="s-loc" name="location" required placeholder="e.g. Eros, Windhoek" className={input} /></div>
         <div><label htmlFor="s-type" className={label}>Property type</label>
-          <select id="s-type" name="propertyType" className={input} defaultValue="House">
-            {PROPERTY_TYPES.map(t => <option key={t}>{t}</option>)}
-          </select>
+          <Select id="s-type" name="propertyType" defaultValue="House" buttonClassName={input}
+            options={PROPERTY_TYPES.map(t => ({ value: t, label: t }))} />
         </div>
       </div>
       <fieldset>
@@ -133,9 +133,8 @@ export function ManagementForm() {
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="m-loc" className={label}>Property location *</label><input id="m-loc" name="location" required placeholder="e.g. Eros, Windhoek" className={input} /></div>
         <div><label htmlFor="m-type" className={label}>Property type</label>
-          <select id="m-type" name="propertyType" className={input} defaultValue="House">
-            {PROPERTY_TYPES.map(t => <option key={t}>{t}</option>)}
-          </select>
+          <Select id="m-type" name="propertyType" defaultValue="House" buttonClassName={input}
+            options={PROPERTY_TYPES.map(t => ({ value: t, label: t }))} />
         </div>
       </div>
       <div><label htmlFor="m-units" className={label}>Number of units</label><input id="m-units" name="units" inputMode="numeric" placeholder="e.g. 1 house, 4 flats, 6 units" className={input} /></div>

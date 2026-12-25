@@ -5,6 +5,7 @@ import { CheckCircle2, AlertCircle, Send } from "lucide-react";
 import { submitBuyerRegistration, submitRenterRegistration, type FormResult } from "@/lib/actions";
 import { PROPERTY_TYPES, REGISTRATION_LOCATIONS } from "@/lib/site";
 import { trackEvent } from "@/components/Analytics";
+import Select from "@/components/Select";
 
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold";
 const label = "block text-sm font-semibold text-navy mb-1.5";
@@ -77,10 +78,8 @@ function ContactFields({ prefix }: { prefix: string }) {
       <div><label htmlFor={`${prefix}-phone`} className={label}>Phone / WhatsApp</label><input id={`${prefix}-phone`} name="phone" type="tel" autoComplete="tel" placeholder="+264 …" className={input} /></div>
       <div><label htmlFor={`${prefix}-email`} className={label}>Email address</label><input id={`${prefix}-email`} name="email" type="email" autoComplete="email" placeholder="name@example.com" className={input} /></div>
       <div><label htmlFor={`${prefix}-pref`} className={label}>Preferred contact</label>
-        <select id={`${prefix}-pref`} name="preferredContact" className={input} defaultValue="">
-          <option value="">Select phone / WhatsApp / email</option>
-          <option>WhatsApp</option><option>Phone call</option><option>Email</option>
-        </select>
+        <Select id={`${prefix}-pref`} name="preferredContact" defaultValue="" buttonClassName={input}
+          options={[{ value: "", label: "Select phone / WhatsApp / email" }, { value: "WhatsApp", label: "WhatsApp" }, { value: "Phone call", label: "Phone call" }, { value: "Email", label: "Email" }]} />
       </div>
     </>
   );
@@ -103,20 +102,16 @@ export function BuyerRegistrationForm() {
       <LocationPicker />
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="b-type" className={label}>Property type *</label>
-          <select id="b-type" name="propertyType" required defaultValue="" className={input}>
-            <option value="" disabled>Select property type</option>
-            {PROPERTY_TYPES.map(t => <option key={t}>{t}</option>)}
-          </select></div>
+          <Select id="b-type" name="propertyType" defaultValue="" buttonClassName={input} ariaLabel="Property type"
+            options={[{ value: "", label: "Select property type" }, ...PROPERTY_TYPES.map(t => ({ value: t, label: t }))]} /></div>
         <div><label htmlFor="b-beds" className={label}>Bedrooms (if applicable)</label>
-          <select id="b-beds" name="bedrooms" className={input} defaultValue="">
-            <option value="">Select</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
-          </select></div>
+          <Select id="b-beds" name="bedrooms" defaultValue="" buttonClassName={input} ariaLabel="Bedrooms"
+            options={[{ value: "", label: "Select" }, { value: "Studio", label: "Studio" }, ...[1, 2, 3, 4].map(n => ({ value: String(n), label: String(n) })), { value: "5+", label: "5+" }]} /></div>
         <div><label htmlFor="b-max" className={label}>Maximum desired purchase price (N$) *</label><input id="b-max" name="maxPrice" required type="number" min="1" inputMode="numeric" placeholder="e.g. 1,600,000" className={input} /></div>
         <div><label htmlFor="b-min" className={label}>Minimum price (optional)</label><input id="b-min" name="minPrice" type="number" min="0" inputMode="numeric" placeholder="No minimum" className={input} /></div>
         <div className="sm:col-span-2"><label htmlFor="b-timeline" className={label}>Buying timeline (optional)</label>
-          <select id="b-timeline" name="timeline" className={input} defaultValue="">
-            <option value="">Select timeline</option><option>As soon as possible</option><option>1–3 months</option><option>3–6 months</option><option>6–12 months</option><option>Still looking</option>
-          </select></div>
+          <Select id="b-timeline" name="timeline" defaultValue="" buttonClassName={input} ariaLabel="Buying timeline"
+            options={[{ value: "", label: "Select timeline" }, { value: "As soon as possible", label: "As soon as possible" }, { value: "1–3 months", label: "1–3 months" }, { value: "3–6 months", label: "3–6 months" }, { value: "6–12 months", label: "6–12 months" }, { value: "Still looking", label: "Still looking" }]} /></div>
       </div>
       <div>
         <label htmlFor="b-letter" className={label}>Pre-approval letter (optional)</label>
@@ -163,24 +158,19 @@ export function RenterRegistrationForm() {
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="r-budget" className={label}>Maximum monthly rent (N$) *</label><input id="r-budget" name="budget" required type="number" min="1" inputMode="numeric" placeholder="e.g. 8,000" className={input} /><p className="text-xs text-slate-400 mt-1">Excludes deposit and utilities.</p></div>
         <div><label htmlFor="r-type" className={label}>Property type *</label>
-          <select id="r-type" name="propertyType" required defaultValue="" className={input}>
-            <option value="" disabled>Select property type</option>
-            {PROPERTY_TYPES.map(t => <option key={t}>{t}</option>)}
-          </select></div>
+          <Select id="r-type" name="propertyType" defaultValue="" buttonClassName={input} ariaLabel="Property type"
+            options={[{ value: "", label: "Select property type" }, ...PROPERTY_TYPES.map(t => ({ value: t, label: t }))]} /></div>
         <div><label htmlFor="r-beds" className={label}>Bedrooms (if applicable)</label>
-          <select id="r-beds" name="bedrooms" className={input} defaultValue="">
-            <option value="">Select</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
-          </select></div>
+          <Select id="r-beds" name="bedrooms" defaultValue="" buttonClassName={input} ariaLabel="Bedrooms"
+            options={[{ value: "", label: "Select" }, { value: "Studio", label: "Studio" }, ...[1, 2, 3, 4].map(n => ({ value: String(n), label: String(n) })), { value: "5+", label: "5+" }]} /></div>
         <div><label htmlFor="r-movein" className={label}>Preferred move-in date</label><input id="r-movein" name="moveInDate" type="date" className={input} />
           <label className="flex items-center gap-2 text-sm text-slate-700 mt-2 cursor-pointer"><input type="checkbox" name="flexible" className="w-4 h-4 accent-[#c90000]" /> I'm flexible *</label></div>
         <div><label htmlFor="r-deposit" className={label}>Deposit readiness</label>
-          <select id="r-deposit" name="deposit" className={input} defaultValue="">
-            <option value="">Ready / arranging / unsure</option><option>Ready</option><option>Arranging</option><option>Unsure</option>
-          </select></div>
+          <Select id="r-deposit" name="deposit" defaultValue="" buttonClassName={input} ariaLabel="Deposit readiness"
+            options={[{ value: "", label: "Ready / arranging / unsure" }, { value: "Ready", label: "Ready" }, { value: "Arranging", label: "Arranging" }, { value: "Unsure", label: "Unsure" }]} /></div>
         <div><label htmlFor="r-history" className={label}>Previous rental history</label>
-          <select id="r-history" name="history" className={input} defaultValue="">
-            <option value="">Rented before / first-time tenant / prefer to discuss</option><option>Rented before</option><option>First-time tenant</option><option>Prefer to discuss with agent</option>
-          </select></div>
+          <Select id="r-history" name="history" defaultValue="" buttonClassName={input} ariaLabel="Previous rental history"
+            options={[{ value: "", label: "Rented before / first-time tenant / prefer to discuss" }, { value: "Rented before", label: "Rented before" }, { value: "First-time tenant", label: "First-time tenant" }, { value: "Prefer to discuss with agent", label: "Prefer to discuss with agent" }]} /></div>
         <div className="sm:col-span-2"><label htmlFor="r-req" className={label}>Pets / other requirements (optional)</label><input id="r-req" name="requirements" placeholder="Optional details" className={input} /></div>
       </div>
       <fieldset className="border-t border-slate-200 pt-4">

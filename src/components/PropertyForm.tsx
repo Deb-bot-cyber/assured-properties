@@ -5,6 +5,7 @@ import { Upload, Trash2, Star, ChevronLeft, ChevronRight, Loader2 } from "lucide
 import { saveProperty, type PropertyInput } from "@/lib/actions";
 import type { Agent, Property } from "@/lib/types";
 import { PROPERTY_TYPES } from "@/lib/site";
+import Select from "@/components/Select";
 
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-gold";
 const label = "block text-sm font-semibold text-navy mb-1.5";
@@ -83,9 +84,8 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
           <input id="pf-title" className={input} value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Modern Family Home in Eros" /></div>
         <div className="grid sm:grid-cols-3 gap-4">
           <div><label htmlFor="pf-listing" className={label}>Buy / Rent</label>
-            <select id="pf-listing" className={input} value={listingType} onChange={e => setListingType(e.target.value as "buy" | "rent")}>
-              <option value="buy">For Sale (Buy)</option><option value="rent">To Rent</option>
-            </select></div>
+            <Select id="pf-listing" value={listingType} onChange={v => setListingType(v as "buy" | "rent")} buttonClassName={input}
+              options={[{ value: "buy", label: "For Sale (Buy)" }, { value: "rent", label: "To Rent" }]} /></div>
           <div><label htmlFor="pf-price" className={label}>Price (N$){listingType === "rent" ? " / month" : ""}</label>
             <input id="pf-price" type="number" min={0} className={input} value={price} onChange={e => setPrice(e.target.value)} /></div>
           <div><label htmlFor="pf-location" className={label}>Location / suburb</label>
@@ -94,9 +94,8 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
           <div><label htmlFor="pf-type" className={label}>Property type</label>
-            <select id="pf-type" className={input} value={type} onChange={e => setType(e.target.value as never)}>
-              {PROPERTY_TYPES.map(t => <option key={t}>{t}</option>)}
-            </select></div>
+            <Select id="pf-type" value={type} onChange={v => setType(v as never)} buttonClassName={input}
+              options={PROPERTY_TYPES.map(t => ({ value: t, label: t }))} /></div>
           <div><label htmlFor="pf-beds" className={label}>Bedrooms</label><input id="pf-beds" type="number" min={0} className={input} value={bedrooms} onChange={e => setBedrooms(Number(e.target.value))} /></div>
           <div><label htmlFor="pf-baths" className={label}>Bathrooms</label><input id="pf-baths" type="number" min={0} className={input} value={bathrooms} onChange={e => setBathrooms(Number(e.target.value))} /></div>
           <div><label htmlFor="pf-gar" className={label}>Garages (optional)</label><input id="pf-gar" type="number" min={0} className={input} value={garages} onChange={e => setGarages(e.target.value)} /></div>
@@ -105,14 +104,11 @@ export default function PropertyForm({ agents, initial }: { agents: Agent[]; ini
         <div className="grid sm:grid-cols-3 gap-4">
           <div><label htmlFor="pf-erf" className={label}>Erf size (m², optional)</label><input id="pf-erf" type="number" min={0} className={input} value={erfSize} onChange={e => setErfSize(e.target.value)} /></div>
           <div><label htmlFor="pf-agent" className={label}>Assigned agent</label>
-            <select id="pf-agent" className={input} value={agentId} onChange={e => setAgentId(e.target.value)}>
-              {agents.map(a => <option key={a.id} value={a.id}>{a.name}</option>)}
-            </select></div>
+            <Select id="pf-agent" value={agentId} onChange={setAgentId} buttonClassName={input}
+              options={agents.map(a => ({ value: a.id, label: a.name }))} /></div>
           <div><label htmlFor="pf-status" className={label}>Property status</label>
-            <select id="pf-status" className={input} value={status} onChange={e => setStatus(e.target.value as never)}>
-              <option value="available">Available</option><option value="under-offer">Under Offer</option>
-              <option value="sold">Sold</option><option value="rented">Rented</option>
-            </select></div>
+            <Select id="pf-status" value={status} onChange={v => setStatus(v as never)} buttonClassName={input}
+              options={[{ value: "available", label: "Available" }, { value: "under-offer", label: "Under Offer" }, { value: "sold", label: "Sold" }, { value: "rented", label: "Rented" }]} /></div>
         </div>
         <div><label htmlFor="pf-desc" className={label}>Description</label>
           <textarea id="pf-desc" rows={5} className={input} value={description} onChange={e => setDescription(e.target.value)} /></div>
