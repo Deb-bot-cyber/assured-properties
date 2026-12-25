@@ -38,7 +38,7 @@ export default function Header() {
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
             <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined}
-              className={`px-2.5 xl:px-3 py-2 text-xs font-medium transition whitespace-nowrap ${active(l.href) ? (transparent ? "text-white font-bold" : "text-navy font-bold") : transparent ? "text-white/85 hover:text-white" : "text-slate-500 hover:text-navy"}`}>
+              className={`px-2.5 xl:px-3 py-2 text-xs font-medium transition whitespace-nowrap ${active(l.href) ? "text-navy font-bold" : transparent ? "text-navy/70 hover:text-navy" : "text-slate-500 hover:text-navy"}`}>
               {l.label}
             </Link>
           ))}
@@ -47,7 +47,7 @@ export default function Header() {
             Contact Us
           </Link>
         </nav>
-        <button className={`lg:hidden p-2 -mr-2 ${transparent ? "text-white" : "text-navy"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+        <button className={`lg:hidden p-2 -mr-2 ${transparent ? "text-navy" : "text-navy"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
