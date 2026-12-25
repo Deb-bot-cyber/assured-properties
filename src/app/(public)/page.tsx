@@ -8,6 +8,7 @@ import {
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
 import Faq from "@/components/Faq";
+import HeroScrollFrame from "@/components/HeroScrollFrame";
 import { getFeatured, searchProperties, readStore, getPublicDemand, demandTotal } from "@/lib/store";
 import { formatDate } from "@/lib/format";
 import { site, agencyWhatsapp } from "@/lib/site";
@@ -60,8 +61,8 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="w-full px-3 sm:px-4 -mt-[72px] sm:-mt-20 pt-3 sm:pt-4">
-        <div className="relative z-10 flex flex-col min-h-[480px] lg:min-h-[540px] overflow-hidden rounded-3xl bg-navy-dark shadow-xl">
+      <HeroScrollFrame>
+        <div className="hero-card relative z-10 flex flex-col min-h-[480px] lg:min-h-[540px] overflow-hidden bg-navy-dark shadow-xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
           alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [filter:saturate(1.06)]" />
@@ -126,7 +127,7 @@ export default function HomePage() {
           </ul>
         </div>
         </div>
-      </section>
+      </HeroScrollFrame>
 
       {/* Intro — partner statement + mini features (reference layout) */}
       <section className="w-full px-3 sm:px-4 py-10" aria-labelledby="intro-heading">

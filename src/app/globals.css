@@ -36,6 +36,15 @@ body { @apply bg-white text-ink antialiased; }
 .btn-primary svg, .btn-whatsapp svg, .btn-outline svg, .btn-white-outline svg { transition: transform .3s ease; }
 .btn-primary:hover svg, .btn-whatsapp:hover svg, .btn-outline:hover svg, .btn-white-outline:hover svg { transform: translateX(2px); }
 
+/* Hero frame: full-bleed on landing, insets to 12-16px margins + rounded card on scroll */
+.hero-frame { padding: 0; transition: padding .55s cubic-bezier(.22,.61,.36,1); }
+.hero-frame > .hero-card { border-radius: 0; transition: border-radius .55s cubic-bezier(.22,.61,.36,1); }
+.hero-frame.is-scrolled { padding: 12px 12px 0; }
+.hero-frame.is-scrolled > .hero-card { border-radius: 1.5rem; }
+@media (min-width: 640px) {
+  .hero-frame.is-scrolled { padding: 16px 16px 0; }
+}
+
 /* Branded text selection + gentle motion that respects reduced-motion settings */
 ::selection { background: #c90000; color: #fff; }
 @media (prefers-reduced-motion: reduce) {
