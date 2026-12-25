@@ -60,7 +60,7 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="px-3 pt-3 sm:px-5 sm:pt-5">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pt-4 sm:pt-6">
         <div className="relative z-10 flex flex-col min-h-[560px] lg:min-h-[600px] overflow-hidden rounded-[2rem] bg-navy-dark shadow-2xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
@@ -70,7 +70,7 @@ export default function HomePage() {
         <div className="absolute -top-24 right-[12%] w-80 h-80 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-24 -left-20 w-72 h-72 rounded-full bg-navy-light/40 blur-3xl" aria-hidden="true" />
         </div>
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-8 sm:pt-10">
+        <div className="relative w-full px-4 sm:px-6 pt-8 sm:pt-10">
           <div className="animate-fade-up flex flex-wrap gap-2">
             {[
               { Icon: MapPin, text: "Windhoek" },
@@ -83,7 +83,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 mt-auto pt-24">
+        <div className="relative w-full px-4 sm:px-6 mt-auto pt-24">
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-white leading-[1.04] tracking-tight">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
@@ -109,7 +109,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pb-6 sm:pb-8 pt-8">
+        <div className="relative w-full px-4 sm:px-6 pb-6 sm:pb-8 pt-8">
           <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
             <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
               <SearchBar defaultType="buy" />
@@ -346,11 +346,12 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE US — Brand Guide p.2 (image band + white numbered card, reference style) */}
-      <section className="relative overflow-hidden" aria-labelledby="why-heading">
+      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-12" aria-labelledby="why-heading">
+        <div className="relative overflow-hidden rounded-[2rem] shadow-xl">
         <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
           alt="A modern Namibian home exterior" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-navy-dark/55" aria-hidden="true" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
+        <div className="relative px-5 sm:px-8 py-12 sm:py-16">
           <div className="grid gap-4 lg:grid-cols-[1fr_.7fr] items-end mb-8">
             <div>
               <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs mb-2">Why choose us</p>
@@ -377,6 +378,7 @@ export default function HomePage() {
               <Link href="/contact" className="inline-flex items-center gap-1.5 mt-3 font-bold text-gold-light hover:text-white transition">Speak to an agent <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </div>
+        </div>
         </div>
       </section>
 
