@@ -29,16 +29,16 @@ export default function Header() {
   // Transparent over the homepage hero; solid white once scrolled (and on inner pages / mobile menu open).
   const transparent = pathname === "/" && !scrolled && !open;
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent border-b border-transparent" : "bg-white/95 backdrop-blur border-b border-slate-200 shadow-[0_6px_24px_rgba(8,18,43,0.08)]"}`}>
+    <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${transparent ? "bg-gradient-to-b from-navy-dark/60 via-navy-dark/35 to-transparent border-b border-transparent" : "bg-white/95 backdrop-blur border-b border-slate-200 shadow-[0_6px_24px_rgba(8,18,43,0.08)]"}`}>
       <div className="w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between h-[72px] sm:h-20">
-        <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
+        <Link href="/" className={`shrink-0 transition ${transparent ? "bg-white rounded-full px-3 py-1.5 shadow-lg" : ""}`} aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
             className="h-12 sm:h-14 w-auto" />
         </Link>
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
             <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined}
-              className={`px-2.5 xl:px-3 py-2 text-xs font-medium transition whitespace-nowrap ${active(l.href) ? "text-navy font-bold" : transparent ? "text-navy/70 hover:text-navy" : "text-slate-500 hover:text-navy"}`}>
+              className={`px-2.5 xl:px-3 py-2 text-xs font-medium transition whitespace-nowrap ${active(l.href) ? (transparent ? "text-white font-bold" : "text-navy font-bold") : transparent ? "text-white/85 hover:text-white" : "text-slate-500 hover:text-navy"}`}>
               {l.label}
             </Link>
           ))}
@@ -47,7 +47,7 @@ export default function Header() {
             Contact Us
           </Link>
         </nav>
-        <button className={`lg:hidden p-2 -mr-2 ${transparent ? "text-navy" : "text-navy"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+        <button className={`lg:hidden p-2 -mr-2 ${transparent ? "text-white" : "text-navy"}`} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
           {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
