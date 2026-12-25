@@ -20,21 +20,21 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const active = (href: string) => pathname.startsWith(href);
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-navy shadow-[0_6px_24px_rgba(8,18,43,0.08)]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between h-[84px]">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between h-16">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
-            className="h-14 sm:h-[68px] w-auto" />
+            className="h-11 sm:h-12 w-auto" />
         </Link>
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
             <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined}
-              className={`px-2.5 xl:px-3 py-2 text-sm font-semibold transition whitespace-nowrap ${active(l.href) ? "text-gold" : "text-navy hover:text-gold"}`}>
+              className={`px-2.5 xl:px-3 py-2 text-[13px] font-medium transition whitespace-nowrap ${active(l.href) ? "text-navy font-bold" : "text-slate-500 hover:text-navy"}`}>
               {l.label}
             </Link>
           ))}
           <Link href="/contact"
-            className={`ml-3 px-5 py-2.5 rounded-full text-sm font-bold text-white shadow-md shadow-red-900/20 transition hover:-translate-y-0.5 hover:shadow-lg whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-gradient-to-r from-[#e00000] to-gold-dark hover:brightness-110"}`}>
+            className={`ml-4 px-4 py-2 rounded-full text-[13px] font-bold text-white transition hover:-translate-y-px whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-navy hover:bg-navy-light"}`}>
             Contact Us
           </Link>
         </nav>

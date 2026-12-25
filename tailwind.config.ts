@@ -13,7 +13,7 @@ export default {
         navy: { DEFAULT: "#0e1e46", dark: "#08122b", light: "#1d3468" },
         gold: { DEFAULT: "#c90000", dark: "#a30000", light: "#ff4545" },
         ink: "#16222e",
-        sand: "#f4f6f9",
+        sand: "#edece8",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "Lato", "system-ui", "sans-serif"],

@@ -61,7 +61,7 @@ export default function HomePage() {
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
       <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-        <div className="relative z-10 flex flex-col min-h-[92svh] overflow-hidden rounded-[2rem] bg-navy-dark shadow-2xl">
+        <div className="relative z-10 flex flex-col min-h-[560px] lg:min-h-[600px] overflow-hidden rounded-[2rem] bg-navy-dark shadow-2xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
           alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [filter:saturate(1.06)]" />
@@ -70,32 +70,46 @@ export default function HomePage() {
         <div className="absolute -top-24 right-[12%] w-80 h-80 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-24 -left-20 w-72 h-72 rounded-full bg-navy-light/40 blur-3xl" aria-hidden="true" />
         </div>
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-16 sm:pt-24">
-          <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-4 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-white">
-            <MapPin className="w-3.5 h-3.5 text-white" /> Windhoek, Namibia · Quality Assured
-          </p>
-          <h1 className="font-serif text-6xl sm:text-7xl lg:text-8xl font-black text-white leading-[1.02] tracking-tight mt-6">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-8 sm:pt-10">
+          <div className="animate-fade-up flex flex-wrap gap-2">
+            {[
+              { Icon: MapPin, text: "Windhoek" },
+              { Icon: ShieldCheck, text: "Namibia" },
+              { Icon: KeyRound, text: "Quality Assured" },
+            ].map(({ Icon, text }) => (
+              <span key={text} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-3.5 py-1.5 text-xs font-semibold text-white">
+                <Icon className="w-3.5 h-3.5 text-gold-light" /> {text}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 mt-auto pt-24">
+          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-white leading-[1.04] tracking-tight">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "220ms" }}>Move,</span>
             <br />
             <span className="animate-fade-up relative inline-block italic font-bold text-white" style={{ animationDelay: "320ms" }}>
               Assured.
-              <span className="animate-underline-grow absolute left-0 -bottom-1.5 h-[6px] w-full origin-left rounded-full bg-gradient-to-r from-gold to-gold-light" aria-hidden="true" />
+              <span className="animate-underline-grow absolute left-0 -bottom-1.5 h-[5px] w-full origin-left rounded-full bg-gradient-to-r from-gold to-gold-light" aria-hidden="true" />
             </span>
           </h1>
-          <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-white mt-5 max-w-xl" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
-          <p className="animate-fade-up text-white/90 mt-3 max-w-lg leading-relaxed" style={{ animationDelay: "220ms" }}>Buy, sell, rent or manage your property with a team committed to making every move count.</p>
-          <div className="animate-fade-up flex flex-wrap gap-3 mt-7" style={{ animationDelay: "300ms" }}>
-            <Link href="/buy" className="btn-primary px-7 py-3.5 text-[15px]">
-              Find a Property <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link href="/sell" className="inline-flex items-center justify-center gap-2 bg-white text-navy font-bold rounded-full px-7 py-3.5 text-[15px] shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:bg-sand">
-              List Your Property
-            </Link>
+          <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr] items-end mt-6">
+            <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-white max-w-xl" style={{ animationDelay: "180ms" }}>A fresh approach to property. A personal commitment to you.</p>
+            <div className="animate-fade-up lg:justify-self-end max-w-sm" style={{ animationDelay: "260ms" }}>
+              <p className="text-white/85 text-sm leading-relaxed">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
+              <div className="flex flex-wrap gap-3 mt-5">
+                <Link href="/buy" className="btn-primary px-6 py-3 text-sm">
+                  Find a Property <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/sell" className="inline-flex items-center justify-center gap-2 bg-white text-navy font-bold rounded-full px-6 py-3 text-sm shadow-lg shadow-black/15 transition duration-300 hover:-translate-y-px hover:bg-sand">
+                  List Your Property
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 mt-auto pb-8 sm:pb-10 pt-16">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pb-6 sm:pb-8 pt-8">
           <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
             <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
               <SearchBar defaultType="buy" />
@@ -120,7 +134,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14" aria-labelledby="intro-heading">
         <div className="grid gap-10 lg:grid-cols-2 items-start">
           <div>
-            <h2 id="intro-heading" className="font-serif text-4xl font-semibold text-navy leading-tight">Your property journey,<br />guided by people who care.</h2>
+            <h2 id="intro-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy leading-tight">Your property journey,<br />guided by people who care.</h2>
             <p className="text-slate-600 mt-4 leading-relaxed max-w-md">
               Assured Properties is a proudly 100% Namibian-owned estate agency. From your first search to the final signature,
               we keep communication direct, honest and personal.
@@ -172,7 +186,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
-              <h2 id="featured-heading" className="font-serif text-4xl font-semibold text-navy">Featured Properties</h2>
+              <h2 id="featured-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy">Featured Properties</h2>
               <p className="text-slate-600 mt-2">Live listings, presented properly.</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -191,55 +205,57 @@ export default function HomePage() {
 
       {/* ASSURED PROPERTY MATCH — anonymous demand (Launch Brief 03C).
           Real published figures only; otherwise a neutral invitation (never demo numbers). */}
-      <section className="bg-sand border-y border-slate-200" aria-labelledby="match-heading">
+      <section aria-labelledby="match-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
+        <div className="rounded-[2rem] bg-navy-dark p-6 sm:p-8 shadow-xl">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
-              <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs">Assured Property Match</p>
-              <h2 id="match-heading" className="font-serif text-4xl font-semibold text-navy mt-1">See who is actively looking</h2>
+              <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs">Assured Property Match</p>
+              <h2 id="match-heading" className="font-serif text-[2rem] leading-tight font-semibold text-white mt-1">See who is actively looking</h2>
             </div>
-            <p className="text-slate-600 max-w-sm text-sm leading-relaxed sm:text-right">Are you selling or letting? View current buyer and rental demand — anonymous figures only.</p>
+            <p className="text-slate-300 max-w-sm text-sm leading-relaxed sm:text-right">Are you selling or letting? View current buyer and rental demand — anonymous figures only.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
-            <div className="rounded-3xl bg-navy text-white p-7 flex flex-col text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <span className="grid place-items-center w-11 h-11 rounded-full bg-white/10 mb-5"><ShieldCheck className="w-5 h-5 text-gold-light" /></span>
+            <div className="rounded-2xl bg-white p-6 sm:p-7 flex flex-col text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <span className="grid place-items-center w-11 h-11 rounded-full bg-navy text-white mb-5"><ShieldCheck className="w-5 h-5" /></span>
               {demand && buyersTotal > 0 ? (
                 <>
-                  <p className="font-serif text-5xl font-extrabold">{buyersTotal}</p>
-                  <p className="font-bold text-lg mt-1">Buyers with verified bank pre-approvals</p>
-                  <Link href="/demand#buyers" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-gold-light">View buyer demand <ArrowRight className="w-4 h-4" /></Link>
+                  <p className="font-serif text-5xl font-extrabold text-navy">{buyersTotal}</p>
+                  <p className="font-bold text-lg text-navy mt-1">Buyers with verified bank pre-approvals</p>
+                  <Link href="/demand#buyers" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 text-gold hover:text-gold-dark transition hover:gap-2.5">View buyer demand <ArrowRight className="w-4 h-4" /></Link>
                 </>
               ) : (
                 <>
-                  <p className="font-serif text-2xl font-bold">Verified buyers are registering now</p>
-                  <p className="text-slate-200 text-sm mt-2 flex-1">Pre-approved buyers share their budgets and preferred areas with us — list your property to reach them.</p>
-                  <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 text-gold-light hover:text-white transition hover:gap-2.5">Register as a buyer <ArrowRight className="w-4 h-4" /></Link>
+                  <p className="font-serif text-2xl font-bold text-navy">Verified buyers are registering now</p>
+                  <p className="text-slate-600 text-sm mt-2 flex-1">Pre-approved buyers share their budgets and preferred areas with us — list your property to reach them.</p>
+                  <Link href="/buyer-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 text-gold hover:text-gold-dark transition hover:gap-2.5">Register as a buyer <ArrowRight className="w-4 h-4" /></Link>
                 </>
               )}
             </div>
-            <div className="rounded-3xl bg-gradient-to-br from-[#e00000] to-gold-dark text-white p-7 flex flex-col text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
-              <span className="grid place-items-center w-11 h-11 rounded-full bg-white/15 mb-5"><KeyRound className="w-5 h-5" /></span>
+            <div className="rounded-2xl bg-white p-6 sm:p-7 flex flex-col text-left shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <span className="grid place-items-center w-11 h-11 rounded-full bg-gold text-white mb-5"><KeyRound className="w-5 h-5" /></span>
               {demand && tenantsTotal > 0 ? (
                 <>
-                  <p className="font-serif text-5xl font-extrabold">{tenantsTotal}</p>
-                  <p className="font-bold text-lg mt-1">Active rental seekers</p>
-                  <Link href="/demand#tenants" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-red-100">View rental demand <ArrowRight className="w-4 h-4" /></Link>
+                  <p className="font-serif text-5xl font-extrabold text-navy">{tenantsTotal}</p>
+                  <p className="font-bold text-lg text-navy mt-1">Active rental seekers</p>
+                  <Link href="/demand#tenants" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 text-gold hover:text-gold-dark transition hover:gap-2.5">View rental demand <ArrowRight className="w-4 h-4" /></Link>
                 </>
               ) : (
                 <>
-                  <p className="font-serif text-2xl font-bold">Rental seekers are registering now</p>
-                  <p className="text-red-50 text-sm mt-2 flex-1">Tenants share their budgets and preferred areas. Let your property and meet the demand.</p>
-                  <Link href="/renter-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 hover:text-red-50 transition hover:gap-2.5">Register as a tenant <ArrowRight className="w-4 h-4" /></Link>
+                  <p className="font-serif text-2xl font-bold text-navy">Rental seekers are registering now</p>
+                  <p className="text-slate-600 text-sm mt-2 flex-1">Tenants share their budgets and preferred areas. Let your property and meet the demand.</p>
+                  <Link href="/renter-registration" className="inline-flex items-center gap-1.5 font-bold mt-auto pt-6 text-gold hover:text-gold-dark transition hover:gap-2.5">Register as a tenant <ArrowRight className="w-4 h-4" /></Link>
                 </>
               )}
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-4">
-            <p className="text-sm text-slate-500 flex-1">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 mt-6">
+            <p className="text-sm text-slate-400 flex-1">
               {demand ? <>Last updated: {formatDate(demand.snapshotDate)} · Anonymous figures only — no personal information is shown.</> : "Demand figures are published only when there is enough verified information to share safely."}
             </p>
             <Link href="/sell" className="btn-primary px-6 py-3 text-sm shrink-0">List Your Property <ArrowRight className="w-4 h-4" /></Link>
           </div>
+        </div>
         </div>
       </section>
 
@@ -258,7 +274,7 @@ export default function HomePage() {
             <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs flex items-center gap-2">
               <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> For property owners
             </p>
-            <h2 id="owner-heading" className="font-serif text-4xl font-semibold text-navy mt-3 leading-tight">Thinking of selling or renting out your property?</h2>
+            <h2 id="owner-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy mt-3 leading-tight">Thinking of selling or renting out your property?</h2>
             <p className="text-slate-600 mt-4 leading-relaxed">Let us help you explore your options, present your property professionally and connect with prospective buyers or tenants.</p>
             <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
               {["Professional presentation & marketing", "Enquiries, viewings and negotiations handled for you", "Free, no-obligation property assessment"].map(t => (
@@ -303,7 +319,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
               <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">What we do</p>
-              <h2 id="services-heading" className="font-serif text-4xl font-semibold text-navy">Our property services</h2>
+              <h2 id="services-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy">Our property services</h2>
             </div>
             <p className="hidden md:block max-w-sm text-sm text-slate-500 leading-relaxed">Sales, buying, rentals and management — one team from first viewing to signed agreement.</p>
           </div>
@@ -338,7 +354,7 @@ export default function HomePage() {
           <div className="grid gap-4 lg:grid-cols-[1fr_.7fr] items-end mb-8">
             <div>
               <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs mb-2">Why choose us</p>
-              <h2 id="why-heading" className="font-serif text-4xl font-semibold text-white">Because every move matters.</h2>
+              <h2 id="why-heading" className="font-serif text-[2rem] leading-tight font-semibold text-white">Because every move matters.</h2>
             </div>
             <p className="text-sm text-slate-100 leading-relaxed lg:justify-self-end max-w-sm">
               Clear guidance, honest communication and a personal commitment at every step — from first viewing to final signature.
@@ -371,7 +387,7 @@ export default function HomePage() {
             <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2 flex items-center gap-2">
               <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> About us
             </p>
-            <h2 id="about-heading" className="font-serif text-4xl font-semibold text-navy leading-tight">A fresh perspective.<br />A personal commitment.</h2>
+            <h2 id="about-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy leading-tight">A fresh perspective.<br />A personal commitment.</h2>
             <p className="text-slate-600 mt-5 leading-relaxed">
               At Assured Properties, we believe property is about more than buildings. It’s about people, possibilities and the decisions that shape their future.
               We are a proudly 100% Namibian-owned estate agency, founded by Gavin Kandombo, a young entrepreneur whose extensive background in banking and
@@ -393,7 +409,7 @@ export default function HomePage() {
             <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> Meet the team
           </p>
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="team-heading" className="font-serif text-4xl font-semibold text-navy">Fresh perspectives. Shared ambition.</h2>
+            <h2 id="team-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy">Fresh perspectives. Shared ambition.</h2>
             <Link href="/about" className="inline-flex items-center gap-1.5 font-bold text-navy hover:text-gold transition">Meet the team <ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-3 mt-8">

@@ -15,7 +15,7 @@ body { @apply bg-sand text-ink antialiased; }
 /* CTA design system — gradient fills, soft shadows, hover lift, shine sweep on primaries */
 @layer components {
   .btn-primary {
-    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#e00000] via-gold to-gold-dark text-white font-bold rounded-full shadow-lg shadow-red-900/25 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:translate-y-0 disabled:opacity-60 disabled:hover:translate-y-0;
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#e00000] via-gold to-gold-dark text-white font-bold rounded-full shadow-md shadow-red-900/20 transition duration-300 hover:-translate-y-px hover:shadow-lg hover:brightness-110 active:translate-y-0 disabled:opacity-60 disabled:hover:translate-y-0;
   }
   .btn-primary::after {
     content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -24,7 +24,7 @@ body { @apply bg-sand text-ink antialiased; }
   }
   .btn-primary:hover::after { transform: translateX(120%); }
   .btn-whatsapp {
-    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#1eb85c] via-[#178a44] to-[#0f6e35] text-white font-bold rounded-full shadow-lg shadow-emerald-900/25 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:brightness-110 active:translate-y-0;
+    @apply relative overflow-hidden inline-flex items-center justify-center gap-2 bg-gradient-to-r from-[#1eb85c] via-[#178a44] to-[#0f6e35] text-white font-bold rounded-full shadow-md shadow-emerald-900/20 transition duration-300 hover:-translate-y-px hover:shadow-lg hover:brightness-110 active:translate-y-0;
   }
   .btn-outline {
     @apply inline-flex items-center justify-center gap-2 border-2 border-navy text-navy font-bold rounded-full transition duration-300 hover:bg-navy hover:text-white hover:-translate-y-0.5 active:translate-y-0;
