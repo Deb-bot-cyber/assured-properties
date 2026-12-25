@@ -44,7 +44,7 @@ export default function SearchBar({ defaultType = "buy", compact = false }: { de
   const [beds, setBeds] = useState(params.get("bedrooms") ?? "");
   const [priceRange, setPriceRange] = useState(() => {
     const min = params.get("minPrice") ?? "", max = params.get("maxPrice") ?? "";
-    const found = rangesFor(initialType).find(r => String(r.min) === min && String(r.max ?? "") === max);
+    const found = rangesFor(initialType).find(r => String(r.min) === (min === "" ? "0" : min) && String(r.max ?? "") === max);
     return found ? rangeValue(found) : "";
   });
 
@@ -85,12 +85,11 @@ export default function SearchBar({ defaultType = "buy", compact = false }: { de
           ))}
         </div>
         <div className="ml-auto flex items-center gap-1">
-          {hasFilters && (
-            <button type="button" onClick={clearFilters}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-gold-dark px-3 py-2 rounded-full transition whitespace-nowrap">
-              <X className="w-4 h-4" /> Clear filters
-            </button>
-          )}
+          {/* Single Clear action, always mounted (invisible when inactive) so nothing shifts */}
+          <button type="button" onClick={clearFilters} disabled={!hasFilters} aria-hidden={!hasFilters}
+            className={`inline-flex items-center gap-1 text-sm font-semibold px-3 py-2 rounded-full transition whitespace-nowrap ${hasFilters ? "text-slate-500 hover:text-gold-dark" : "invisible"}`}>
+            <X className="w-4 h-4" /> Clear filters
+          </button>
           <button type="button" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}
             className="xl:hidden inline-flex items-center gap-1.5 text-sm font-bold text-navy bg-slate-100 hover:bg-slate-200 px-4 py-2.5 rounded-full transition">
             <SlidersHorizontal className="w-4 h-4" /> Filters
@@ -138,17 +137,9 @@ export default function SearchBar({ defaultType = "buy", compact = false }: { de
           </div>
         )}
 
-        <div className="flex items-center gap-2 col-span-2 md:col-span-3 xl:col-span-1 xl:shrink-0">
-          {hasFilters && (
-            <button type="button" onClick={clearFilters}
-              className="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-gold-dark px-2 py-2 transition whitespace-nowrap">
-              <X className="w-4 h-4" /> Clear
-            </button>
-          )}
-          <button type="submit" className="btn-primary px-7 py-3.5 text-[15px] flex-1 xl:flex-none">
-            <Search className="w-5 h-5" /> Search Properties
-          </button>
-        </div>
+        <button type="submit" className="btn-primary px-7 py-3.5 text-[15px] col-span-2 md:col-span-3 xl:col-span-1 xl:shrink-0">
+          <Search className="w-5 h-5" /> Search Properties
+        </button>
       </div>
     </form>
   );

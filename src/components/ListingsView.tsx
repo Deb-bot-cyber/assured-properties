@@ -54,7 +54,6 @@ export default function ListingsView({ listingType, heading, intro, sp }: {
           <h2 className="font-semibold text-navy text-lg mt-3">No properties match your search</h2>
           <p className="text-slate-500 text-sm mt-1">Try widening your price range or choosing another location — or tell us what you need and we’ll watch for it.</p>
           <div className="flex flex-wrap justify-center gap-2 mt-4">
-            <a href={listingType === "buy" ? "/buy" : "/rent"} className="bg-navy text-white font-semibold px-5 py-2.5 rounded-lg">Clear filters</a>
             <a href="/requirements" className="btn-primary font-bold px-5 py-2.5 rounded-lg">Tell Us What You Need</a>
             {listingType === "buy"
               ? <a href="/buyer-registration" className="btn-outline px-5 py-2.5 rounded-lg">Already Pre-Approved?</a>

@@ -28,7 +28,7 @@ export default function Footer() {
           <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-navy mb-4">Company</h3>
           <ul className="space-y-2.5">
             <li><Link className={col} href="/about">About Us</Link></li>
-            <li><Link className={col} href="/agents/agent-1">Our Agents</Link></li>
+            <li><Link className={col} href="/about">Our Agents</Link></li>
             <li><Link className={col} href="/contact">Contact Us</Link></li>
             <li><Link className={col} href="/privacy">Privacy Policy</Link></li>
           </ul>
