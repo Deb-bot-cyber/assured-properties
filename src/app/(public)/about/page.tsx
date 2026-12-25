@@ -18,7 +18,7 @@ export default function AboutPage() {
     { Icon: Trophy, name: "Excellence", text: "keep improving" },
   ];
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 pb-16">
+    <div className="w-full px-3 sm:px-5 py-10 pb-16">
       <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">About us</p>
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">A fresh perspective. A personal commitment.</h1>
       <div className="grid md:grid-cols-2 gap-8 mt-6 items-start">

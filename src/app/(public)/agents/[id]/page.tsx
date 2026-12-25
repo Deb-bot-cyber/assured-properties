@@ -34,7 +34,7 @@ export default async function AgentProfilePage({ params }: { params: Promise<{ i
   const heroBg = viewingImg ?? "/team/team-studio.jpg";
   const others = s.agents.filter(a => a.id !== id);
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8 pb-16">
+    <div className="w-full px-3 sm:px-5 py-8 pb-16">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500 mb-5">
         <Link href="/" className="hover:text-navy">Home</Link> {" / "}
         <Link href="/about" className="hover:text-navy">About Us</Link> {" / "}

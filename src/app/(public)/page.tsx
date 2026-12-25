@@ -60,7 +60,7 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 pt-4 sm:pt-6">
+      <section className="w-full px-3 sm:px-5 pt-4 sm:pt-6">
         <div className="relative z-10 flex flex-col min-h-[560px] lg:min-h-[600px] overflow-hidden rounded-[2rem] bg-navy-dark shadow-2xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
@@ -70,7 +70,7 @@ export default function HomePage() {
         <div className="absolute -top-24 right-[12%] w-80 h-80 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-24 -left-20 w-72 h-72 rounded-full bg-navy-light/40 blur-3xl" aria-hidden="true" />
         </div>
-        <div className="relative w-full px-4 sm:px-6 pt-8 sm:pt-10">
+        <div className="relative w-full px-0 pt-8 sm:pt-10">
           <div className="animate-fade-up flex flex-wrap gap-2">
             {[
               { Icon: MapPin, text: "Windhoek" },
@@ -83,7 +83,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="relative w-full px-4 sm:px-6 mt-auto pt-24">
+        <div className="relative w-full px-0 mt-auto pt-24">
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-white leading-[1.04] tracking-tight">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
@@ -109,7 +109,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative w-full px-4 sm:px-6 pb-6 sm:pb-8 pt-8">
+        <div className="relative w-full px-0 pb-6 sm:pb-8 pt-8">
           <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
             <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
               <SearchBar defaultType="buy" />
@@ -131,7 +131,7 @@ export default function HomePage() {
       </section>
 
       {/* Intro — partner statement + mini features (reference layout) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-14" aria-labelledby="intro-heading">
+      <section className="w-full px-3 sm:px-5 py-14" aria-labelledby="intro-heading">
         <div className="grid gap-10 lg:grid-cols-2 items-start">
           <div>
             <h2 id="intro-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy leading-tight">Your property journey,<br />guided by people who care.</h2>
@@ -183,7 +183,7 @@ export default function HomePage() {
 
       {/* Featured live listings */}
       <section id="featured" className="bg-white border-b border-slate-200 scroll-mt-20" aria-labelledby="featured-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+        <div className="w-full px-3 sm:px-5 py-14">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
               <h2 id="featured-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy">Featured Properties</h2>
@@ -206,7 +206,7 @@ export default function HomePage() {
       {/* ASSURED PROPERTY MATCH — anonymous demand (Launch Brief 03C).
           Real published figures only; otherwise a neutral invitation (never demo numbers). */}
       <section aria-labelledby="match-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-12">
+        <div className="w-full px-3 sm:px-5 py-12">
         <div className="rounded-[2rem] bg-navy-dark p-6 sm:p-8 shadow-xl">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
@@ -260,7 +260,7 @@ export default function HomePage() {
       </section>
 
       {/* Owner section — prominent, immediately after featured demand (Launch Brief 03) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 py-12" aria-labelledby="owner-heading">
+      <section className="w-full px-3 sm:px-5 py-12" aria-labelledby="owner-heading">
         <div className="grid md:grid-cols-2 overflow-hidden rounded-[2rem] bg-white border border-slate-200 shadow-xl shadow-slate-900/5">
           <div className="group relative min-h-72 overflow-hidden">
             <Image src="/team/viewing-jessica.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover transition duration-700 group-hover:scale-105" />
@@ -296,7 +296,7 @@ export default function HomePage() {
       </section>
 
       {/* Buy / Rent choices */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-12 grid gap-5 md:grid-cols-2" aria-label="Browse by buying or renting">
+      <section className="w-full px-3 sm:px-5 pb-12 grid gap-5 md:grid-cols-2" aria-label="Browse by buying or renting">
         {[
           { href: "/buy", title: "Buy a Home", count: buyCount, img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80", alt: "House for sale" },
           { href: "/rent", title: "Rent a Home", count: rentCount, img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80", alt: "Apartment interior to rent" },
@@ -315,7 +315,7 @@ export default function HomePage() {
 
       {/* Our property services — Brand Guide p.3 (editorial numbered rows) */}
       <section className="bg-white border-y border-slate-200" aria-labelledby="services-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+        <div className="w-full px-3 sm:px-5 py-14">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
               <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">What we do</p>
@@ -346,7 +346,7 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE US — Brand Guide p.2 (image band + white numbered card, reference style) */}
-      <section className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-12" aria-labelledby="why-heading">
+      <section className="w-full px-3 sm:px-5 py-12" aria-labelledby="why-heading">
         <div className="relative overflow-hidden rounded-[2rem] shadow-xl">
         <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
           alt="A modern Namibian home exterior" fill sizes="100vw" className="object-cover" />
@@ -384,7 +384,7 @@ export default function HomePage() {
 
       {/* ABOUT US (short) — Brand Guide p.2 */}
       <section aria-labelledby="about-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14 grid gap-10 lg:grid-cols-2 items-center">
+        <div className="w-full px-3 sm:px-5 py-14 grid gap-10 lg:grid-cols-2 items-center">
           <div>
             <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2 flex items-center gap-2">
               <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> About us
@@ -406,7 +406,7 @@ export default function HomePage() {
 
       {/* Short team introduction — Brand Guide p.5 */}
       <section className="bg-white border-y border-slate-200" aria-labelledby="team-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
+        <div className="w-full px-3 sm:px-5 py-14">
           <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2 flex items-center gap-2">
             <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> Meet the team
           </p>
@@ -444,7 +444,7 @@ export default function HomePage() {
       <Faq />
 
       {/* Contact CTA — Brand Guide p.4 (full-width image card, reference style) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 pb-16" aria-labelledby="cta-heading">
+      <section className="w-full px-3 sm:px-5 pb-16" aria-labelledby="cta-heading">
         <div className="relative rounded-[2rem] overflow-hidden">
           <Image src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=80"
             alt="A beautiful home at dusk" fill sizes="100vw" className="object-cover" />

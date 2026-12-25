@@ -72,7 +72,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
     },
   };
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 pb-24 lg:pb-16">
+    <div className="w-full px-3 sm:px-5 py-6 pb-24 lg:pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Breadcrumb" className="text-sm text-slate-500 mb-4">
         <Link href="/" className="hover:text-navy">Home</Link> {" / "}

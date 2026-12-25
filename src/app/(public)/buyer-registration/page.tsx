@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Already Pre-Approved? Register Your 
 
 export default function BuyerRegistrationPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-10 pb-16">
+    <div className="w-full px-3 sm:px-5 py-10 pb-16">
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">Already pre-approved?</h1>
       <p className="text-slate-600 mt-2 max-w-2xl">
         Already pre-approved for a home loan? Tell us your budget and preferred area. Our team will help you identify
