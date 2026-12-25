@@ -9,6 +9,15 @@ import { PROPERTY_TYPES } from "@/lib/site";
 const input = "w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold bg-white";
 const label = "block text-sm font-semibold text-navy mb-1.5";
 
+/** Anti-spam honeypot (must stay empty; checked server-side). */
+function Honeypot() {
+  return (
+    <div aria-hidden="true" className="hidden">
+      <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+    </div>
+  );
+}
+
 function Shell({ title, icon, children }: { title: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-slate-900/5 p-5 sm:p-6">
@@ -42,6 +51,7 @@ export function ViewingForm({ propertyId, propertyTitle }: { propertyId: string;
     <Shell title="Request a Viewing" icon={<CalendarClock className="w-5 h-5 text-gold-dark" />}>
       {state === "done" ? doneBox("Thank you — your viewing request has been sent. The agent will call you to confirm a time.") : (
         <form onSubmit={onSubmit} className="space-y-3">
+          <Honeypot />
           <p className="text-sm text-slate-500">This sends a request — your viewing is confirmed once the agent calls you back.</p>
           {state === "error" && errBox(error)}
           <div><label htmlFor="v-name" className={label}>Your name *</label><input id="v-name" name="name" required autoComplete="name" className={input} /></div>
@@ -64,6 +74,7 @@ export function EnquiryForm({ propertyId, propertyTitle }: { propertyId: string;
     <Shell title="Send an Enquiry" icon={<Send className="w-5 h-5 text-gold-dark" />}>
       {state === "done" ? doneBox("Thank you — your enquiry has been sent. We’ll be in touch shortly.") : (
         <form onSubmit={onSubmit} className="space-y-3">
+          <Honeypot />
           {state === "error" && errBox(error)}
           <div><label htmlFor="e-name" className={label}>Your name *</label><input id="e-name" name="name" required autoComplete="name" className={input} /></div>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -85,6 +96,7 @@ export function SellForm({ defaultIntent = "selling" }: { defaultIntent?: "selli
   if (state === "done") return doneBox("Thank you — your request has been received. An agent will call you to arrange a free property assessment.");
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      <Honeypot />
       {state === "error" && errBox(error)}
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="s-name" className={label}>Name *</label><input id="s-name" name="name" required autoComplete="name" className={input} /></div>
@@ -124,6 +136,7 @@ export function ManagementForm() {
   if (state === "done") return doneBox("Thank you — your management enquiry has been received. We’ll call you to discuss how we can help.");
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      <Honeypot />
       {state === "error" && errBox(error)}
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="m-name" className={label}>Name *</label><input id="m-name" name="name" required autoComplete="name" className={input} /></div>
@@ -157,11 +170,12 @@ export function ManagementForm() {
   );
 }
 
-export function GeneralEnquiryForm() {
-  const { state, error, onSubmit } = useSubmit(submitGeneralEnquiry, "general_enquiry");
+export function GeneralEnquiryForm({ source = "/contact" }: { source?: string }) {
+  const { state, error, onSubmit } = useSubmit(fd => submitGeneralEnquiry(fd, source), "general_enquiry");
   if (state === "done") return doneBox("Thank you — your message has been sent. We’ll reply shortly.");
   return (
     <form onSubmit={onSubmit} className="space-y-4">
+      <Honeypot />
       {state === "error" && errBox(error)}
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="c-name" className={label}>Name *</label><input id="c-name" name="name" required className={input} /></div>

@@ -161,7 +161,7 @@ export function EnquiryStatusSelect({ id, status }: { id: string; status: string
       <Select ariaLabel="Enquiry status" value={status}
         buttonClassName="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-[13px] font-medium shadow-sm hover:border-navy/40 transition"
         onChange={async v => { await setEnquiryStatus(id, v as never); router.refresh(); }}
-        options={[{ value: "new", label: "New" }, { value: "contacted", label: "Contacted" }, { value: "closed", label: "Closed" }]} />
+        options={[{ value: "new", label: "New" }, { value: "assigned", label: "Assigned" }, { value: "contacted", label: "Contacted" }, { value: "appointment", label: "Appointment" }, { value: "converted", label: "Converted" }, { value: "closed", label: "Closed" }]} />
     </span>
   );
 }

@@ -27,6 +27,10 @@ export default async function SellPage({ searchParams }: { searchParams: Promise
           <Info className="w-5 h-5 shrink-0 text-navy" />
           <span>A market price assessment is not a formal valuation, and we make no unsupported income or price promises. We’ll explain how any asking price we suggest was reached.</span>
         </p>
+        <p className="mt-6 text-sm text-slate-600">
+          See who is actively looking first:{" "}
+          <a href="/demand" className="font-bold text-gold hover:text-gold-dark underline underline-offset-4">Buyer &amp; tenant demand</a>
+        </p>
         <div className="mt-6 bg-white border border-slate-200 rounded-2xl p-5 max-w-xl">
           <h2 className="font-bold text-navy">Prefer to talk first?</h2>
           <div className="flex flex-wrap gap-3 mt-3">

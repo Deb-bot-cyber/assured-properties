@@ -33,7 +33,7 @@ export default function RequirementsPage() {
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6" aria-label="Property requirements form">
         <h2 className="font-serif text-xl font-bold text-navy mb-1">Property requirements</h2>
         <p className="text-sm text-slate-500 mb-4">Buying, renting, or letting a property — tell us what you need.</p>
-        <GeneralEnquiryForm />
+        <GeneralEnquiryForm source="/requirements" />
       </section>
     </div>
   );

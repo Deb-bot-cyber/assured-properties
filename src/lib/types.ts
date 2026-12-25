@@ -30,11 +30,11 @@ export interface Property {
 }
 
 export type EnquiryType = "enquiry" | "sell" | "management";
-export type EnquiryStatus = "new" | "contacted" | "closed";
+export type EnquiryStatus = "new" | "assigned" | "contacted" | "appointment" | "converted" | "closed";
 
 export interface Enquiry {
   id: string; type: EnquiryType; name: string; phone: string; email: string;
-  propertyId?: string; propertyTitle?: string;
+  propertyId?: string; propertyTitle?: string; propertyReference?: string; source?: string;
   location?: string; propertyType?: string; intent?: "selling" | "letting";
   askingPrice?: string; units?: string; message: string;
   status: EnquiryStatus; createdAt: string;
@@ -43,7 +43,7 @@ export interface Enquiry {
 export type ViewingStatus = "new" | "confirmed" | "completed" | "cancelled";
 
 export interface ViewingRequest {
-  id: string; propertyId: string; propertyTitle: string;
+  id: string; propertyId: string; propertyTitle: string; propertyReference?: string; source?: string;
   name: string; phone: string; email?: string;
   dateTime: string; message: string;
   status: ViewingStatus; createdAt: string;

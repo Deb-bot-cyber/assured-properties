@@ -59,6 +59,7 @@ export default function ListingsView({ listingType, heading, intro, sp }: {
               ? <a href="/buyer-registration" className="btn-outline px-5 py-2.5 rounded-lg">Already Pre-Approved?</a>
               : <a href="/renter-registration" className="btn-outline px-5 py-2.5 rounded-lg">Find My Next Home</a>}
           </div>
+          <p className="mt-4 text-sm text-slate-500">See who is actively looking: <a href="/demand" className="font-bold text-gold hover:text-gold-dark underline underline-offset-4">Buyer &amp; tenant demand</a></p>
         </div>
       )}
     </div>

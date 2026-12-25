@@ -24,7 +24,7 @@ export default function ViewingsPage() {
             <tbody className="divide-y divide-slate-100">
               {list.map(v => (
                 <tr key={v.id} className="align-top even:bg-sand/70 hover:bg-[#e8eef7] transition-colors">
-                  <td className="px-4 py-3.5"><Link href={`/admin/properties/${v.propertyId}/edit`} className="text-navy font-medium hover:underline">{v.propertyTitle}</Link></td>
+                  <td className="px-4 py-3.5"><Link href={`/admin/properties/${v.propertyId}/edit`} className="text-navy font-medium hover:underline">{v.propertyTitle}</Link>{(v.propertyReference || v.source) && <span className="block text-xs text-slate-400 mt-0.5">{[v.propertyReference, v.source].filter(Boolean).join(" · ")}</span>}</td>
                   <td className="px-4 py-3.5 font-semibold text-navy whitespace-nowrap">{v.name}{v.email && <a href={`mailto:${v.email}`} className="block font-normal text-xs text-slate-500 hover:underline">{v.email}</a>}</td>
                   <td className="px-4 py-3.5 whitespace-nowrap"><a href={`tel:${v.phone.replace(/\s/g, "")}`} className="text-navy font-medium hover:underline">{v.phone}</a></td>
                   <td className="px-4 py-3.5 text-slate-600 whitespace-nowrap">{formatDateTime(v.dateTime)}</td>

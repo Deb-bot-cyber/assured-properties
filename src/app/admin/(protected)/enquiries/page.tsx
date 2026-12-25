@@ -47,6 +47,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
                       ? <>{e.location ?? "—"} · {e.propertyType ?? "Property"}{e.type === "sell" ? ` (${e.intent})` : ""}{e.units ? ` · ${e.units}` : ""}
                           {e.askingPrice && <span className="block text-xs">Asking: {e.askingPrice.startsWith("N") ? e.askingPrice : formatPrice(Number(e.askingPrice.replace(/[^0-9.]/g, "")) || 0)}</span>}</>
                       : e.propertyId ? <Link href={`/admin/properties/${e.propertyId}/edit`} className="text-navy font-medium hover:underline">{e.propertyTitle}</Link> : (e.propertyTitle ?? "General enquiry")}
+                    {(e.propertyReference || e.source) && <span className="block text-xs text-slate-400 mt-0.5">{[e.propertyReference, e.source].filter(Boolean).join(" · ")}</span>}
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap"><a href={`tel:${e.phone.replace(/\s/g, "")}`} className="text-navy font-medium hover:underline">{e.phone}</a></td>
                   <td className="px-4 py-3.5">{e.email ? <a href={`mailto:${e.email}`} className="text-navy hover:underline break-all">{e.email}</a> : "—"}</td>

@@ -22,51 +22,68 @@ async function notifyAssigned(propertyId: string | undefined, subject: string, t
   await notifyOrdinaryLead(subject, text, to);
 }
 
+/** Anti-spam honeypot: real users leave the hidden "website" field empty. */
+const spammed = (fd: FormData) => str(fd.get("website")).length > 0;
+const SPAM_FAIL: FormResult = { ok: false, error: "Submission failed. Please try again." };
+
+/** Property reference + source page captured on every ordinary lead (Launch Brief 03). */
+function propertyMeta(propertyId?: string) {
+  const p = readStore().properties.find(x => x.id === propertyId);
+  return p ? { propertyReference: p.reference, source: `/properties/${p.slug}` } : { propertyReference: undefined, source: undefined };
+}
+
 export async function submitEnquiry(propertyId: string, propertyTitle: string, fd: FormData): Promise<FormResult> {
+  if (spammed(fd)) return SPAM_FAIL;
   const name = str(fd.get("name")), phone = str(fd.get("phone")), email = str(fd.get("email")), message = str(fd.get("message"));
   if (!name || !phone || !message) return { ok: false, error: "Please add your name, phone number and a message." };
-  mutate(s => { s.enquiries.unshift({ id: uid(), type: "enquiry", name, phone, email, propertyId, propertyTitle, message, status: "new", createdAt: new Date().toISOString() }); });
+  const meta = propertyMeta(propertyId);
+  mutate(s => { s.enquiries.unshift({ id: uid(), type: "enquiry", name, phone, email, propertyId, propertyTitle, ...meta, message, status: "new", createdAt: new Date().toISOString() }); });
   await notifyAssigned(propertyId, `Property enquiry – ${propertyTitle}`, `Name: ${name}\nPhone: ${phone}\nEmail: ${email || "—"}\nProperty: ${propertyTitle}\n\n${message}`);
   return { ok: true };
 }
 
-export async function submitGeneralEnquiry(fd: FormData): Promise<FormResult> {
+export async function submitGeneralEnquiry(fd: FormData, sourcePath = "/contact"): Promise<FormResult> {
+  if (spammed(fd)) return SPAM_FAIL;
   const name = str(fd.get("name")), phone = str(fd.get("phone")), email = str(fd.get("email")), message = str(fd.get("message"));
   if (!name || !phone || !message) return { ok: false, error: "Please add your name, phone number and a message." };
-  mutate(s => { s.enquiries.unshift({ id: uid(), type: "enquiry", name, phone, email, message, status: "new", createdAt: new Date().toISOString() }); });
+  mutate(s => { s.enquiries.unshift({ id: uid(), type: "enquiry", name, phone, email, source: sourcePath, message, status: "new", createdAt: new Date().toISOString() }); });
   await notifyOrdinaryLead("Website enquiry", `Name: ${name}\nPhone: ${phone}\nEmail: ${email || "—"}\n\n${message}`, REGISTRATION_RECIPIENT);
   return { ok: true };
 }
 
 export async function submitViewing(propertyId: string, propertyTitle: string, fd: FormData): Promise<FormResult> {
+  if (spammed(fd)) return SPAM_FAIL;
   const name = str(fd.get("name")), phone = str(fd.get("phone")), email = str(fd.get("email"));
   const dateTime = str(fd.get("dateTime")), message = str(fd.get("message"));
   if (!name || !phone || !dateTime) return { ok: false, error: "Please add your name, phone number and preferred date/time." };
-  mutate(s => { s.viewings.unshift({ id: uid(), propertyId, propertyTitle, name, phone, email: email || undefined, dateTime, message, status: "new", createdAt: new Date().toISOString() }); });
+  const meta = propertyMeta(propertyId);
+  mutate(s => { s.viewings.unshift({ id: uid(), propertyId, propertyTitle, ...meta, name, phone, email: email || undefined, dateTime, message, status: "new", createdAt: new Date().toISOString() }); });
   await notifyAssigned(propertyId, `Viewing request – ${propertyTitle}`, `Name: ${name}\nPhone: ${phone}\nEmail: ${email || "—"}\nProperty: ${propertyTitle}\nRequested: ${dateTime}\n\n${message || "—"}\n\nNote: this is a request until confirmed with the client.`);
   return { ok: true };
 }
 
 /** Property Management owner enquiry (Brand Guide, Services). No unsupported income/valuation promises. */
 export async function submitManagement(fd: FormData): Promise<FormResult> {
+  if (spammed(fd)) return SPAM_FAIL;
   const name = str(fd.get("name")), phone = str(fd.get("phone")), email = str(fd.get("email"));
   const location = str(fd.get("location")), propertyType = str(fd.get("propertyType")), units = str(fd.get("units"));
   const services = fd.getAll("services").map(String).filter(Boolean);
   const baseMessage = str(fd.get("message"));
   const message = [services.length ? `Required services: ${services.join(", ")}` : "", baseMessage].filter(Boolean).join("\n");
   if (!name || !phone || !location) return { ok: false, error: "Please add your name, phone number and property location." };
-  mutate(s => { s.enquiries.unshift({ id: uid(), type: "management", name, phone, email, location, propertyType, units: units || undefined, message, status: "new", createdAt: new Date().toISOString() }); });
+  mutate(s => { s.enquiries.unshift({ id: uid(), type: "management", name, phone, email, location, propertyType, units: units || undefined, source: "/management", message, status: "new", createdAt: new Date().toISOString() }); });
   await notifyOrdinaryLead("Property management enquiry", `Name: ${name}\nPhone: ${phone}\nEmail: ${email || "—"}\nLocation: ${location}\nType: ${propertyType}\nUnits: ${units || "—"}\n\n${message || "—"}`, REGISTRATION_RECIPIENT);
   return { ok: true };
 }
 
 export async function submitSell(fd: FormData): Promise<FormResult> {
+  if (spammed(fd)) return SPAM_FAIL;
   const name = str(fd.get("name")), phone = str(fd.get("phone")), email = str(fd.get("email"));
   const location = str(fd.get("location")), propertyType = str(fd.get("propertyType"));
   const intent = str(fd.get("intent")) === "letting" ? "letting" : "selling";
   const askingPrice = str(fd.get("askingPrice")), message = str(fd.get("message"));
   if (!name || !phone || !location) return { ok: false, error: "Please add your name, phone number and property location." };
-  mutate(s => { s.enquiries.unshift({ id: uid(), type: "sell", name, phone, email, location, propertyType, intent, askingPrice: askingPrice || undefined, message, status: "new", createdAt: new Date().toISOString() }); });
+  mutate(s => { s.enquiries.unshift({ id: uid(), type: "sell", name, phone, email, location, propertyType, intent, askingPrice: askingPrice || undefined, source: "/sell", message, status: "new", createdAt: new Date().toISOString() }); });
   await notifyOrdinaryLead(`Sell/let enquiry (${intent})`, `Name: ${name}\nPhone: ${phone}\nEmail: ${email || "—"}\nLocation: ${location}\nType: ${propertyType}\nIntent: ${intent}\nAsking price: ${askingPrice || "—"}\n\n${message || "—"}`, REGISTRATION_RECIPIENT);
   return { ok: true };
 }
@@ -310,7 +327,7 @@ export async function deleteProperty(id: string) {
 
 /* ---------------- admin: leads ---------------- */
 
-export async function setEnquiryStatus(id: string, status: "new" | "contacted" | "closed") {
+export async function setEnquiryStatus(id: string, status: "new" | "assigned" | "contacted" | "appointment" | "converted" | "closed") {
   await requireAdmin();
   mutate(s => { const e = s.enquiries.find(x => x.id === id); if (e) e.status = status; });
   revalidatePath("/admin/enquiries"); revalidatePath("/admin");

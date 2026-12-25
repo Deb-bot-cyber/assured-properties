@@ -21,10 +21,10 @@ export default function Header() {
   const active = (href: string) => pathname.startsWith(href);
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-      <div className="w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between h-14">
+      <div className="w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between h-[72px] sm:h-20">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
-            className="h-9 sm:h-10 w-auto" />
+            className="h-12 sm:h-14 w-auto" />
         </Link>
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
@@ -34,7 +34,7 @@ export default function Header() {
             </Link>
           ))}
           <Link href="/contact"
-            className={`ml-4 px-4 py-2 rounded-full text-xs font-bold text-white transition whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-navy hover:bg-navy-light"}`}>
+            className={`ml-4 px-5 py-2.5 rounded-full text-sm font-bold text-white transition hover:-translate-y-px whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-navy hover:bg-navy-light"}`}>
             Contact Us
           </Link>
         </nav>

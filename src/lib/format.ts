@@ -17,6 +17,6 @@ export const publicStatusLabel = (status: string, listingType: string) =>
 export const statusLabel: Record<string, string> = {
   available: "Available", "under-offer": "Under Offer", sold: "Sold", rented: "Rented",
   draft: "Draft", published: "Published", archived: "Archived",
-  new: "New", contacted: "Contacted", closed: "Closed",
+  new: "New", assigned: "Assigned", contacted: "Contacted", appointment: "Appointment", converted: "Converted", closed: "Closed",
   confirmed: "Confirmed", completed: "Completed", cancelled: "Cancelled",
 };
