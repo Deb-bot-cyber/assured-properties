@@ -21,20 +21,20 @@ export default function Header() {
   const active = (href: string) => pathname.startsWith(href);
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-      <div className="w-full px-3 sm:px-5 flex items-center justify-between h-16">
+      <div className="w-full px-5 sm:px-10 flex items-center justify-between h-14">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
-            className="h-11 sm:h-12 w-auto" />
+            className="h-9 sm:h-10 w-auto" />
         </Link>
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
             <Link key={l.href} href={l.href} aria-current={active(l.href) ? "page" : undefined}
-              className={`px-2.5 xl:px-3 py-2 text-[13px] font-medium transition whitespace-nowrap ${active(l.href) ? "text-navy font-bold" : "text-slate-500 hover:text-navy"}`}>
+              className={`px-2.5 xl:px-3 py-2 text-xs font-medium transition whitespace-nowrap ${active(l.href) ? "text-navy font-bold" : "text-slate-500 hover:text-navy"}`}>
               {l.label}
             </Link>
           ))}
           <Link href="/contact"
-            className={`ml-4 px-4 py-2 rounded-full text-[13px] font-bold text-white transition hover:-translate-y-px whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-navy hover:bg-navy-light"}`}>
+            className={`ml-4 px-4 py-2 rounded-full text-xs font-bold text-white transition whitespace-nowrap ${pathname.startsWith("/contact") ? "bg-gold-dark" : "bg-navy hover:bg-navy-light"}`}>
             Contact Us
           </Link>
         </nav>

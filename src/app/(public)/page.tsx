@@ -60,15 +60,13 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="w-full px-3 sm:px-5 pt-4 sm:pt-6">
-        <div className="relative z-10 flex flex-col min-h-[560px] lg:min-h-[600px] overflow-hidden rounded-[2rem] bg-navy-dark shadow-2xl">
+      <section className="w-full px-5 sm:px-10 pt-4 sm:pt-6">
+        <div className="relative z-10 flex flex-col min-h-[480px] lg:min-h-[540px] overflow-hidden rounded-3xl bg-navy-dark shadow-xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
           alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [filter:saturate(1.06)]" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-navy-dark/35" aria-hidden="true" />
         <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-navy-dark/45 to-transparent" aria-hidden="true" />
-        <div className="absolute -top-24 right-[12%] w-80 h-80 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
-        <div className="absolute bottom-24 -left-20 w-72 h-72 rounded-full bg-navy-light/40 blur-3xl" aria-hidden="true" />
         </div>
         <div className="relative w-full px-4 sm:px-6 pt-8 sm:pt-10">
           <div className="animate-fade-up flex flex-wrap gap-2">
@@ -84,7 +82,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="relative w-full px-4 sm:px-6 mt-auto pt-24">
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold text-white leading-[1.04] tracking-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.06] tracking-tight">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "220ms" }}>Move,</span>
@@ -95,7 +93,7 @@ export default function HomePage() {
             </span>
           </h1>
           <div className="grid gap-5 lg:grid-cols-[1.2fr_.8fr] items-end mt-6">
-            <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-white max-w-xl" style={{ animationDelay: "180ms" }}>A fresh approach to property. A personal commitment to you.</p>
+            <p className="animate-fade-up font-serif italic text-lg sm:text-xl text-white max-w-xl" style={{ animationDelay: "180ms" }}>A fresh approach to property. A personal commitment to you.</p>
             <div className="animate-fade-up lg:justify-self-end max-w-sm" style={{ animationDelay: "260ms" }}>
               <p className="text-white/85 text-sm leading-relaxed">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
               <div className="flex flex-wrap gap-3 mt-5">
@@ -131,10 +129,10 @@ export default function HomePage() {
       </section>
 
       {/* Intro — partner statement + mini features (reference layout) */}
-      <section className="w-full px-3 sm:px-5 py-14" aria-labelledby="intro-heading">
+      <section className="w-full px-5 sm:px-10 py-10" aria-labelledby="intro-heading">
         <div className="grid gap-10 lg:grid-cols-2 items-start">
           <div>
-            <h2 id="intro-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy leading-tight">Your property journey,<br />guided by people who care.</h2>
+            <h2 id="intro-heading" className="font-serif text-3xl leading-tight font-semibold text-navy leading-tight">Your property journey,<br />guided by people who care.</h2>
             <p className="text-slate-600 mt-4 leading-relaxed max-w-md">
               Assured Properties is a proudly 100% Namibian-owned estate agency. From your first search to the final signature,
               we keep communication direct, honest and personal.
@@ -158,7 +156,7 @@ export default function HomePage() {
         </div>
 
         {/* How it works — dark panel with step cards */}
-        <div className="mt-14 rounded-[2rem] bg-navy-dark p-6 sm:p-8 shadow-xl">
+        <div className="mt-14 rounded-3xl bg-navy-dark p-6 sm:p-8 shadow-xl">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-white">How it works</h3>
             <Link href="/properties" className="btn-white-outline px-5 py-2.5 text-sm">Our Properties <ArrowRight className="w-4 h-4" /></Link>
@@ -183,10 +181,10 @@ export default function HomePage() {
 
       {/* Featured live listings */}
       <section id="featured" className="bg-white border-b border-slate-200 scroll-mt-20" aria-labelledby="featured-heading">
-        <div className="w-full px-3 sm:px-5 py-14">
+        <div className="w-full px-5 sm:px-10 py-10">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
-              <h2 id="featured-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy">Featured Properties</h2>
+              <h2 id="featured-heading" className="font-serif text-3xl leading-tight font-semibold text-navy">Featured Properties</h2>
               <p className="text-slate-600 mt-2">Live listings, presented properly.</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -206,12 +204,12 @@ export default function HomePage() {
       {/* ASSURED PROPERTY MATCH — anonymous demand (Launch Brief 03C).
           Real published figures only; otherwise a neutral invitation (never demo numbers). */}
       <section aria-labelledby="match-heading">
-        <div className="w-full px-3 sm:px-5 py-12">
-        <div className="rounded-[2rem] bg-navy-dark p-6 sm:p-8 shadow-xl">
+        <div className="w-full px-5 sm:px-10 py-12">
+        <div className="rounded-3xl bg-navy-dark p-6 sm:p-8 shadow-xl">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs">Assured Property Match</p>
-              <h2 id="match-heading" className="font-serif text-[2rem] leading-tight font-semibold text-white mt-1">See who is actively looking</h2>
+              <h2 id="match-heading" className="font-serif text-3xl leading-tight font-semibold text-white mt-1">See who is actively looking</h2>
             </div>
             <p className="text-slate-300 max-w-sm text-sm leading-relaxed sm:text-right">Are you selling or letting? View current buyer and rental demand — anonymous figures only.</p>
           </div>
@@ -260,8 +258,8 @@ export default function HomePage() {
       </section>
 
       {/* Owner section — prominent, immediately after featured demand (Launch Brief 03) */}
-      <section className="w-full px-3 sm:px-5 py-12" aria-labelledby="owner-heading">
-        <div className="grid md:grid-cols-2 overflow-hidden rounded-[2rem] bg-white border border-slate-200 shadow-xl shadow-slate-900/5">
+      <section className="w-full px-5 sm:px-10 py-12" aria-labelledby="owner-heading">
+        <div className="grid md:grid-cols-2 overflow-hidden rounded-3xl bg-white border border-slate-200 shadow-xl shadow-slate-900/5">
           <div className="group relative min-h-72 overflow-hidden">
             <Image src="/team/viewing-jessica.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover transition duration-700 group-hover:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-navy-dark/45 via-transparent to-transparent" aria-hidden="true" />
@@ -274,7 +272,7 @@ export default function HomePage() {
             <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs flex items-center gap-2">
               <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> For property owners
             </p>
-            <h2 id="owner-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy mt-3 leading-tight">Thinking of selling or renting out your property?</h2>
+            <h2 id="owner-heading" className="font-serif text-3xl leading-tight font-semibold text-navy mt-3 leading-tight">Thinking of selling or renting out your property?</h2>
             <p className="text-slate-600 mt-4 leading-relaxed">Let us help you explore your options, present your property professionally and connect with prospective buyers or tenants.</p>
             <ul className="mt-5 space-y-2.5 text-sm text-slate-700">
               {["Professional presentation & marketing", "Enquiries, viewings and negotiations handled for you", "Free, no-obligation property assessment"].map(t => (
@@ -296,7 +294,7 @@ export default function HomePage() {
       </section>
 
       {/* Buy / Rent choices */}
-      <section className="w-full px-3 sm:px-5 pb-12 grid gap-5 md:grid-cols-2" aria-label="Browse by buying or renting">
+      <section className="w-full px-5 sm:px-10 pb-12 grid gap-5 md:grid-cols-2" aria-label="Browse by buying or renting">
         {[
           { href: "/buy", title: "Buy a Home", count: buyCount, img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=1200&q=80", alt: "House for sale" },
           { href: "/rent", title: "Rent a Home", count: rentCount, img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80", alt: "Apartment interior to rent" },
@@ -315,11 +313,11 @@ export default function HomePage() {
 
       {/* Our property services — Brand Guide p.3 (editorial numbered rows) */}
       <section className="bg-white border-y border-slate-200" aria-labelledby="services-heading">
-        <div className="w-full px-3 sm:px-5 py-14">
+        <div className="w-full px-5 sm:px-10 py-10">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-4">
             <div>
               <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">What we do</p>
-              <h2 id="services-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy">Our property services</h2>
+              <h2 id="services-heading" className="font-serif text-3xl leading-tight font-semibold text-navy">Our property services</h2>
             </div>
             <p className="hidden md:block max-w-sm text-sm text-slate-500 leading-relaxed">Sales, buying, rentals and management — one team from first viewing to signed agreement.</p>
           </div>
@@ -346,8 +344,8 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE US — Brand Guide p.2 (image band + white numbered card, reference style) */}
-      <section className="w-full px-3 sm:px-5 py-12" aria-labelledby="why-heading">
-        <div className="relative overflow-hidden rounded-[2rem] shadow-xl">
+      <section className="w-full px-5 sm:px-10 py-12" aria-labelledby="why-heading">
+        <div className="relative overflow-hidden rounded-3xl shadow-xl">
         <Image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
           alt="A modern Namibian home exterior" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-navy-dark/55" aria-hidden="true" />
@@ -355,7 +353,7 @@ export default function HomePage() {
           <div className="grid gap-4 lg:grid-cols-[1fr_.7fr] items-end mb-8">
             <div>
               <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs mb-2">Why choose us</p>
-              <h2 id="why-heading" className="font-serif text-[2rem] leading-tight font-semibold text-white">Because every move matters.</h2>
+              <h2 id="why-heading" className="font-serif text-3xl leading-tight font-semibold text-white">Because every move matters.</h2>
             </div>
             <p className="text-sm text-slate-100 leading-relaxed lg:justify-self-end max-w-sm">
               Clear guidance, honest communication and a personal commitment at every step — from first viewing to final signature.
@@ -384,12 +382,12 @@ export default function HomePage() {
 
       {/* ABOUT US (short) — Brand Guide p.2 */}
       <section aria-labelledby="about-heading">
-        <div className="w-full px-3 sm:px-5 py-14 grid gap-10 lg:grid-cols-2 items-center">
+        <div className="w-full px-5 sm:px-10 py-10 grid gap-10 lg:grid-cols-2 items-center">
           <div>
             <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2 flex items-center gap-2">
               <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> About us
             </p>
-            <h2 id="about-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy leading-tight">A fresh perspective.<br />A personal commitment.</h2>
+            <h2 id="about-heading" className="font-serif text-3xl leading-tight font-semibold text-navy leading-tight">A fresh perspective.<br />A personal commitment.</h2>
             <p className="text-slate-600 mt-5 leading-relaxed">
               At Assured Properties, we believe property is about more than buildings. It’s about people, possibilities and the decisions that shape their future.
               We are a proudly 100% Namibian-owned estate agency, founded by Gavin Kandombo, a young entrepreneur whose extensive background in banking and
@@ -406,12 +404,12 @@ export default function HomePage() {
 
       {/* Short team introduction — Brand Guide p.5 */}
       <section className="bg-white border-y border-slate-200" aria-labelledby="team-heading">
-        <div className="w-full px-3 sm:px-5 py-14">
+        <div className="w-full px-5 sm:px-10 py-10">
           <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2 flex items-center gap-2">
             <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> Meet the team
           </p>
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="team-heading" className="font-serif text-[2rem] leading-tight font-semibold text-navy">Fresh perspectives. Shared ambition.</h2>
+            <h2 id="team-heading" className="font-serif text-3xl leading-tight font-semibold text-navy">Fresh perspectives. Shared ambition.</h2>
             <Link href="/about" className="inline-flex items-center gap-1.5 font-bold text-navy hover:text-gold transition">Meet the team <ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-3 mt-8">
@@ -444,8 +442,8 @@ export default function HomePage() {
       <Faq />
 
       {/* Contact CTA — Brand Guide p.4 (full-width image card, reference style) */}
-      <section className="w-full px-3 sm:px-5 pb-16" aria-labelledby="cta-heading">
-        <div className="relative rounded-[2rem] overflow-hidden">
+      <section className="w-full px-5 sm:px-10 pb-16" aria-labelledby="cta-heading">
+        <div className="relative rounded-3xl overflow-hidden">
           <Image src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=80"
             alt="A beautiful home at dusk" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-navy-dark/55" aria-hidden="true" />

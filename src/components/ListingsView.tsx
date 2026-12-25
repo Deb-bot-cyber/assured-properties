@@ -22,7 +22,7 @@ export default function ListingsView({ listingType, heading, intro, sp }: {
   });
   const filtered = [get("location"), get("propertyType"), get("minPrice"), get("maxPrice"), get("bedrooms")].some(Boolean);
   return (
-    <div className="w-full px-3 sm:px-5 py-8 pb-16">
+    <div className="w-full px-5 sm:px-10 py-8 pb-16">
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">{heading}</h1>
       <p className="text-slate-600 mt-2 max-w-2xl">{intro}</p>
       <div className="flex flex-wrap gap-2 mt-4">

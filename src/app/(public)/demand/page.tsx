@@ -13,7 +13,7 @@ export default async function DemandPage({ searchParams }: { searchParams: Promi
   const preview = (await searchParams).preview === "1" && (await isAdmin());
   const d = getPublicDemand(preview);
   return (
-    <div className="w-full px-3 sm:px-5 py-10 pb-16">
+    <div className="w-full px-5 sm:px-10 py-10 pb-16">
       <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">Assured Property Match</p>
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">Buyer &amp; tenant demand</h1>
       <p className="text-slate-600 mt-2">Active registrations, grouped by desired purchase price or monthly rent.</p>

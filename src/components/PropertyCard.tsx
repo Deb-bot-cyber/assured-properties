@@ -14,7 +14,7 @@ export default function PropertyCard({ p, variant = "button" }: { p: Property; v
   const cover = p.images.find(i => i.url)?.url ?? "";
   const residential = !NON_RESIDENTIAL_TYPES.includes(p.type);
   return (
-    <article className="group relative bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition duration-300 flex flex-col">
+    <article className="group relative bg-white rounded-xl overflow-hidden border border-slate-200 hover:border-slate-300 hover:shadow-md transition duration-300 flex flex-col">
       <Link href={`/properties/${p.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-slate-100" aria-label={`View ${p.title}`}>
         {cover ? (
           <Image src={cover} alt={p.images[0]?.alt || p.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover group-hover:scale-105 transition duration-500" />
@@ -34,7 +34,7 @@ export default function PropertyCard({ p, variant = "button" }: { p: Property; v
             {p.title}
           </Link>
         </h3>
-        <p className="font-serif text-2xl font-bold text-navy">
+        <p className="font-serif text-xl font-bold text-navy">
           {formatPrice(p.price)}{p.listingType === "rent" && <span className="text-sm font-sans font-medium text-slate-500"> /month</span>}
         </p>
         <p className="flex items-center gap-1.5 text-sm text-slate-600"><MapPin className="w-4 h-4 shrink-0 text-gold" /> {p.location} · {p.type}</p>
