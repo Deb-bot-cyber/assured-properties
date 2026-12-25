@@ -69,7 +69,7 @@ export default function AdminNav({ newEnq = 0, newView = 0, email = "", children
       </aside>
 
       {/* Content column with blank top bar: avatar + logout only */}
-      <div className="lg:pl-64 flex flex-col min-h-screen bg-sand">
+      <div className="lg:pl-64 flex flex-col min-h-screen bg-white">
         <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 h-16 flex items-center gap-3 px-4 sm:px-6">
           <button onClick={() => setOpen(true)} aria-label="Open admin menu" aria-expanded={open} className="lg:hidden p-2 -ml-2 text-navy">
             <Menu className="w-6 h-6" />
