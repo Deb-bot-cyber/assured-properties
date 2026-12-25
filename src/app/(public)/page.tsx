@@ -93,7 +93,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 mt-auto pb-8 sm:pb-10 pt-16">
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 mt-auto pb-8 sm:pb-10 pt-16">
           <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
             <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
               <SearchBar defaultType="buy" />
