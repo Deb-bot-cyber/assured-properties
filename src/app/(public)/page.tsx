@@ -68,20 +68,20 @@ export default function HomePage() {
         <div className="absolute bottom-24 -left-20 w-72 h-72 rounded-full bg-navy-light/40 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-16 sm:pt-24">
           <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-4 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-white">
-            <MapPin className="w-3.5 h-3.5 text-gold-light" /> Windhoek, Namibia · Quality Assured
+            <MapPin className="w-3.5 h-3.5 text-white" /> Windhoek, Namibia · Quality Assured
           </p>
           <h1 className="font-serif text-6xl sm:text-7xl lg:text-8xl font-black text-white leading-[1.02] tracking-tight mt-6">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "220ms" }}>Move,</span>
             <br />
-            <span className="animate-fade-up relative inline-block italic font-bold text-gold-light" style={{ animationDelay: "320ms" }}>
+            <span className="animate-fade-up relative inline-block italic font-bold text-white" style={{ animationDelay: "320ms" }}>
               Assured.
               <span className="animate-underline-grow absolute left-0 -bottom-1.5 h-[6px] w-full origin-left rounded-full bg-gradient-to-r from-gold to-gold-light" aria-hidden="true" />
             </span>
           </h1>
-          <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-slate-100 mt-5 max-w-xl" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
-          <p className="animate-fade-up text-slate-200/95 mt-3 max-w-lg leading-relaxed" style={{ animationDelay: "220ms" }}>Buy, sell, rent or manage your property with a team committed to making every move count.</p>
+          <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-white mt-5 max-w-xl" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
+          <p className="animate-fade-up text-white/90 mt-3 max-w-lg leading-relaxed" style={{ animationDelay: "220ms" }}>Buy, sell, rent or manage your property with a team committed to making every move count.</p>
           <div className="animate-fade-up flex flex-wrap gap-3 mt-7" style={{ animationDelay: "300ms" }}>
             <Link href="/buy" className="btn-primary px-7 py-3.5 text-[15px]">
               Find a Property <ArrowRight className="w-5 h-5" />
@@ -91,19 +91,6 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <Link href="/about" className="animate-fade-up group absolute right-8 top-[36%] z-10 hidden xl:flex items-center gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/25 shadow-2xl p-3 pr-5 transition hover:bg-white/15 hover:-translate-y-0.5" style={{ animationDelay: "500ms" }} aria-label="Talk directly to your agent — meet the team">
-          <span className="flex -space-x-3">
-            {agents.slice(0, 3).map(a => (
-              <span key={a.id} className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-navy-dark bg-navy shrink-0">
-                {a.photo && <Image src={a.photo} alt="" fill sizes="44px" className="object-cover object-top" />}
-              </span>
-            ))}
-          </span>
-          <span>
-            <span className="block text-sm font-bold text-white leading-tight">Local Windhoek agents</span>
-            <span className="block text-xs text-slate-200 mt-0.5">Talk directly to your agent <ArrowRight className="inline w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" /></span>
-          </span>
-        </Link>
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 mt-auto pb-8 sm:pb-10 pt-16">
           <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
             <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
