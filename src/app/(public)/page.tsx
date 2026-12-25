@@ -62,14 +62,14 @@ export default function HomePage() {
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
       <HeroScrollFrame>
-        <div className="hero-card relative z-10 flex flex-col min-h-[480px] lg:min-h-[540px] overflow-hidden bg-navy-dark shadow-xl">
+        <div className="hero-card relative z-10 flex flex-col min-h-[100svh] overflow-hidden bg-navy-dark shadow-xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
           alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [filter:saturate(1.06)]" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-navy-dark/35" aria-hidden="true" />
         <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-navy-dark/45 to-transparent" aria-hidden="true" />
         </div>
-        <div className="relative w-full px-12 sm:px-11 lg:px-16 pt-24 sm:pt-24">
+        <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-auto pt-28">
           <div className="animate-fade-up flex flex-wrap gap-2">
             {[
               { Icon: MapPin, text: "Windhoek" },
@@ -82,7 +82,7 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-        <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-7">
+        <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-6">
           <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.06] tracking-tight">
             <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
             <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
@@ -108,7 +108,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative w-full px-12 sm:px-11 lg:px-16 pb-6 sm:pb-8 pt-8 mt-auto">
+        <div className="relative w-full px-12 sm:px-11 lg:px-16 pb-6 sm:pb-8 pt-8">
           <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
             <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
               <SearchBar defaultType="buy" />
