@@ -21,7 +21,7 @@ export default function Header() {
   const active = (href: string) => pathname.startsWith(href);
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-      <div className="w-full px-5 sm:px-10 flex items-center justify-between h-14">
+      <div className="w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between h-14">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
             className="h-9 sm:h-10 w-auto" />

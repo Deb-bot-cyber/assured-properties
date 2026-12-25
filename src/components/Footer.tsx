@@ -8,7 +8,7 @@ export default function Footer() {
   const col = "text-sm text-slate-500 hover:text-gold transition";
   return (
     <footer className="bg-white border-t border-slate-200 overflow-hidden">
-      <div className="w-full px-5 sm:px-10 pt-12 grid gap-10 md:grid-cols-4">
+      <div className="w-full px-5 sm:px-[60px] lg:px-[80px] pt-12 grid gap-10 md:grid-cols-4">
         <div>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} className="h-16 w-auto" />
           <p className="text-sm text-slate-500 mt-4 leading-relaxed">A modern property brand. Proudly Namibian. Serious about service.</p>
@@ -44,11 +44,11 @@ export default function Footer() {
           <p className="text-xs text-slate-400 mt-4">{site.hours}</p>
         </div>
       </div>
-      <div className="w-full px-5 sm:px-10 mt-10 select-none overflow-hidden" aria-hidden="true">
+      <div className="w-full px-5 sm:px-[60px] lg:px-[80px] mt-10 select-none overflow-hidden" aria-hidden="true">
         <p className="font-serif font-bold text-[19vw] lg:text-[11rem] leading-[0.85] text-navy/[0.06] text-center tracking-tight -mb-[0.23em]">ASSURED</p>
       </div>
       <div className="border-t border-slate-200">
-        <div className="w-full px-5 sm:px-10 py-4 text-xs text-slate-400 flex flex-wrap gap-2 justify-between">
+        <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-4 text-xs text-slate-400 flex flex-wrap gap-2 justify-between">
           <span>© {new Date().getFullYear()} {site.legalName}. All rights reserved. · {site.tagline}</span>
           <span className="flex items-center gap-2">
             <Link href="/privacy" className="hover:text-gold transition">Privacy Policy</Link>

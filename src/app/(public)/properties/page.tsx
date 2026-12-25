@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "All Properties" };
 export default function AllPropertiesPage() {
   const results = searchProperties();
   return (
-    <div className="w-full px-5 sm:px-10 py-8 pb-16">
+    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-8 pb-16">
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">All Properties</h1>
       <p className="text-slate-600 mt-2">Every available home for sale and rent, in one place.</p>
       <div className="flex flex-wrap gap-2 mt-5">

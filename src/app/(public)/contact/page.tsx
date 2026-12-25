@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Contact Us" };
 /** Contact copy from the Brand Guide (p.4). */
 export default function ContactPage() {
   return (
-    <div className="w-full px-5 sm:px-10 py-10 pb-16 grid lg:grid-cols-[380px_1fr] gap-10 items-start">
+    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[380px_1fr] gap-10 items-start">
       <div>
         <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">Contact us</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">Great moves begin with a conversation.</h1>
