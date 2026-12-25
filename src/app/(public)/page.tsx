@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Suspense } from "react";
 import {
   ArrowRight, Phone, MessageCircle, Tag, Search, KeyRound, ClipboardList,
-  HeartHandshake, Landmark, Lightbulb, Handshake, Flag, ShieldCheck, Check,
+  HeartHandshake, Landmark, Lightbulb, Handshake, Flag, ShieldCheck, Check, MapPin,
 } from "lucide-react";
 import SearchBar from "@/components/SearchBar";
 import PropertyCard from "@/components/PropertyCard";
@@ -59,49 +59,65 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="relative">
-        <div className="relative overflow-hidden bg-navy-dark">
-          <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
-            alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/25 to-navy-dark/10" aria-hidden="true" />
-          <div className="absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-navy-dark/50 to-transparent" aria-hidden="true" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 flex min-h-[540px] lg:min-h-[620px] items-end pb-32 pt-24 w-full">
-            <div className="grid gap-8 lg:grid-cols-[1.15fr_.85fr] items-end w-full">
-              <div>
-                <p className="animate-fade-up text-gold-light font-bold tracking-[0.22em] uppercase text-[11px] sm:text-xs mb-4 flex items-center gap-2">
-                  <span className="inline-block w-8 h-[3px] rounded bg-gold" aria-hidden="true" /> Quality Assured
-                </p>
-                <h1 className="animate-fade-up font-serif text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.02] tracking-tight" style={{ animationDelay: "80ms" }}>Your Next Move,<br /><span className="italic text-gold-light">Assured.</span></h1>
-                <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-slate-100 mt-4" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
-              </div>
-              <div className="animate-fade-up lg:justify-self-end max-w-md rounded-3xl bg-navy-dark/35 backdrop-blur-md ring-1 ring-white/20 shadow-2xl p-6" style={{ animationDelay: "240ms" }}>
-                <p className="text-slate-100/90 leading-relaxed">Buy, sell, rent or manage your property with a team committed to making every move count.</p>
-                <div className="flex flex-wrap gap-3 mt-5">
-                  <Link href="/buy" className="btn-primary px-7 py-3.5 text-[15px]">
-                    Find a Property <ArrowRight className="w-5 h-5" />
-                  </Link>
-                  <Link href="/sell" className="inline-flex items-center justify-center gap-2 bg-white text-navy font-bold rounded-full px-7 py-3.5 text-[15px] shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:bg-sand">
-                    List Your Property
-                  </Link>
-                </div>
-              </div>
-            </div>
+      <section className="relative flex flex-col min-h-[calc(100svh-4.5rem)] overflow-hidden bg-navy-dark">
+        <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
+          alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [filter:saturate(1.06)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-navy-dark/35" aria-hidden="true" />
+        <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-navy-dark/45 to-transparent" aria-hidden="true" />
+        <div className="absolute -top-24 right-[12%] w-80 h-80 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
+        <div className="absolute bottom-24 -left-20 w-72 h-72 rounded-full bg-navy-light/40 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-16 sm:pt-24">
+          <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-4 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-white">
+            <MapPin className="w-3.5 h-3.5 text-gold-light" /> Windhoek, Namibia · Quality Assured
+          </p>
+          <h1 className="font-serif text-6xl sm:text-7xl lg:text-8xl font-black text-white leading-[1.02] tracking-tight mt-6">
+            <span className="animate-fade-up inline-block" style={{ animationDelay: "60ms" }}>Your</span>{" "}
+            <span className="animate-fade-up inline-block" style={{ animationDelay: "140ms" }}>Next</span>{" "}
+            <span className="animate-fade-up inline-block" style={{ animationDelay: "220ms" }}>Move,</span>
+            <br />
+            <span className="animate-fade-up relative inline-block italic font-bold text-gold-light" style={{ animationDelay: "320ms" }}>
+              Assured.
+              <span className="animate-underline-grow absolute left-0 -bottom-1.5 h-[6px] w-full origin-left rounded-full bg-gradient-to-r from-gold to-gold-light" aria-hidden="true" />
+            </span>
+          </h1>
+          <p className="animate-fade-up font-serif italic text-xl sm:text-2xl text-slate-100 mt-5 max-w-xl" style={{ animationDelay: "160ms" }}>A fresh approach to property. A personal commitment to you.</p>
+          <p className="animate-fade-up text-slate-200/95 mt-3 max-w-lg leading-relaxed" style={{ animationDelay: "220ms" }}>Buy, sell, rent or manage your property with a team committed to making every move count.</p>
+          <div className="animate-fade-up flex flex-wrap gap-3 mt-7" style={{ animationDelay: "300ms" }}>
+            <Link href="/buy" className="btn-primary px-7 py-3.5 text-[15px]">
+              Find a Property <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link href="/sell" className="inline-flex items-center justify-center gap-2 bg-white text-navy font-bold rounded-full px-7 py-3.5 text-[15px] shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:bg-sand">
+              List Your Property
+            </Link>
           </div>
         </div>
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 -mt-20">
-          <div className="animate-fade-up" style={{ animationDelay: "320ms" }}>
-            <Suspense fallback={<div className="bg-white rounded-2xl p-5 text-sm text-slate-500">Loading search…</div>}>
+        <Link href="/about" className="animate-fade-up group absolute right-8 top-[36%] z-10 hidden xl:flex items-center gap-3.5 rounded-2xl bg-white/10 backdrop-blur-md ring-1 ring-white/25 shadow-2xl p-3 pr-5 transition hover:bg-white/15 hover:-translate-y-0.5" style={{ animationDelay: "500ms" }} aria-label="Talk directly to your agent — meet the team">
+          <span className="flex -space-x-3">
+            {agents.slice(0, 3).map(a => (
+              <span key={a.id} className="relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-navy-dark bg-navy shrink-0">
+                {a.photo && <Image src={a.photo} alt="" fill sizes="44px" className="object-cover object-top" />}
+              </span>
+            ))}
+          </span>
+          <span>
+            <span className="block text-sm font-bold text-white leading-tight">Local Windhoek agents</span>
+            <span className="block text-xs text-slate-200 mt-0.5">Talk directly to your agent <ArrowRight className="inline w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" /></span>
+          </span>
+        </Link>
+        <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 mt-auto pb-8 sm:pb-10 pt-16">
+          <div className="animate-fade-up" style={{ animationDelay: "380ms" }}>
+            <Suspense fallback={<div className="bg-navy-dark/80 backdrop-blur rounded-full p-5 text-sm text-slate-300">Loading search…</div>}>
               <SearchBar defaultType="buy" />
             </Suspense>
           </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-4 text-sm text-slate-600" aria-label="Why search with us">
+          <ul className="animate-fade-up flex flex-wrap gap-2 mt-4 text-sm text-white" style={{ animationDelay: "450ms" }} aria-label="Why search with us">
             {[
               { Icon: ShieldCheck, text: "Verified listings with real photos" },
               { Icon: MessageCircle, text: "Talk directly to your agent" },
               { Icon: KeyRound, text: "No account needed" },
             ].map(({ Icon, text }) => (
-              <li key={text} className="inline-flex items-center gap-2 bg-white border border-slate-200 shadow-sm rounded-full px-3.5 py-1.5 font-medium">
-                <Icon className="w-4 h-4 text-gold" /> {text}
+              <li key={text} className="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-3.5 py-1.5 font-medium transition hover:bg-white/20">
+                <Icon className="w-4 h-4 text-gold-light" /> {text}
               </li>
             ))}
           </ul>
@@ -109,7 +125,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured live listings */}
-      <section className="bg-white border-b border-slate-200 mt-10" aria-labelledby="featured-heading">
+      <section id="featured" className="bg-white border-b border-slate-200 scroll-mt-20" aria-labelledby="featured-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-14">
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>

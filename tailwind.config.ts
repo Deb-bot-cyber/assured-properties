@@ -23,6 +23,7 @@ export default {
         "fade-up": "fadeUp .7s cubic-bezier(.22,.61,.36,1) both",
         "menu-in": "menuIn .16s ease-out both",
         kenburns: "kenburns 24s ease-in-out infinite alternate",
+        "underline-grow": "underlineGrow .9s cubic-bezier(.22,.61,.36,1) .7s both",
       },
       keyframes: {
         fadeUp: {
@@ -36,6 +37,10 @@ export default {
         kenburns: {
           from: { transform: "scale(1)" },
           to: { transform: "scale(1.08)" },
+        },
+        underlineGrow: {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
         },
       },
     },
