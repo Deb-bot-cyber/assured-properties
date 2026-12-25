@@ -59,13 +59,15 @@ export default function HomePage() {
   return (
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
-      <section className="relative flex flex-col min-h-[calc(100svh-4.5rem)] overflow-hidden bg-navy-dark">
+      <section className="relative z-10 flex flex-col min-h-[calc(100svh-4.5rem)] bg-navy-dark">
+        <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80"
           alt="A beautiful home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [filter:saturate(1.06)]" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-dark/85 via-navy-dark/20 to-navy-dark/35" aria-hidden="true" />
         <div className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-navy-dark/45 to-transparent" aria-hidden="true" />
         <div className="absolute -top-24 right-[12%] w-80 h-80 rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
         <div className="absolute bottom-24 -left-20 w-72 h-72 rounded-full bg-navy-light/40 blur-3xl" aria-hidden="true" />
+        </div>
         <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 pt-16 sm:pt-24">
           <p className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-4 py-1.5 text-xs font-bold tracking-[0.14em] uppercase text-white">
             <MapPin className="w-3.5 h-3.5 text-white" /> Windhoek, Namibia · Quality Assured

@@ -27,6 +27,7 @@ export default function Select({ id, name, value, defaultValue = "", onChange, o
   const [internal, setInternal] = useState(defaultValue);
   const current = controlled ? value : internal;
   const [open, setOpen] = useState(false);
+  const [flipped, setFlipped] = useState(false);
   const [active, setActive] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -52,9 +53,16 @@ export default function Select({ id, name, value, defaultValue = "", onChange, o
     btnRef.current?.focus();
   };
 
+  const openMenu = () => {
+    const rect = btnRef.current?.getBoundingClientRect();
+    // Flip above the button when there isn't room for the panel below (max-h-64 = 256px + margins).
+    setFlipped(!!rect && window.innerHeight - rect.bottom < 300);
+    setOpen(true);
+  };
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (!open && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
-      e.preventDefault(); setOpen(true); return;
+      e.preventDefault(); openMenu(); return;
     }
     if (!open) return;
     if (e.key === "Escape") { setOpen(false); }
@@ -71,13 +79,13 @@ export default function Select({ id, name, value, defaultValue = "", onChange, o
     <div ref={rootRef} className="relative min-w-0 w-full">
       {name && <input type="hidden" name={name} value={current} />}
       <button ref={btnRef} type="button" id={id} aria-haspopup="listbox" aria-expanded={open} aria-label={ariaLabel}
-        onClick={() => setOpen(!open)} onKeyDown={onKeyDown}
+        onClick={() => (open ? setOpen(false) : openMenu())} onKeyDown={onKeyDown}
         className={`w-full flex items-center gap-1 ${base} focus:outline-none ${buttonClassName}`}>
         <span className="truncate flex-1 text-left">{selected?.label ?? current}</span>
         <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""} ${variant === "dark" ? "text-slate-300" : "text-slate-400"}`} />
       </button>
       {open && (
-        <ul role="listbox" aria-labelledby={id} className="absolute left-0 top-full mt-2 z-50 w-full min-w-44 max-w-72 max-h-64 overflow-y-auto rounded-2xl bg-white shadow-2xl shadow-slate-900/25 ring-1 ring-slate-200 p-1.5 animate-menu-in origin-top">
+        <ul role="listbox" aria-labelledby={id} className={`absolute left-0 z-50 w-full min-w-44 max-w-72 max-h-64 overflow-y-auto rounded-2xl bg-white shadow-2xl shadow-slate-900/25 ring-1 ring-slate-200 p-1.5 animate-menu-in ${flipped ? "bottom-full mb-2 origin-bottom" : "top-full mt-2 origin-top"}`}>
           {options.map((o, i) => {
             const isSel = o.value === current;
             const isActive = i === active;
