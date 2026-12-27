@@ -42,7 +42,7 @@ export default function HomePage() {
     <>
       {/* HOMEPAGE HERO — Brand Guide p.2 */}
       <HeroScrollFrame>
-        <div className="hero-card relative z-10 flex flex-col min-h-[560px] lg:min-h-[600px] overflow-hidden bg-navy-dark shadow-xl">
+        <div className="hero-card relative z-10 flex flex-col min-h-[100vh] overflow-hidden bg-navy-dark shadow-xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <Image src="/hero.jpg"
           alt="A bright modern home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [object-position:72%_20%]" />
