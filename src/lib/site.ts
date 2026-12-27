@@ -11,6 +11,10 @@ export const site = {
   email: process.env.NEXT_PUBLIC_AGENCY_EMAIL ?? "hello@assuredproperties.com.na",
   address: "Windhoek, Namibia",
   hours: "Mon–Fri 08:00–17:00 · Sat 09:00–13:00",
+  social: {
+    instagram: "https://www.instagram.com/assured_proper",
+    linkedin: "https://www.linkedin.com/company/assured-properties-cc/",
+  },
 };
 
 export const whatsappLink = (phone: string, message: string) =>

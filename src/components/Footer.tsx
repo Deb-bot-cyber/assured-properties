@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
+import { Phone, MessageCircle, Mail, MapPin, Instagram, Linkedin } from "lucide-react";
 import { site, agencyWhatsapp } from "@/lib/site";
 
 /** Light editorial footer (clean modern direction): link columns, contact block, giant watermark wordmark. */
@@ -13,6 +13,17 @@ export default function Footer() {
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} className="h-16 w-auto" />
           <p className="text-sm text-slate-500 mt-4 leading-relaxed">A modern property brand. Proudly Namibian. Serious about service.</p>
           <p className="text-sm text-slate-500 mt-1">100% Namibian-owned estate agency.</p>
+          <div className="flex gap-2 mt-4">
+            {[
+              { Icon: Instagram, label: "Assured Properties on Instagram", href: site.social.instagram },
+              { Icon: Linkedin, label: "Assured Properties on LinkedIn", href: site.social.linkedin },
+            ].map(({ Icon, label, href }) => (
+              <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}
+                className="grid place-items-center w-9 h-9 rounded-full border border-slate-300 text-navy transition hover:bg-navy hover:text-white hover:border-navy">
+                <Icon className="w-4 h-4" />
+              </a>
+            ))}
+          </div>
         </div>
         <nav aria-label="Properties">
           <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-navy mb-4">Properties</h3>
