@@ -64,8 +64,8 @@ export default function HomePage() {
       <HeroScrollFrame>
         <div className="hero-card relative z-10 flex flex-col min-h-[100svh] overflow-hidden bg-navy-dark shadow-xl">
         <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-        <Image src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=80"
-          alt="A bright modern home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [object-position:72%_20%] [filter:saturate(1.05)_brightness(1.03)]" />
+        <Image src="/hero.jpg"
+          alt="A bright modern home in Windhoek" fill priority sizes="100vw" className="object-cover animate-kenburns [object-position:72%_20%]" />
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/35 to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-navy-dark/70 via-navy-dark/30 to-transparent" aria-hidden="true" />
         </div>
