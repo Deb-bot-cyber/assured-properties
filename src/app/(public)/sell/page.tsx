@@ -11,12 +11,12 @@ export default async function SellPage({ searchParams }: { searchParams: Promise
   return (
     <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[1fr_480px] gap-10 items-start">
       <div>
-        <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">Property Sales</p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">Your property deserves more than just a listing.</h1>
+        <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">{intent === "letting" ? "Rentals &amp; Leasing" : "Property Sales"}</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">{intent === "letting" ? "Looking for a tenant?" : "Your property deserves more than just a listing."}</h1>
         <p className="text-slate-600 mt-3 leading-relaxed max-w-xl">
-          We help you present, market and sell your residential or commercial property with care, coordinating
-          enquiries, viewings and negotiations throughout the process. Tell us about your property and request
-          a free assessment — we’ll call you back, with no obligation.
+          {intent === "letting"
+            ? "Tell us about your rental and let us assist you in identifying prospective tenants. Register your rental below and an agent will call you back."
+            : "We help you present, market and sell your residential or commercial property with care, coordinating enquiries, viewings and negotiations throughout the process. Tell us about your property and request a free assessment — we’ll call you back, with no obligation."}
         </p>
         <ul className="mt-6 space-y-3 text-slate-700 max-w-xl">
           {["Professional presentation and thoughtful marketing of your property", "Enquiries, viewings and negotiations coordinated for you", "Clear, honest communication at every step", "A personal commitment from listing to handover"].map(t => (
@@ -25,7 +25,7 @@ export default async function SellPage({ searchParams }: { searchParams: Promise
         </ul>
         <p className="flex gap-2.5 mt-6 max-w-xl text-sm text-slate-500 bg-white border border-slate-200 rounded-xl p-4">
           <Info className="w-5 h-5 shrink-0 text-navy" />
-          <span>A market price assessment is not a formal valuation, and we make no unsupported income or price promises. We’ll explain how any asking price we suggest was reached.</span>
+          <span>A market price assessment is not a formal valuation. We provide straightforward guidance based on available property information.</span>
         </p>
         <p className="mt-6 text-sm text-slate-600">
           See who is actively looking first:{" "}
@@ -40,8 +40,7 @@ export default async function SellPage({ searchParams }: { searchParams: Promise
         </div>
       </div>
       <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6" aria-label="Request a property assessment">
-        <h2 className="font-serif text-xl font-bold text-navy mb-1">Request Property Assessment</h2>
-        <p className="text-sm text-slate-500 mb-4">Selling? Choose “Selling” below. Landlord? Choose “Letting”.</p>
+        <h2 className="font-serif text-xl font-bold text-navy mb-4">Sell or Let Your Property</h2>
         <SellForm defaultIntent={intent} />
       </section>
     </div>

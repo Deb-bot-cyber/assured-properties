@@ -138,16 +138,21 @@ export async function submitBuyerRegistration(fd: FormData): Promise<FormResult>
   const bedrooms = str(fd.get("bedrooms"));
   const minPrice = str(fd.get("minPrice")), timeline = str(fd.get("timeline")), lender = str(fd.get("lender")), comments = str(fd.get("comments"));
   const marketing = fd.get("marketing") === "on";
+  const notPreApproved = fd.get("notPreApproved") === "on";
 
   if (!name) return fail("Please add your full name and surname.");
   if (!phone && !email) return fail("Please add at least one contact method (phone/WhatsApp or email).");
   if (email && !EMAIL_RE.test(email)) return fail("That email address doesn't look valid.");
   if (fd.get("privacyAck") !== "on") return fail("Please acknowledge the Privacy Policy and email-only handling.");
-  if (!amount || amount <= 0) return fail("Please enter the pre-approved amount (greater than zero).");
-  if (!issueDate || !expiryDate) return fail("Please add the issue and expiry dates of your pre-approval letter.");
+  if (!notPreApproved) {
+    if (!amount || amount <= 0) return fail("Please enter the pre-approved amount (greater than zero).");
+    if (!issueDate || !expiryDate) return fail("Please add the issue and expiry dates of your pre-approval letter.");
+  } else if (amount && amount <= 0) {
+    return fail("Please enter the pre-approved amount (greater than zero), or choose “not pre-approved yet”.");
+  }
   const today = new Date(); today.setHours(23, 59, 59, 999);
-  if (new Date(issueDate) > today) return fail("The issue date cannot be in the future.");
-  if (new Date(expiryDate) < new Date(issueDate)) return fail("The expiry date must be on or after the issue date.");
+  if (issueDate && new Date(issueDate) > today) return fail("The issue date cannot be in the future.");
+  if (issueDate && expiryDate && new Date(expiryDate) < new Date(issueDate)) return fail("The expiry date must be on or after the issue date.");
   if (!locations.length && !otherLocation) return fail("Please select at least one preferred location.");
   if (!propertyType) return fail("Please select a property type.");
   if (!maxPrice || maxPrice <= 0) return fail("Please enter your maximum desired purchase price.");
@@ -162,7 +167,7 @@ export async function submitBuyerRegistration(fd: FormData): Promise<FormResult>
     attachment = { filename: file.name.slice(0, 80), content: magic.content, contentType: v.contentType };
   }
 
-  const expired = new Date(expiryDate) < new Date(new Date().toDateString());
+  const expired = expiryDate ? new Date(expiryDate) < new Date(new Date().toDateString()) : false;
   const reference = regRef("AP-BUY");
   const lines = [
     `Reference: ${reference}`,
@@ -170,10 +175,12 @@ export async function submitBuyerRegistration(fd: FormData): Promise<FormResult>
     `Phone/WhatsApp: ${phone || "—"}`,
     `Email: ${email || "—"}`,
     `Preferred contact: ${preferredContact || "—"}`,
-    `Pre-approved amount (N$): ${amount.toLocaleString()}`,
+    notPreApproved
+      ? `Pre-approval: none yet — ordinary buyer registration (no letter supplied)`
+      : `Pre-approved amount (N$): ${amount.toLocaleString()}`,
     `Issuing lender: ${lender || "—"}`,
-    `Date issued: ${issueDate}`,
-    `Expiry date: ${expiryDate}${expired ? "  *** EXPIRED — do not count as active pre-approval ***" : ""}`,
+    `Date issued: ${issueDate || "—"}`,
+    `Expiry date: ${expiryDate || "—"}${expired ? "  *** EXPIRED — do not count as active pre-approval ***" : ""}`,
     `Preferred locations: ${[...locations, ...(otherLocation ? [`Other: ${otherLocation}`] : [])].join(", ")}`,
     `Property type wanted: ${propertyType}`,
     `Maximum desired purchase price (N$): ${maxPrice.toLocaleString()}`,

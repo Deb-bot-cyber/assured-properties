@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="w-full px-5 sm:px-[60px] lg:px-[80px] pt-12 grid gap-10 md:grid-cols-4">
         <div>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} className="h-16 w-auto" />
-          <p className="text-sm text-slate-500 mt-4 leading-relaxed">A modern property brand. Proudly Namibian. Serious about service.</p>
+          <p className="text-sm text-slate-500 mt-4 leading-relaxed">Proudly Namibian. Committed to better property service.</p>
           <p className="text-sm text-slate-500 mt-1">100% Namibian-owned estate agency.</p>
           <div className="flex gap-2 mt-4">
             {[
@@ -60,7 +60,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-slate-200">
         <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-4 text-xs text-slate-400 flex flex-wrap gap-2 justify-between">
-          <span>© {new Date().getFullYear()} {site.legalName}. All rights reserved. · {site.tagline}</span>
+          <span>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</span>
           <span className="flex items-center gap-2">
             <Link href="/privacy" className="hover:text-gold transition">Privacy Policy</Link>
             <span aria-hidden="true">|</span>

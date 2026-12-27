@@ -44,7 +44,7 @@ export const REGISTRATION_LOCATIONS = [
 
 /** Fixed server-side recipient for email-only registrations (Launch Brief 03B). Confirm mailbox before launch. */
 export const REGISTRATION_RECIPIENT =
-  process.env.REGISTRATION_EMAIL?.trim() || "hello@assuredproperties.com.na";
+  process.env.REGISTRATION_EMAIL?.trim() || "lead@assuredproperties.com.na";
 
 export const siteUrl = () =>
   (process.env.NEXT_PUBLIC_SITE_URL ?? "https://assured-properties.vercel.app").replace(/\/$/, "");

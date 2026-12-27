@@ -62,6 +62,8 @@ export function getAgent(id: string) {
 export const DEMAND_SUPPRESS_BELOW = 5;
 /** Snapshots older than this are hidden publicly as stale. */
 export const DEMAND_STALE_DAYS = 30;
+/** Proposed minimum active registrations before a category total may be shown publicly (owner to approve). */
+export const DEMAND_MIN_TOTAL = 20;
 
 export const demandTotal = (brackets: { count: number }[]) => brackets.reduce((s, b) => s + b.count, 0);
 export const visibleBrackets = (brackets: { label: string; count: number }[]) =>

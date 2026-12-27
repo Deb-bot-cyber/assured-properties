@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { CheckCircle2, AlertCircle, Send, Check, ChevronDown, Search } from "lucide-react";
 import { submitBuyerRegistration, submitRenterRegistration, type FormResult } from "@/lib/actions";
-import { PROPERTY_TYPES, REGISTRATION_LOCATIONS } from "@/lib/site";
+import { PROPERTY_TYPES, REGISTRATION_LOCATIONS, NON_RESIDENTIAL_TYPES } from "@/lib/site";
 import { trackEvent } from "@/components/Analytics";
 import Select from "@/components/Select";
 
@@ -55,16 +55,64 @@ function Honeypot() {
   );
 }
 
+const groupLegend = "font-serif text-lg font-bold text-navy";
+
+/** Searchable multi-select town/suburb dropdown (Launch Brief 09) — submits repeated hidden "locations" inputs. */
 function LocationPicker() {
+  const [selected, setSelected] = useState<string[]>([]);
+  const [open, setOpen] = useState(false);
+  const [q, setQ] = useState("");
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+  const filtered = REGISTRATION_LOCATIONS.filter(l => l.toLowerCase().includes(q.toLowerCase()));
+  const toggle = (v: string) => setSelected(s => s.includes(v) ? s.filter(x => x !== v) : [...s, v]);
   return (
     <fieldset>
       <legend className={label}>Preferred towns / suburbs *</legend>
-      <div className="rounded-lg border border-slate-300 bg-white p-3 grid grid-cols-2 gap-x-3 gap-y-2 max-h-44 overflow-y-auto">
-        {REGISTRATION_LOCATIONS.map(loc => (
-          <label key={loc} className="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
-            <input type="checkbox" name="locations" value={loc} className="w-4 h-4 accent-[#c90000] shrink-0" /> {loc}
-          </label>
-        ))}
+      <div ref={ref} className="relative">
+        {selected.map(v => <input key={v} type="hidden" name="locations" value={v} />)}
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="listbox"
+          className={`${input} flex items-center justify-between gap-2 text-left`}>
+          <span className={`truncate ${selected.length ? "text-navy font-semibold" : "text-slate-400"}`}>
+            {selected.length ? `${selected[0]}${selected.length > 1 ? ` +${selected.length - 1} more` : ""}` : "Select one or more locations"}
+          </span>
+          <ChevronDown className={`w-4 h-4 shrink-0 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
+        {open && (
+          <div className="absolute left-0 right-0 top-full mt-2 z-40 rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200 p-2 animate-menu-in origin-top">
+            <div className="relative mb-2">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search towns or suburbs…" aria-label="Search locations"
+                className="w-full rounded-full border border-slate-300 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+            <ul className="max-h-56 overflow-y-auto space-y-0.5" role="listbox" aria-multiselectable="true">
+              {filtered.map(loc => {
+                const on = selected.includes(loc);
+                return (
+                  <li key={loc}>
+                    <button type="button" role="option" aria-selected={on} onClick={() => toggle(loc)}
+                      className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm transition ${on ? "bg-red-50 font-bold text-gold-dark" : "text-slate-700 hover:bg-sand"}`}>
+                      <span className={`grid place-items-center w-5 h-5 rounded-md border shrink-0 ${on ? "bg-gold border-gold text-white" : "border-slate-300 bg-white"}`}>
+                        {on && <Check className="w-3.5 h-3.5" />}
+                      </span>
+                      <span className="flex-1 truncate">{loc}</span>
+                    </button>
+                  </li>
+                );
+              })}
+              {!filtered.length && <li className="px-3 py-3 text-sm text-slate-400">No matches — try “Other / flexible” below.</li>}
+            </ul>
+            <div className="flex items-center justify-between border-t border-slate-100 mt-2 pt-2 px-1">
+              <span className="text-xs text-slate-400">{selected.length} selected</span>
+              <button type="button" onClick={() => setOpen(false)} className="text-sm font-bold text-gold hover:text-gold-dark">Done</button>
+            </div>
+          </div>
+        )}
       </div>
       <input name="otherLocation" placeholder="Other area (optional)" className={`${input} mt-2`} aria-label="Other location" />
     </fieldset>
@@ -87,33 +135,59 @@ function ContactFields({ prefix }: { prefix: string }) {
 
 export function BuyerRegistrationForm() {
   const { phase, error, onSubmit, retry } = useRegistration(submitBuyerRegistration, "buyer_registration");
+  const [ptype, setPtype] = useState("");
+  const [notPre, setNotPre] = useState(false);
   if (phase === "done") return <Feedback phase={phase} error="" retry={retry} successText="Thank you. Your enquiry has been sent to Assured Properties. An agent will be in touch." />;
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <Honeypot />
       {phase === "error" && <Feedback phase={phase} error={error} retry={retry} successText="" />}
-      <div className="grid sm:grid-cols-2 gap-4">
-        <ContactFields prefix="b" />
-        <div><label htmlFor="b-amount" className={label}>Pre-approved amount (N$) *</label><input id="b-amount" name="amount" required type="number" min="1" inputMode="numeric" placeholder="e.g. 1,500,000" className={input} /></div>
-        <div><label htmlFor="b-lender" className={label}>Issuing lender (optional)</label><input id="b-lender" name="lender" placeholder="Select or enter lender" className={input} /></div>
-        <div><label htmlFor="b-issue" className={label}>Date issued *</label><input id="b-issue" name="issueDate" required type="date" className={input} /></div>
-        <div><label htmlFor="b-expiry" className={label}>Expiry date *</label><input id="b-expiry" name="expiryDate" required type="date" className={input} /></div>
-      </div>
+      <fieldset>
+        <legend className={groupLegend}>Contact details</legend>
+        <div className="grid sm:grid-cols-2 gap-4 mt-3">
+          <ContactFields prefix="b" />
+        </div>
+      </fieldset>
+      <label className="flex items-start gap-2.5 rounded-2xl bg-sand border border-slate-200 px-4 py-3.5 text-sm text-slate-700 cursor-pointer">
+        <input type="checkbox" name="notPreApproved" checked={notPre} onChange={e => setNotPre(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#c90000]" />
+        <span><strong className="text-navy">I don’t have a pre-approval letter yet</strong> — register my requirements anyway and an agent will help with next steps.</span>
+      </label>
+      {!notPre && (
+        <fieldset>
+          <legend className={groupLegend}>Pre-approval details</legend>
+          <div className="grid sm:grid-cols-2 gap-4 mt-3">
+            <div><label htmlFor="b-amount" className={label}>Pre-approved amount (N$) *</label><input id="b-amount" name="amount" required type="number" min="1" inputMode="numeric" placeholder="e.g. 1,500,000" className={input} /></div>
+            <div><label htmlFor="b-lender" className={label}>Issuing lender (optional)</label><input id="b-lender" name="lender" placeholder="Select or enter lender" className={input} /></div>
+            <div><label htmlFor="b-issue" className={label}>Date issued *</label><input id="b-issue" name="issueDate" required type="date" className={input} /></div>
+            <div><label htmlFor="b-expiry" className={label}>Expiry date *</label><input id="b-expiry" name="expiryDate" required type="date" className={input} /></div>
+          </div>
+        </fieldset>
+      )}
+      <fieldset>
+        <legend className={groupLegend}>Property requirements</legend>
+      <div className="mt-3">
       <LocationPicker />
-      <div className="grid sm:grid-cols-2 gap-4">
+      </div>
+      <div className="grid sm:grid-cols-2 gap-4 mt-4">
         <div><label htmlFor="b-type" className={label}>Property type *</label>
-          <Select id="b-type" name="propertyType" defaultValue="" buttonClassName={input} ariaLabel="Property type"
+          <Select id="b-type" name="propertyType" value={ptype} onChange={setPtype} buttonClassName={input} ariaLabel="Property type"
             options={[{ value: "", label: "Select property type" }, ...PROPERTY_TYPES.map(t => ({ value: t, label: t }))]} /></div>
+        {!NON_RESIDENTIAL_TYPES.includes(ptype) && (
         <div><label htmlFor="b-beds" className={label}>Bedrooms (if applicable)</label>
           <Select id="b-beds" name="bedrooms" defaultValue="" buttonClassName={input} ariaLabel="Bedrooms"
-            options={[{ value: "", label: "Select" }, { value: "Studio", label: "Studio" }, ...[1, 2, 3, 4].map(n => ({ value: String(n), label: String(n) })), { value: "5+", label: "5+" }]} /></div>
+            options={[{ value: "", label: "Select" }, { value: "Studio", label: "Studio" }, ...[1, 2, 3, 4].map(n => ({ value: String(n), label: String(n) })), { value: "5+", label: "5+" }]} />
+        </div>
+        )}
         <div><label htmlFor="b-max" className={label}>Maximum desired purchase price (N$) *</label><input id="b-max" name="maxPrice" required type="number" min="1" inputMode="numeric" placeholder="e.g. 1,600,000" className={input} /></div>
         <div><label htmlFor="b-min" className={label}>Minimum price (optional)</label><input id="b-min" name="minPrice" type="number" min="0" inputMode="numeric" placeholder="No minimum" className={input} /></div>
         <div className="sm:col-span-2"><label htmlFor="b-timeline" className={label}>Buying timeline (optional)</label>
           <Select id="b-timeline" name="timeline" defaultValue="" buttonClassName={input} ariaLabel="Buying timeline"
             options={[{ value: "", label: "Select timeline" }, { value: "As soon as possible", label: "As soon as possible" }, { value: "1–3 months", label: "1–3 months" }, { value: "3–6 months", label: "3–6 months" }, { value: "6–12 months", label: "6–12 months" }, { value: "Still looking", label: "Still looking" }]} /></div>
       </div>
-      <div>
+      </fieldset>
+      <fieldset>
+        <legend className={groupLegend}>Additional information</legend>
+      <div className="mt-3">
         <label htmlFor="b-letter" className={label}>Pre-approval letter (optional)</label>
         <div className="rounded-lg border border-slate-300 bg-sand px-4 py-3 flex flex-wrap items-center gap-3">
           <div className="flex-1 min-w-52">
@@ -134,6 +208,7 @@ export function BuyerRegistrationForm() {
           <span>I would like to receive property alerts (optional).</span>
         </label>
       </div>
+      </fieldset>
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 border-t border-slate-200 pt-4">
         <p className="text-xs text-slate-500 flex-1">At least one contact required. No website database storage. Pre-approval is not final financing.</p>
         <button disabled={phase === "sending"} className="inline-flex justify-center items-center gap-2 btn-primary font-bold px-6 py-3.5 rounded-lg disabled:opacity-60">
@@ -146,23 +221,34 @@ export function BuyerRegistrationForm() {
 
 export function RenterRegistrationForm() {
   const { phase, error, onSubmit, retry } = useRegistration(submitRenterRegistration, "renter_registration");
+  const [ptype, setPtype] = useState("");
   if (phase === "done") return <Feedback phase={phase} error="" retry={retry} successText="Your enquiry has been sent to Assured Properties. An agent will contact you." />;
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <Honeypot />
       {phase === "error" && <Feedback phase={phase} error={error} retry={retry} successText="" />}
-      <div className="grid sm:grid-cols-2 gap-4">
-        <ContactFields prefix="r" />
-      </div>
+      <fieldset>
+        <legend className={groupLegend}>Contact details</legend>
+        <div className="grid sm:grid-cols-2 gap-4 mt-3">
+          <ContactFields prefix="r" />
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className={groupLegend}>Property requirements</legend>
+      <div className="mt-3">
       <LocationPicker />
+      </div>
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="r-budget" className={label}>Maximum monthly rent (N$) *</label><input id="r-budget" name="budget" required type="number" min="1" inputMode="numeric" placeholder="e.g. 8,000" className={input} /><p className="text-xs text-slate-400 mt-1">Excludes deposit and utilities.</p></div>
         <div><label htmlFor="r-type" className={label}>Property type *</label>
-          <Select id="r-type" name="propertyType" defaultValue="" buttonClassName={input} ariaLabel="Property type"
+          <Select id="r-type" name="propertyType" value={ptype} onChange={setPtype} buttonClassName={input} ariaLabel="Property type"
             options={[{ value: "", label: "Select property type" }, ...PROPERTY_TYPES.map(t => ({ value: t, label: t }))]} /></div>
+        {!NON_RESIDENTIAL_TYPES.includes(ptype) && (
         <div><label htmlFor="r-beds" className={label}>Bedrooms (if applicable)</label>
           <Select id="r-beds" name="bedrooms" defaultValue="" buttonClassName={input} ariaLabel="Bedrooms"
-            options={[{ value: "", label: "Select" }, { value: "Studio", label: "Studio" }, ...[1, 2, 3, 4].map(n => ({ value: String(n), label: String(n) })), { value: "5+", label: "5+" }]} /></div>
+            options={[{ value: "", label: "Select" }, { value: "Studio", label: "Studio" }, ...[1, 2, 3, 4].map(n => ({ value: String(n), label: String(n) })), { value: "5+", label: "5+" }]} />
+        </div>
+        )}
         <div><label htmlFor="r-movein" className={label}>Preferred move-in date</label><input id="r-movein" name="moveInDate" type="date" className={input} />
           <label className="flex items-center gap-2 text-sm text-slate-700 mt-2 cursor-pointer"><input type="checkbox" name="flexible" className="w-4 h-4 accent-[#c90000]" /> I'm flexible *</label></div>
         <div><label htmlFor="r-deposit" className={label}>Deposit readiness</label>
@@ -173,8 +259,9 @@ export function RenterRegistrationForm() {
             options={[{ value: "", label: "Rented before / first-time tenant / prefer to discuss" }, { value: "Rented before", label: "Rented before" }, { value: "First-time tenant", label: "First-time tenant" }, { value: "Prefer to discuss with agent", label: "Prefer to discuss with agent" }]} /></div>
         <div className="sm:col-span-2"><label htmlFor="r-req" className={label}>Pets / other requirements (optional)</label><input id="r-req" name="requirements" placeholder="Optional details" className={input} /></div>
       </div>
+      </fieldset>
       <fieldset className="border-t border-slate-200 pt-4">
-        <legend className="font-serif text-lg font-bold text-navy">References and permissions</legend>
+        <legend className={groupLegend}>Additional information</legend>
         <div className="space-y-2.5 mt-3">
           <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
             <input type="checkbox" name="referencePermission" className="mt-0.5 w-4 h-4 accent-[#c90000]" />

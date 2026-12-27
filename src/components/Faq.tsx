@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react";
 const FAQS: { q: string; a: React.ReactNode }[] = [
   {
     q: "How can I search for properties on your website?",
-    a: <>Use the search bar on the homepage or the Buy and Rent pages. Filter by location, property type, price range and bedrooms — every listing shows its price, suburb, status and key sizes upfront.</>,
+    a: <>Tell us what you need, or browse available properties when listed. On Buy and Rent you can filter by location, property type, price range and bedrooms — every listing shows its price, suburb, status and key sizes upfront.</>,
   },
   {
     q: "How do I book a viewing?",

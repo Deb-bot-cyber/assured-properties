@@ -34,7 +34,7 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-navy mt-16">Meet the team &amp; contact</h2>
+      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-navy mt-16">Meet Your Property Team</h2>
       <p className="text-slate-600 mt-2 max-w-2xl">Fresh perspectives. Shared ambition. Behind Assured Properties is a team that believes professionalism and personality belong together.</p>
       <div className="grid gap-5 md:grid-cols-3 mt-8">
         {agents.map(a => (
@@ -67,7 +67,7 @@ export default function AboutPage() {
       <div className="grid gap-5 md:grid-cols-2 mt-12">
         <figure className="relative aspect-[16/10] rounded-2xl overflow-hidden">
           <Image src="/team/viewing-mandy.jpg" alt="Mandy Stephanus showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
-          <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-dark/80 to-transparent text-white text-sm font-semibold px-5 pt-10 pb-4">Out with clients, every week</figcaption>
+          <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-dark/80 to-transparent text-white text-sm font-semibold px-5 pt-10 pb-4">Personal service. Professional guidance.</figcaption>
         </figure>
         <figure className="relative aspect-[16/10] rounded-2xl overflow-hidden">
           <Image src="/team/viewing-jessica.jpg" alt="Jessica Gertze showing clients through a home" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />

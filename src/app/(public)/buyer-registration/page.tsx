@@ -10,6 +10,7 @@ export default function BuyerRegistrationPage() {
       <p className="text-slate-600 mt-2 max-w-2xl">
         Already pre-approved for a home loan? Tell us your budget and preferred area. Our team will help you identify
         suitable properties. Share your pre-approval details and, if comfortable, upload a copy of the letter. No account is required.
+        Not pre-approved yet? You can still register your requirements below — or <a href="/requirements" className="font-bold text-gold-dark underline underline-offset-4">tell us what you need</a> without pre-approval.
       </p>
       <section className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7 mt-6" aria-label="Buyer registration form">
         <div className="flex items-baseline justify-between border-b border-slate-200 pb-3 mb-5">

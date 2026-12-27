@@ -105,6 +105,7 @@ export default function DemandForm({ initial }: { initial: DemandSnapshot }) {
 
       <p className="bg-sand border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-600 mt-5">
         Hide small or stale counts. Never enter client names, letters, contact details or reference reports here — anonymous aggregate totals only.
+        Count each buyer once by maximum desired purchase price (not the loan amount); count rental seekers by maximum monthly rent excluding utilities and deposit.
       </p>
 
       <div className="flex flex-wrap gap-2 mt-5">

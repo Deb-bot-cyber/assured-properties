@@ -8,9 +8,10 @@ import { site } from "@/lib/site";
 
 /** Navbar: Buy · Rent · Sell · Property Management · About Us · [Contact Us button] */
 const links = [
+  { href: "/", label: "Home" },
   { href: "/buy", label: "Buy" },
   { href: "/rent", label: "Rent" },
-  { href: "/sell", label: "Sell" },
+  { href: "/sell", label: "Sell or Let" },
   { href: "/management", label: "Property Management" },
   { href: "/about", label: "About Us" },
 ];
@@ -19,7 +20,7 @@ export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const active = (href: string) => pathname.startsWith(href);
+  const active = (href: string) => href === "/" ? pathname === "/" : pathname.startsWith(href);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();

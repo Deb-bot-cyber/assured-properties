@@ -93,10 +93,15 @@ export function EnquiryForm({ propertyId, propertyTitle }: { propertyId: string;
 
 export function SellForm({ defaultIntent = "selling" }: { defaultIntent?: "selling" | "letting" }) {
   const { state, error, onSubmit } = useSubmit(submitSell, "property_assessment");
+  const [intent, setIntent] = useState<"selling" | "letting">(defaultIntent);
   if (state === "done") return doneBox("Thank you — your request has been received. An agent will call you to arrange a free property assessment.");
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <Honeypot />
+      <div>
+        <h3 className="font-serif text-xl font-bold text-navy">{intent === "selling" ? "Looking to sell?" : "Looking for a tenant?"}</h3>
+        <p className="text-sm text-slate-500 mt-1">{intent === "selling" ? "Receive professional guidance on presenting and marketing your property." : "Tell us about your rental and let us assist you in identifying prospective tenants."}</p>
+      </div>
       {state === "error" && errBox(error)}
       <div className="grid sm:grid-cols-2 gap-4">
         <div><label htmlFor="s-name" className={label}>Name *</label><input id="s-name" name="name" required autoComplete="name" className={input} /></div>
@@ -115,16 +120,16 @@ export function SellForm({ defaultIntent = "selling" }: { defaultIntent?: "selli
         <div className="flex gap-2">
           {(["selling", "letting"] as const).map(v => (
             <label key={v} className="flex-1">
-              <input type="radio" name="intent" value={v} defaultChecked={v === defaultIntent} className="peer sr-only" />
+              <input type="radio" name="intent" value={v} checked={intent === v} onChange={() => setIntent(v)} className="peer sr-only" />
               <span className="block text-center rounded-lg border border-slate-300 py-2.5 text-sm font-semibold capitalize peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy cursor-pointer">{v}</span>
             </label>
           ))}
         </div>
       </fieldset>
-      <div><label htmlFor="s-price" className={label}>Approximate asking price (optional)</label><input id="s-price" name="askingPrice" inputMode="decimal" placeholder="N$" className={input} /></div>
+      <div><label htmlFor="s-price" className={label}>{intent === "letting" ? "Expected monthly rental (optional)" : "Approximate asking price (optional)"}</label><input id="s-price" name="askingPrice" inputMode="decimal" placeholder="N$" className={input} /></div>
       <div><label htmlFor="s-msg" className={label}>Message</label><textarea id="s-msg" name="message" rows={4} className={input} placeholder="Tell us about the property…" /></div>
       <button disabled={state === "sending"} className="w-full inline-flex justify-center items-center gap-2 btn-primary font-bold py-3.5 rounded-lg disabled:opacity-60">
-        <ClipboardCheck className="w-5 h-5" /> {state === "sending" ? "Sending…" : "Request Property Assessment"}
+        <ClipboardCheck className="w-5 h-5" /> {state === "sending" ? "Sending…" : intent === "letting" ? "Register Your Rental" : "Request Property Assessment"}
       </button>
       <p className="text-xs text-slate-500">We’ll only use your details to contact you about this property. See our <a href="/privacy" className="underline">privacy policy</a>.</p>
     </form>

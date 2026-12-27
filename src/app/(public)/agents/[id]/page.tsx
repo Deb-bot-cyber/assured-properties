@@ -87,7 +87,7 @@ export default async function AgentProfilePage({ params }: { params: Promise<{ i
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-block w-1.5 h-7 rounded bg-gold" aria-hidden="true" />
           <h2 id="agent-listings" className="font-serif text-3xl font-semibold text-navy">Active properties with {agent.name.split(" ")[0]}</h2>
-          <span className="bg-white border border-slate-200 text-navy text-sm font-bold rounded-full px-3 py-1">{props.length}</span>
+          {props.length > 0 && <span className="bg-white border border-slate-200 text-navy text-sm font-bold rounded-full px-3 py-1">{props.length}</span>}
         </div>
         {props.length ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-6">

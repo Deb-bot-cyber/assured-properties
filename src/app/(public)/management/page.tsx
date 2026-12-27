@@ -23,7 +23,7 @@ export default function ManagementPage() {
         </ul>
         <p className="flex gap-2.5 mt-6 max-w-xl text-sm text-slate-500 bg-white border border-slate-200 rounded-xl p-4">
           <Info className="w-5 h-5 shrink-0 text-navy" />
-          <span>Services are provided under agreed terms. We’ll confirm exactly what is included for your property before any mandate is signed — and we make no unsupported income promises.</span>
+          <span>Services are provided under agreed terms. We’ll confirm exactly what is included for your property before any mandate is signed. We provide straightforward guidance based on available property information.</span>
         </p>
         <div className="mt-6 bg-white border border-slate-200 rounded-2xl p-5 max-w-xl">
           <h2 className="font-bold text-navy">Prefer to talk first?</h2>
