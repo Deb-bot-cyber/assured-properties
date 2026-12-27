@@ -7,7 +7,7 @@ import AgentAvatar from "@/components/AgentAvatar";
 import { ViewingForm, EnquiryForm } from "@/components/LeadForms";
 import { getPublicProperty, getAgent, readStore } from "@/lib/store";
 import { formatPrice, publicStatusLabel } from "@/lib/format";
-import { whatsappLink, siteUrl, NON_RESIDENTIAL_TYPES } from "@/lib/site";
+import { whatsappLink, siteUrl, NON_RESIDENTIAL_TYPES, site } from "@/lib/site";
 import ShareButtons from "@/components/ShareButtons";
 
 export async function generateStaticParams() {
@@ -195,7 +195,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
               </h2>
               <p className="text-sm text-slate-300">{agent.title}</p>
               <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-3 text-sm">
-                <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-100 font-medium hover:text-gold-light transition"><Phone className="w-4 h-4" /> {agent.phone} <span className="text-slate-400">(office number)</span></a>
+                <a href={`tel:${agent.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-1.5 text-slate-100 font-medium hover:text-gold-light transition"><Phone className="w-4 h-4" /> {agent.phone}{agent.phone.replace(/\s/g, "") === site.phone.replace(/\s/g, "") && <span className="text-slate-400">(office number)</span>}</a>
                 <a href={`mailto:${agent.email}`} className="inline-flex items-center gap-1.5 text-slate-100 font-medium hover:text-gold-light transition"><Mail className="w-4 h-4" /> {agent.email}</a>
               </div>
             </div>

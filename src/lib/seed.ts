@@ -4,8 +4,8 @@ const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=c
 const now = "2026-12-01T09:00:00.000Z";
 
 export const seedStore: Store = {
-  // Team per Brand Guide p.4, with supplied portraits (public/team/). Business number used for all
-  // agents until separate authorised numbers are confirmed — labelled "office number" in the UI.
+  // Team per Brand Guide p.4, with supplied portraits (public/team/). Mandy/Jessica direct numbers below;
+  // Gavin still on the office number until his direct number is confirmed — labelled "office number" in the UI.
   agents: [
     {
       id: "agent-1", name: "Gavin Kandombo", title: "Founder",
@@ -15,13 +15,13 @@ export const seedStore: Store = {
     },
     {
       id: "agent-2", name: "Mandy Stephanus", title: "Estate Agent",
-      phone: "+264 81 300 7555", whatsapp: "264813007555",
+      phone: "+264 81 205 2440", whatsapp: "264812052440",
       email: "mandy@assuredproperties.com.na", photo: "/team/mandy.jpg",
       bio: "Mandy brings warmth, professionalism and a refreshing sense of enthusiasm to the property experience. She believes finding the right property begins with understanding the person behind the search. With a genuine willingness to listen and go the extra mile, Mandy aims to make every client feel comfortable, valued and understood.",
     },
     {
       id: "agent-3", name: "Jessica Gertze", title: "Estate Agent",
-      phone: "+264 81 300 7555", whatsapp: "264813007555",
+      phone: "+264 81 289 8824", whatsapp: "264812898824",
       email: "jessica@assuredproperties.com.na", photo: "/team/jessica.jpg",
       bio: "Jessica brings ambition, confidence and a fresh perspective to real estate. Her approach centres on understanding clients' goals, exploring possibilities and putting in the effort to find practical solutions. Professional yet approachable, she is committed to building relationships through dedication and open communication.",
     },
