@@ -19,10 +19,12 @@ export default function AboutPage() {
   ];
   return (
     <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16">
-      <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">About us</p>
-      <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">A fresh perspective. A personal commitment.</h1>
-      <div className="grid md:grid-cols-2 gap-8 mt-6 items-stretch">
-        <div className="space-y-4 text-slate-700 leading-relaxed">
+      <div className="grid md:grid-cols-2 gap-8 items-stretch">
+        <div className="space-y-4 text-slate-700 leading-relaxed min-w-0">
+          <div>
+            <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">About us</p>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy leading-tight">A fresh perspective. A personal commitment.</h1>
+          </div>
           <p>At Assured Properties, we believe property is about more than buildings. It’s about people, possibilities and the decisions that shape their future.</p>
           <p>We are a proudly 100% Namibian-owned estate agency, founded by Gavin Kandombo, a young entrepreneur whose extensive background in banking and financial services has shaped his appreciation for people, business and informed financial decisions.</p>
           <p>Our team brings fresh thinking, professional ambition and a shared commitment to doing things differently. We believe in listening before recommending, communicating before being asked and taking responsibility for the commitments we make.</p>
