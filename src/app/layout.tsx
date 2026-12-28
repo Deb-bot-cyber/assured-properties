@@ -14,6 +14,13 @@ export const metadata: Metadata = {
   description:
     "Discover a fresh approach to real estate with Assured Properties, a proudly Namibian-owned estate agency offering sales, rentals and property management.",
   formatDetection: { telephone: true },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     type: "website",
     siteName: site.name,
