@@ -34,7 +34,7 @@ export default function Header() {
       <div className="w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between h-[72px] sm:h-20">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
-            className="h-12 sm:h-14 w-auto" />
+            className="h-[62px] sm:h-[73px] w-auto" />
         </Link>
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
