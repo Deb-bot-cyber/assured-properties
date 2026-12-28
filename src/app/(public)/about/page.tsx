@@ -21,7 +21,7 @@ export default function AboutPage() {
     <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16">
       <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">About us</p>
       <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">A fresh perspective. A personal commitment.</h1>
-      <div className="grid md:grid-cols-2 gap-8 mt-6 items-start">
+      <div className="grid md:grid-cols-2 gap-8 mt-6 items-stretch">
         <div className="space-y-4 text-slate-700 leading-relaxed">
           <p>At Assured Properties, we believe property is about more than buildings. It’s about people, possibilities and the decisions that shape their future.</p>
           <p>We are a proudly 100% Namibian-owned estate agency, founded by Gavin Kandombo, a young entrepreneur whose extensive background in banking and financial services has shaped his appreciation for people, business and informed financial decisions.</p>
@@ -29,7 +29,7 @@ export default function AboutPage() {
           <p>Whether you’re finding your first home, selling a family property, searching for business premises or building a property portfolio, we understand that every client has a different story. We’re here to understand yours.</p>
           <p className="font-serif text-lg font-bold text-navy">Your property. Your ambitions. Our commitment.</p>
         </div>
-        <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+        <div className="relative h-full min-h-[320px] w-full rounded-2xl overflow-hidden">
           <Image src="/team/team-group.jpg" alt="The Assured Properties team in our office" fill sizes="(max-width: 768px) 100vw, 600px" className="object-cover" />
         </div>
       </div>
