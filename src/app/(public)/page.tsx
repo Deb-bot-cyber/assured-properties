@@ -49,7 +49,7 @@ export default function HomePage() {
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/35 to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-navy-dark/70 via-navy-dark/30 to-transparent" aria-hidden="true" />
         </div>
-        <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-auto pt-24">
+        <div className="relative w-full px-12 sm:px-11 lg:px-16 mt-auto pt-[128px] sm:pt-[152px]">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 ring-1 ring-white/25 backdrop-blur px-3.5 py-1.5 text-xs font-semibold text-white">
             <Flag className="w-3.5 h-3.5 text-gold-light" /> Proudly Namibian
           </span>

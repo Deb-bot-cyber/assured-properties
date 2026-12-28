@@ -15,7 +15,7 @@ export default function HeroScrollFrame({ children }: { children: React.ReactNod
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <section className={`hero-frame -mt-[72px] sm:-mt-20 ${scrolled ? "is-scrolled" : ""}`}>
+    <section className={`hero-frame -mt-[104px] sm:-mt-[128px] ${scrolled ? "is-scrolled" : ""}`}>
       {children}
     </section>
   );

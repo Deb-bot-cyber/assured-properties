@@ -31,10 +31,10 @@ export default function Header() {
   const transparent = pathname === "/" && !scrolled && !open;
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent border-b border-transparent" : "bg-white/95 backdrop-blur border-b border-slate-200 shadow-[0_6px_24px_rgba(8,18,43,0.08)]"}`}>
-      <div className="w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between h-[72px] sm:h-20">
+      <div className="w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between h-[104px] sm:h-[128px]">
         <Link href="/" className="shrink-0" aria-label={`${site.name} — home`}>
           <Image src="/logo.png" alt="Assured Properties — Quality Assured" width={1179} height={625} priority
-            className="h-[72px] sm:h-20 w-auto" />
+            className="h-[84px] sm:h-[104px] w-auto" />
         </Link>
         <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary">
           {links.map(l => (
