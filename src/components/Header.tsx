@@ -27,8 +27,8 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  // Transparent over the homepage hero; solid white once scrolled (and on inner pages / mobile menu open).
-  const transparent = pathname === "/" && !scrolled && !open;
+  // Transparent at the top of every page (over the hero on Home); solid white once scrolled / menu open.
+  const transparent = !scrolled && !open;
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${transparent ? "bg-transparent border-b border-transparent" : "bg-white/95 backdrop-blur border-b border-slate-200 shadow-[0_6px_24px_rgba(8,18,43,0.08)]"}`}>
       <div className={`w-full px-5 sm:px-[60px] lg:px-[80px] flex items-center justify-between transition-all duration-300 ${scrolled ? "h-[72px] sm:h-20" : "h-[104px] sm:h-[128px]"}`}>
