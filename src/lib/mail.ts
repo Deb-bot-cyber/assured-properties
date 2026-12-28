@@ -6,7 +6,7 @@ import nodemailer from "nodemailer";
  *
  * Configure via server-only env vars:
  *   SMTP_HOST, SMTP_PORT (default 587), SMTP_USER, SMTP_PASS, MAIL_FROM
- *   REGISTRATION_EMAIL (fixed recipient, default hello@assuredproperties.com.na — see site.ts)
+ *   REGISTRATION_EMAIL (fixed recipient, default lead@assuredproperties.com.na — see site.ts)
  *
  * Registrations are processed transiently in memory and never stored in the
  * website database. If mail is not configured, sendRegistrationEmail throws —
