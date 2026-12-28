@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Sell Your Property" };
 export default async function SellPage({ searchParams }: { searchParams: Promise<{ intent?: string }> }) {
   const intent = (await searchParams).intent === "letting" ? "letting" : "selling";
   return (
-    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[1fr_480px] gap-10 items-start">
+    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[minmax(0,1fr)_480px] gap-10 items-start">
       <div>
         <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">{intent === "letting" ? "Rentals &amp; Leasing" : "Property Sales"}</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">{intent === "letting" ? "Looking for a tenant?" : "Your property deserves more than just a listing."}</h1>

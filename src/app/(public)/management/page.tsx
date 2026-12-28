@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Property Management" };
 /** Property Management copy from the Brand Guide (p.3). Publish confirmed services only. */
 export default function ManagementPage() {
   return (
-    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[1fr_480px] gap-10 items-start">
+    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[minmax(0,1fr)_480px] gap-10 items-start">
       <div>
         <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">Property Management</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">Owning property should be rewarding, not overwhelming.</h1>

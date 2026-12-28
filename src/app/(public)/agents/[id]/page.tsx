@@ -46,7 +46,7 @@ export default async function AgentProfilePage({ params }: { params: Promise<{ i
         <Image src={heroBg} alt="" fill sizes="100vw" className="object-cover opacity-25" aria-hidden="true" />
         <span className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-gold via-gold-light to-gold" aria-hidden="true" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/85 via-navy-dark/60 to-navy-dark/30" aria-hidden="true" />
-        <div className="relative grid gap-8 md:grid-cols-[300px_1fr] items-center p-6 sm:p-10">
+        <div className="relative grid gap-8 md:grid-cols-[300px_minmax(0,1fr)] items-center p-6 sm:p-10">
           <div className="relative aspect-[4/5] w-full max-w-sm mx-auto md:mx-0 rounded-3xl overflow-hidden ring-2 ring-gold/70 shadow-2xl bg-navy">
             {agent.photo
               ? <Image src={agent.photo} alt={agent.name} fill sizes="(max-width: 768px) 100vw, 300px" className="object-cover object-top" priority />

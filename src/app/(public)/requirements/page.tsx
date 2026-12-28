@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Tell Us What You Need" };
  */
 export default function RequirementsPage() {
   return (
-    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[380px_1fr] gap-10 items-start">
+    <div className="w-full px-5 sm:px-[60px] lg:px-[80px] py-10 pb-16 grid lg:grid-cols-[380px_minmax(0,1fr)] gap-10 items-start">
       <div>
         <p className="text-gold font-bold tracking-[0.18em] uppercase text-xs mb-2">Tell us what you need</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-navy">Can’t find it? Tell us what you’re looking for.</h1>

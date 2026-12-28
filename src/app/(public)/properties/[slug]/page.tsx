@@ -83,7 +83,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
       {/* 1. Gallery — full-width cinematic hero */}
       <Gallery images={p.images} title={p.title} wide />
 
-      <div className="grid lg:grid-cols-[1fr_380px] gap-6 lg:gap-8 items-start mt-6">
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_380px] gap-6 lg:gap-8 items-start mt-6">
         <div className="min-w-0">
           {/* 2–4. Price header card: price, status, title, location, share */}
           <section className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6" aria-label="Price and location">

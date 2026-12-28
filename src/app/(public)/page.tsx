@@ -245,7 +245,7 @@ export default function HomePage() {
             <p className="font-serif italic text-xl text-navy mt-5">Your property. Your ambitions. Our commitment.</p>
             <Link href="/about" className="btn-outline px-6 py-3 text-sm mt-6">More about us <ArrowRight className="w-4 h-4" /></Link>
           </div>
-          <div className="group relative aspect-[4/3] rounded-3xl overflow-hidden shadow-xl">
+          <div className="group relative aspect-[4/3] w-full min-w-0 rounded-3xl overflow-hidden shadow-xl">
             <Image src="/team/viewing-mandy.jpg" alt="An Assured Properties agent showing clients through a home" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover transition duration-500 group-hover:scale-105" />
           </div>
         </div>
@@ -295,7 +295,7 @@ export default function HomePage() {
           alt="A modern Namibian home exterior" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-navy-dark/55" aria-hidden="true" />
         <div className="relative px-4 sm:px-11 lg:px-16 py-12 sm:py-16">
-          <div className="grid gap-4 lg:grid-cols-[1fr_.7fr] items-end mb-8">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_0.7fr] items-end mb-8">
             <div>
               <p className="text-gold-light font-bold tracking-[0.18em] uppercase text-xs mb-2">Why Choose Assured Properties?</p>
               <h2 id="why-heading" className="font-serif text-3xl leading-tight font-semibold text-white">A modern approach. A personal commitment.</h2>
